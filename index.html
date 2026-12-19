@@ -549,7 +549,7 @@
   .lane-cuts{flex:1.25 1 0;min-height:92px;height:auto}
   .clip-panel{flex:0 1 auto;max-height:32dvh;overflow-y:auto;margin-top:8px}
   .mix-export{display:none} /* exportar vive en el botón inferior y en Herramientas */
-  .clip-panel:has(> .hint){display:none} /* sin corte elegido, la línea de tiempo manda */
+  .clip-panel:has(> .hint){display:none} /* sin audio elegido, la línea de tiempo manda */
 
   /* Transporte inferior: solo lo imprescindible, Play enorme */
   .transport{
@@ -1319,6 +1319,41 @@
   .fin-check{align-items:flex-start;margin:2px 0 16px}
   .fin-check input{margin-top:3px}
   .fin-check small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px;line-height:1.45}
+  /* ---------- Multipista: nivel de la pista 2 y ducking ---------- */
+  .classicbar .cbtn.multipista{color:var(--warn);border-color:#8a6420;background:#2a2113}
+  .classicbar .cbtn.multipista.on{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#3a2403;border-color:#b45309}
+  .duck-panel{margin:8px 12px 0;padding:11px 14px;background:var(--panel);border:1px solid #8a6420;border-radius:14px}
+  .duck-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .duck-head b{font-size:15.5px;color:#ffd9ae}
+  .duck-status{font-size:12.5px;font-weight:800;color:var(--amber);background:#2a2113;border:1px solid #8a6420;border-radius:20px;padding:5px 12px}
+  .duck-status.voice{color:#a7f3ea;background:#0a2a26;border-color:#1d5a52}
+  .duck-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;color:var(--txt)}
+  .duck-toggle input{width:24px;height:24px;accent-color:var(--amber);flex:none}
+  .duck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px 22px}
+  .duck-grid .ctl{margin-bottom:6px}
+  .duck-grid .ctl input[type=range]{min-height:42px;width:100%}
+  .duck-grid .ctl label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
+  .duck-grid .ctl output{font-family:"JetBrains Mono",monospace;color:var(--amber);font-weight:700;white-space:nowrap}
+  .duck-panel.off .duck-grid{opacity:.45}
+  #duckCv{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+  .lane-empty{padding:40px 18px 10px}
+  @media (max-width:760px){
+    .duck-panel{margin:6px 6px 0;padding:8px 11px}
+    .duck-grid{grid-template-columns:1fr 1fr;gap:0 14px}
+    .duck-grid .ctl{margin-bottom:2px}
+    .duck-grid .ctl.wide{grid-column:1/-1}
+    .duck-grid .ctl label{font-size:11.5px}
+    .duck-grid .ctl output{font-size:11.5px}
+    .duck-grid .ctl input[type=range]{min-height:34px}
+    .duck-grid .scale{display:none}
+    .duck-status{font-size:11.5px;padding:4px 9px}
+    .duck-toggle{min-height:38px}
+    /* Todo el panel duck a la vista sin encoger la línea de tiempo:
+       carriles algo más bajos y Finalizar ya está en la barra */
+    .lane-voice{height:86px}
+    .lane-cuts{height:104px}
+    .mix-actions .btn.finish{display:none}
+  }
   @media (max-width:760px){
     .fin-grid .scope-card{padding:10px 7px;gap:6px}
     .fin-grid .scope-card input{width:17px;height:17px}
@@ -1401,7 +1436,7 @@
 </header>
 <nav class="modetabs" aria-label="Modo de trabajo">
   <button class="modetab on" id="tabEdit" data-action="modeEdit" aria-pressed="true"><svg class="ic"><use href="#i-cut"/></svg>Editar voz<small>asas de entrada y salida</small></button>
-  <button class="modetab" id="tabMix" data-action="modeMix" aria-pressed="false"><svg class="ic"><use href="#i-sliders"/></svg>Crónica multipista<small>voz + cortes</small></button>
+  <button class="modetab" id="tabMix" data-action="modeMix" aria-pressed="false"><svg class="ic"><use href="#i-sliders"/></svg>Multipista<small>voz + música</small></button>
 </nav>
 </div>
 
@@ -1420,10 +1455,11 @@
   <button class="cbtn secondary" data-action="delete" data-need="selection" title="Borrar la selección" aria-label="Borrar"><svg class="ic"><use href="#i-trash"/></svg><span>Borrar</span></button>
   <button class="cbtn" data-action="trim" data-need="selection" title="Recortar a la selección" aria-label="Recortar"><svg class="ic"><use href="#i-trim"/></svg><span>Recortar</span></button>
   <button class="cbtn accent" data-action="split" data-need="mix" title="Dividir la pista en dos audios en el cursor (o en la entrada de la selección)" aria-label="Dividir la pista en dos audios"><svg class="ic"><use href="#i-split"/></svg><span>Dividir</span></button>
-  <button class="cbtn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio donde señalo (cursor o entrada de la selección): la pista se separa ahí, entra el audio y lo que había continúa después, juntado sin hueco" aria-label="Insertar un audio donde señalo"><svg class="ic"><use href="#i-insert"/></svg><span>Insertar</span></button>
+  <button class="cbtn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio en la pista de voz donde señalo (cursor o entrada de la selección): la pista se separa ahí, entra el audio y lo que había continúa después, juntado sin hueco" aria-label="Insertar un audio donde señalo"><svg class="ic"><use href="#i-insert"/></svg><span>Insertar</span></button>
   <button class="cbtn join" data-action="joinAll" data-need="mix" title="Juntar los audios: quita las marcas de división y cierra los huecos entre audios, dejándolo todo junto" aria-label="Juntar los audios"><svg class="ic"><use href="#i-check"/></svg><span>Juntar</span></button>
   <button class="cbtn" data-action="silences" data-need="mix" title="Reducir silencios: tú gradúas el umbral y el tiempo que se deja" aria-label="Reducir silencios"><svg class="ic"><use href="#i-silence"/></svg><span>Silencios</span></button>
   <button class="cbtn finish" data-action="finalize" data-need="mix" title="Finalizar: equilibra los niveles de todas las partes y aplica compresor y limitador a toda la crónica, lista para guardar y exportar" aria-label="Finalizar la crónica"><svg class="ic"><use href="#i-finish"/></svg><span>Finalizar</span></button>
+  <button class="cbtn multipista" id="btnMultipista" data-action="toggleMultipista" aria-pressed="false" title="Multipista: añade la pista 2 (música) con su nivel y ducking — baja cuando hablas y sube en los silencios" aria-label="Activar o desactivar la multipista"><svg class="ic"><use href="#i-sliders"/></svg><span>Multipista</span></button>
   <button class="cbtn secondary" data-action="trimBlanks" data-need="mix" title="Quitar los blancos del principio y del final" aria-label="Quitar blancos del principio y del final"><svg class="ic"><use href="#i-trim"/></svg><span>Blancos</span></button>
   <button class="cbtn secondary" data-action="selectAll" data-need="mix" title="Seleccionar todo" aria-label="Seleccionar todo"><svg class="ic"><use href="#i-selectall"/></svg><span>Todo</span></button>
   <span class="csep"></span>
@@ -1536,7 +1572,7 @@
     <div class="sel-handle" id="handleEnd" data-side="end" role="slider" aria-label="Asa de salida de la selección"><span class="tag">SALIDA</span><span class="grip">‹›</span><span class="bubble"></span></div>
     <div class="split-chip" id="splitChip" hidden>
       <span id="splitChipTxt"></span>
-      <button type="button" id="splitToMix" title="Ir a Crónica multipista para mover las partes o insertar un audio entre ellas">Mover / insertar</button>
+      <button type="button" id="splitToMix" title="Ir a Multipista para mover las partes de voz; insertar va siempre a la pista de voz">Mover / insertar</button>
       <button type="button" id="splitJoin" title="Quitar las marcas de división y dejar la pista como una sola">Unir</button>
     </div>
     <div class="empty" id="emptyState">
@@ -1567,11 +1603,11 @@
 </div><!-- /editMode -->
 
 <!-- Multipista: crónica -->
-<section class="mixwrap" id="mixMode" hidden aria-label="Crónica multipista">
+<section class="mixwrap" id="mixMode" hidden aria-label="Multipista: voz y música">
   <div class="mix-head">
-    <h2>Crónica multipista</h2>
-    <span class="sub">Pista 1: tu voz. Pista 2: cortes. <b>Arrastra cualquier audio de una pista a la otra</b> con el dedo, recórtalo por sus asas y mezcla su volumen y fundidos. <b>Dividir</b> parte un audio en dos en el cursor; <b>Insertar</b> mete otro audio donde señalo separando la pista y lo de después continúa juntado; <b>Juntar</b> cierra los huecos entre audios. Toca <b>SOLO</b> en una pista para escuchar solo esa; en las dos (o ninguna), se escuchan las dos.</span>
-    <span class="audible-box"><span class="audible-status" id="audibleStatus" role="status" title="Qué se escucha ahora en la crónica">Voz + cortes</span><button class="btn on" id="btnBothTracks" title="Escuchar las dos pistas a la vez">Ambas</button></span>
+    <h2>Multipista</h2>
+    <span class="sub">Pista 1: tu voz (el micrófono graba aquí, en estéreo). Pista 2: música. <b>Insertar</b> mete el audio siempre en la pista de voz, donde señales, y lo de después continúa juntado. Con el <b>duck</b>, la música baja sola cuando hablas y sube en los silencios: la línea ámbar sobre la pista 2 enseña su nivel en cada momento.</span>
+    <span class="audible-box"><span class="audible-status" id="audibleStatus" role="status" title="Qué se escucha ahora en la crónica">Voz + música</span><button class="btn on" id="btnBothTracks" title="Escuchar las dos pistas a la vez">Ambas</button></span>
     <span class="mix-zoom" role="group" aria-label="Zoom de la línea de tiempo">
       <button class="tbtn" data-action="mixZoomOut" aria-label="Alejar la línea de tiempo"><svg class="ic"><use href="#i-zoomout"/></svg></button>
       <button class="tbtn" data-action="mixZoomIn" aria-label="Acercar la línea de tiempo"><svg class="ic"><use href="#i-zoomin"/></svg></button>
@@ -1579,13 +1615,11 @@
     </span>
   </div>
   <div class="mix-actions">
-    <button class="btn primary" data-action="addCuts"><svg class="ic"><use href="#i-folder"/></svg>Añadir cortes</button>
-    <button class="btn" data-action="recCut"><svg class="ic"><use href="#i-mic"/></svg>Grabar corte</button>
-    <button class="btn" data-action="selAsCut" data-need="selection"><svg class="ic"><use href="#i-cut"/></svg>Selección como corte</button>
+    <button class="btn primary" data-action="addTrack2" title="Añadir música a la pista 2, desde el cursor"><svg class="ic"><use href="#i-folder"/></svg>Añadir música</button>
+    <button class="btn" data-action="recVoice"><svg class="ic"><use href="#i-mic"/></svg>Grabar voz</button>
     <button class="btn secondary-mix" data-action="open"><svg class="ic"><use href="#i-folder"/></svg>Cargar voz</button>
-    <button class="btn secondary-mix" data-action="recVoice"><svg class="ic"><use href="#i-rec"/></svg>Grabar voz</button>
+    <button class="btn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio en la pista de voz donde señalo: se separa la pista ahí y lo que había continúa después, juntado"><svg class="ic"><use href="#i-insert"/></svg>Insertar en voz</button>
     <button class="btn accent" data-action="split" data-need="mix"><svg class="ic"><use href="#i-split"/></svg>Dividir</button>
-    <button class="btn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio donde señalo: se separa la pista ahí y lo que había continúa después, juntado"><svg class="ic"><use href="#i-insert"/></svg>Insertar</button>
     <button class="btn secondary-mix" data-action="joinAll" data-need="mix" title="Juntar los audios cerrando los huecos entre ellos"><svg class="ic"><use href="#i-check"/></svg>Juntar audios</button>
     <button class="btn finish" data-action="finalize" data-need="mix" title="Finalizar: equilibra los niveles de todas las partes y aplica compresor y limitador a toda la crónica"><svg class="ic"><use href="#i-finish"/></svg>Finalizar</button>
   </div>
@@ -1595,11 +1629,12 @@
       <div class="lane lane-voice" id="laneVoice">
         <canvas class="wave-cv" id="voiceCv"></canvas>
         <button type="button" class="lane-label" id="soloVoiceBtn" aria-pressed="false" title="Escuchar solo la pista 1 (voz). Tócalo otra vez para volver a las dos.">1 · Voz <span class="solo-chip">SOLO</span></button>
-        <div class="lane-empty" id="voiceEmpty">Sin voz todavía: pulsa «Grabar voz» o «Cargar voz», o arrastra aquí un audio de la pista 2</div>
+        <div class="lane-empty" id="voiceEmpty">Sin voz todavía: pulsa «Grabar voz» (estéreo, dos canales) o «Cargar voz»</div>
       </div>
-      <div class="lane lane-cuts" id="laneCuts">
-        <button type="button" class="lane-label" id="soloCutsBtn" aria-pressed="false" title="Escuchar solo la pista 2 (cortes). Tócalo otra vez para volver a las dos.">2 · Cortes <span class="solo-chip">SOLO</span></button>
-        <div class="lane-empty" id="cutsEmpty">Añade cortes y arrástralos con el dedo, también desde la pista de arriba a esta</div>
+      <div class="lane lane-cuts" id="laneTrack2">
+        <canvas id="duckCv" aria-hidden="true"></canvas>
+        <button type="button" class="lane-label" id="soloTrack2Btn" aria-pressed="false" title="Escuchar solo la pista 2 (música). Tócalo otra vez para volver a las dos.">2 · Música <span class="solo-chip">SOLO</span></button>
+        <div class="lane-empty" id="track2Empty">Pista 2 vacía: pulsa «Añadir música» y el duck la bajará cuando hables</div>
       </div>
       <div class="tl-sel" id="tlSel">
         <div class="sel-handle" id="tlHandleStart" data-side="start" aria-label="Asa de entrada de la selección"><span class="tag">ENTRADA</span><span class="grip">‹›</span><span class="bubble"></span></div>
@@ -1609,6 +1644,30 @@
       <div class="tl-bubble" id="tlBubble"></div>
     </div>
   </div>
+  <section class="duck-panel" id="duckPanel" aria-label="Nivel de la pista 2 y ducking">
+    <div class="duck-head">
+      <b>Pista 2 · Música y duck</b>
+      <label class="duck-toggle" for="duckOn"><input type="checkbox" id="duckOn" checked aria-label="Activar el ducking: la música baja cuando hay voz y sube en los silencios"><span>Duck activado</span></label>
+      <span class="duck-status" id="duckStatus" role="status">Añade música a la pista 2</span>
+    </div>
+    <div class="duck-grid">
+      <div class="ctl wide"><label for="track2Level">Nivel pista 2 (en silencios)<output id="track2LevelOut">−6 dB</output></label>
+        <input type="range" id="track2Level" min="-36" max="6" step="0.5" value="-6" aria-label="Nivel de la pista 2 en decibelios">
+        <div class="scale"><span>−36 dB</span><span>0</span><span>+6 dB</span></div></div>
+      <div class="ctl"><label for="duckAmount">Duck: baja con voz<output id="duckAmountOut">−12 dB</output></label>
+        <input type="range" id="duckAmount" min="0" max="30" step="0.5" value="12" aria-label="Cuánto baja la pista 2 cuando hay voz, en decibelios">
+        <div class="scale"><span>0 · no baja</span><span>−30 dB</span></div></div>
+      <div class="ctl"><label for="duckThreshold">Umbral de voz<output id="duckThresholdOut">−38 dB</output></label>
+        <input type="range" id="duckThreshold" min="-60" max="-20" step="1" value="-38" aria-label="Umbral que detecta la voz: por debajo se considera silencio">
+        <div class="scale"><span>−60 · muy sensible</span><span>−20 dB</span></div></div>
+      <div class="ctl"><label for="duckAttack">Ataque (bajada)<output id="duckAttackOut">80 ms</output></label>
+        <input type="range" id="duckAttack" min="10" max="500" step="10" value="80" aria-label="Ataque del duck en milisegundos: lo rápido que baja la música al empezar la voz">
+        <div class="scale"><span>10 ms · inmediata</span><span>500 ms</span></div></div>
+      <div class="ctl"><label for="duckRelease">Liberación (subida)<output id="duckReleaseOut">450 ms</output></label>
+        <input type="range" id="duckRelease" min="100" max="2000" step="50" value="450" aria-label="Liberación del duck en milisegundos: lo rápido que sube la música en los silencios">
+        <div class="scale"><span>100 ms</span><span>2 s · suave</span></div></div>
+    </div>
+  </section>
   <div class="clip-panel" id="clipPanel"></div>
   <div class="mix-export">
     <button class="btn" data-action="playSel" data-need="selection"><svg class="ic"><use href="#i-play"/></svg>Escuchar selección</button>
@@ -1626,7 +1685,7 @@
 </footer>
 
 <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" hidden>
-<input type="file" id="cutInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" multiple hidden>
+<input type="file" id="track2Input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" multiple hidden>
 <input type="file" id="insertInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" hidden>
 
 <!-- Transporte inferior mínimo: tiempo · REC · PLAY · Bucle · Exportar.
@@ -1651,11 +1710,12 @@
       <div class="quick">
         <button class="btn" data-action="newAudio"><svg class="ic"><use href="#i-new"/></svg>Audio nuevo (crónica vacía)</button>
         <button class="btn" data-action="open"><svg class="ic"><use href="#i-folder"/></svg>Abrir archivo de audio</button>
-        <button class="btn" data-action="addCuts"><svg class="ic"><use href="#i-folder"/></svg>Añadir cortes (pista 2)</button>
+        <button class="btn" data-action="addTrack2"><svg class="ic"><use href="#i-folder"/></svg>Añadir música a la pista 2</button>
+        <button class="btn" data-action="toggleMultipista"><svg class="ic"><use href="#i-sliders"/></svg>Multipista: poner / quitar pista 2</button>
         <button class="btn finish" data-action="finalize" data-need="mix"><svg class="ic"><use href="#i-finish"/></svg>Finalizar crónica (compresor y limitador)</button>
         <button class="btn" data-action="exportMixMp3" data-need="mix"><svg class="ic"><use href="#i-sliders"/></svg>Exportar mezcla crónica</button>
         <button class="btn" data-action="split" data-need="mix"><svg class="ic"><use href="#i-split"/></svg>Dividir en dos audios</button>
-        <button class="btn" data-action="insertAudio" data-need="mix"><svg class="ic"><use href="#i-insert"/></svg>Insertar audio donde señalo</button>
+        <button class="btn" data-action="insertAudio" data-need="mix"><svg class="ic"><use href="#i-insert"/></svg>Insertar audio en la pista de voz</button>
         <button class="btn" data-action="silences" data-need="mix"><svg class="ic"><use href="#i-silence"/></svg>Reducir silencios</button>
         <button class="btn" data-action="trimBlanks" data-need="mix"><svg class="ic"><use href="#i-trim"/></svg>Quitar blancos inicio/final</button>
         <button class="btn" data-action="joinAll" data-need="mix"><svg class="ic"><use href="#i-check"/></svg>Juntar audios (cerrar huecos)</button>
@@ -1720,11 +1780,11 @@
         </label>
         <label class="scope-card" id="cardMixAll">
           <input type="radio" name="expScope" value="mixAll">
-          <span><b>Mezcla crónica completa</b><small id="subMixAll">Voz + cortes de la pista 2</small></span>
+          <span><b>Mezcla crónica completa</b><small id="subMixAll">Voz + música de la pista 2, con duck</small></span>
         </label>
         <label class="scope-card" id="cardMixSel">
           <input type="radio" name="expScope" value="mixSel">
-          <span><b>Mezcla: solo lo seleccionado</b><small id="subMixSel">Voz + cortes entre entrada y salida</small></span>
+          <span><b>Mezcla: solo lo seleccionado</b><small id="subMixSel">Voz + música entre entrada y salida, con duck</small></span>
         </label>
       </div>
       <label class="sil-check fin-check" for="expFinalize">
@@ -1806,7 +1866,7 @@
       <button class="tbtn" id="silClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
       <div class="scope-note" id="silScopeNote"></div>
-      <p>Las pausas largas se borran y la grabación <b>se junta sin huecos</b>, como si hubieras hablado seguido. Los cortes de la pista 2 se mueven a la vez para que la crónica no se descuadre, y siempre puedes <b>deshacer</b>.</p>
+      <p>Las pausas largas se borran y la grabación <b>se junta sin huecos</b>, como si hubieras hablado seguido. La música de la pista 2 se mueve a la vez para que la crónica no se descuadre, y siempre puedes <b>deshacer</b>.</p>
       <div class="ctl"><label for="silThreshold">Qué cuenta como silencio (umbral)<output id="silThresholdOut">−40 dB</output></label>
         <input type="range" id="silThreshold" min="-60" max="-20" step="1" value="-40">
         <div class="scale"><span>−60 dB · solo silencio total</span><span>−20 dB · también voz bajita</span></div></div>
@@ -1853,7 +1913,7 @@
       <button class="tbtn" id="finClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
       <div class="scope-note" id="finScopeNote"></div>
-      <p>Equilibra el nivel de <b>todas las partes</b> —la voz floja sube y el corte fuerte baja—, aplica un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b> para que no sature al guardarla y exportarla. El resultado queda como una sola pista con nivel de radio, lista para enviar. Puedes <b>escucharlo antes de aplicar</b> y <b>deshacer</b> después si no te gusta.</p>
+      <p>Equilibra el nivel de <b>todas las partes</b> de la voz —la floja sube y la fuerte baja—, respeta el nivel y el <b>duck</b> de la música, aplica un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b> para que no sature al guardarla y exportarla. El resultado queda como una sola pista con nivel de radio, lista para enviar. Puedes <b>escucharlo antes de aplicar</b> y <b>deshacer</b> después si no te gusta.</p>
       <p class="exp-step">Intensidad</p>
       <div class="scope-grid fin-grid" role="radiogroup" aria-label="Intensidad de la finalización">
         <label class="scope-card">
@@ -1889,13 +1949,13 @@
     <div class="body">
       <p><b>Interfaz:</b> el área de edición manda. En vertical la barra de iconos va en <b>dos filas compactas</b> con lo esencial —abrir, <b>Nuevo</b>, deshacer, cortar, recortar, <b>Dividir</b>, <b>Insertar</b>, <b>Juntar</b>, <b>Silencios</b>, <b>Finalizar</b> y zoom— para que la forma de onda sea lo más grande posible; el resto —copiar, pegar, fundidos, normalizar, ganancia, efectos y selección fina— está en <b>Herramientas</b>, arriba a la derecha. En horizontal y en pantalla ancha la barra clásica se ve completa. Abajo quedan el tiempo, <b>Inicio</b> (reproduce desde el segundo cero), <b>REC</b>, el botón <b>Play</b> grande, bucle y exportar. La app arranca vacía, lista para abrir un archivo o grabar. <b>Gira el móvil</b> a horizontal y el editor aprovecha todo el ancho y alto; con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
       <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
-      <p><b>Crónica multipista:</b> en la pestaña «Crónica» la pista 1 es tu voz (grabada o cargada) y en la pista 2 añades cortes: arrástralos por la línea de tiempo, recórtalos por sus asas laterales y ajusta el volumen y los fundidos de cada corte en el panel inferior. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Cortes»): se oirá solo esa y la otra quedará apagada a la vista. Si tocas SOLO en las dos, o en ninguna, o el botón <b>Ambas</b>, se escuchan las dos siempre. El SOLO es solo de escucha: al exportar, la mezcla sigue llevando voz y cortes. Al exportar puedes guardar la mezcla completa o solo la selección, en WAV o MP3. Todo el procesamiento ocurre en tu dispositivo.</p>
-      <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b>: equilibra el nivel de <b>todas las partes</b> (la voz floja sube, el corte fuerte baja), mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando el nivel medio en zona de radio y sin saturar al guardar y exportar. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese proceso se aplique solo al archivo que sale, sin tocar tu edición.</p>
-      <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos cortes el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
-      <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Crónica</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles: ahí puedes <b>arrastrar cualquier audio de la pista de arriba a la de abajo y al revés</b>, abrir un hueco arrastrando la parte siguiente. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —la pista se separa justo ahí, entra el audio nuevo y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
-      <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo los cortes a la vez. Todo se puede deshacer.</p>
+      <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
+      <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b>: equilibra el nivel de <b>todas las partes</b> (la voz floja sube, la fuerte baja; la música conserva su nivel y su duck), mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando el nivel medio en zona de radio y sin saturar al guardar y exportar. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese proceso se aplique solo al archivo que sale, sin tocar tu edición.</p>
+      <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos casos el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
+      <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Multipista</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles de la pista de voz. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —entra <b>siempre en la misma pista del micrófono</b>, que se separa justo ahí, y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
+      <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo la música a la vez. Todo se puede deshacer.</p>
       <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
-      <p><b>Micrófono:</b> tocar <b>REC</b> abajo, «Grabar voz» o «Grabar corte» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. Al detener, la grabación se normaliza para que al reproducirla se escuche fuerte por el altavoz.</p>
+      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. Al detener va siempre a la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
       <table class="keys" id="keysTable"></table>
     </div>
     <footer><button class="btn primary" id="helpOk">Entendido</button></footer>
@@ -1983,8 +2043,8 @@
   <div class="selmenu-grid">
     <button class="selact cut-reduce" data-selact="cutReduce"><svg class="ic"><use href="#i-cut"/></svg><span><b>Cortar y reducir</b><small>Elimina este fragmento y junta el audio cerrando el hueco: la crónica se acorta. El fragmento queda copiado.</small></span></button>
     <button class="selact cut-gap" data-selact="cutGap"><svg class="ic"><use href="#i-cut"/></svg><span><b>Cortar</b><small>Extrae este fragmento (queda copiado para pegarlo) y deja silencio en su hueco: la duración no cambia.</small></span></button>
-    <button class="selact" data-selact="split"><svg class="ic"><use href="#i-split"/></svg><span><b>Dividir aquí</b><small>Marca la división en la entrada de la selección sin salir de Editar ni encoger la onda; en Crónica las partes se mueven y se puede insertar otro audio entre ellas</small></span></button>
-    <button class="selact" data-selact="insert"><svg class="ic"><use href="#i-insert"/></svg><span><b>Insertar audio aquí</b><small>En la entrada de la selección la pista se separa, entra el audio que elijas y lo que había continúa después, juntado sin hueco</small></span></button>
+    <button class="selact" data-selact="split"><svg class="ic"><use href="#i-split"/></svg><span><b>Dividir aquí</b><small>Marca la división en la entrada de la selección sin salir de Editar ni encoger la onda; en Multipista las partes se mueven; insertar va siempre a la pista de voz</small></span></button>
+    <button class="selact" data-selact="insert"><svg class="ic"><use href="#i-insert"/></svg><span><b>Insertar audio aquí</b><small>En la entrada de la selección, la pista de voz se separa, entra el audio que elijas y lo que había continúa después, juntado sin hueco</small></span></button>
     <button class="selact" data-selact="silences"><svg class="ic"><use href="#i-silence"/></svg><span><b>Reducir silencios</b><small>Gradúa el umbral y el tiempo a dejar; los silencios largos se borran y el audio se junta</small></span></button>
     <button class="selact" data-selact="listen"><svg class="ic"><use href="#i-play"/></svg><span><b>Escuchar selección</b><small>Reproduce solo entre la entrada y la salida</small></span></button>
     <button class="selact" data-selact="copy"><svg class="ic"><use href="#i-copy"/></svg><span><b>Copiar</b><small>Sin tocar el audio, para pegarlo en el cursor</small></span></button>
@@ -2010,7 +2070,10 @@ var S = {
   playing:false, playSource:null, playStartedAt:0, playOffset:0, playEnd:0, playRate:1, preview:false,
   raf:0, recording:null, micGainDb:12,
   recRequesting:false, recRequestSeq:0, recTarget:"voice", recArmed:false,
-  soloVoice:false, soloCuts:false, suppressTlTapUntil:0,
+  soloVoice:false, soloTrack2:false, suppressTlTapUntil:0,
+  multipista:false, /* opción Multipista: pista 2 (música) activa */
+  track2LevelDb:-6, /* nivel de la pista 2 en los silencios */
+  duck:{on:true,amountDb:12,thresholdDb:-38,attack:0.08,release:0.45},
   mode:"edit", clips:[], selectedClipId:null, clipSeq:0, mixPps:null, tlDragging:false,
   splits:[], /* marcas de division en Editar: la onda sigue grande y en una pista */
   lastSplitTrack:1, pendingInsert:null,
@@ -2033,6 +2096,9 @@ function releaseGesture(id){ if(activeGestureId===id)activeGestureId=null; }
 function clipDur(c){ return Math.max(0.01,c.trimEnd-c.trimStart); }
 function clipEnd(c){ return c.offset+clipDur(c); }
 function mixTotal(){
+  /* Sin multipista, la crónica es solo la pista de voz: la música
+     guardada en la pista 2 no suena ni se exporta hasta reactivarla. */
+  if(!S.multipista)return voiceEnd();
   var t=S.buffer?S.buffer.duration:0;
   S.clips.forEach(function(c){ t=Math.max(t,clipEnd(c)); });
   return t;
@@ -2042,10 +2108,11 @@ function selectedClip(){
   for(var i=0;i<S.clips.length;i++) if(S.clips[i].id===S.selectedClipId) return S.clips[i];
   return null;
 }
-/* Cada audio de la crónica vive en una pista: 1 (arriba, voz) o 2
-   (abajo, cortes), y se puede arrastrar de una a otra. La voz sin
-   dividir sigue siendo S.buffer; al dividirla pasa a ser dos audios
-   de la pista 1. */
+/* Cada audio de la crónica vive en una pista: 1 (arriba, voz del
+   micrófono) o 2 (abajo, música). Insertar y grabar van siempre a
+   la pista 1; la música se añade a la 2 con su nivel y su duck.
+   La voz sin dividir sigue siendo S.buffer; al dividirla pasa a
+   ser dos audios de la pista 1. */
 function clipTrack(c){ return c.track===1?1:2; }
 function clipsOn(track){
   return S.clips.filter(function(c){ return clipTrack(c)===track; })
@@ -2055,31 +2122,34 @@ function trackEnd(track){
   var m=0; clipsOn(track).forEach(function(c){ m=Math.max(m,clipEnd(c)); }); return m;
 }
 function voiceEnd(){ return Math.max(S.buffer?S.buffer.duration:0,trackEnd(1)); }
-function clipAudible(c){ return clipTrack(c)===1?voiceAudible():cutsAudible(); }
+function clipAudible(c){
+  if(clipTrack(c)===2&&!S.multipista)return false;
+  return clipTrack(c)===1?voiceAudible():track2Audible();
+}
 /* Solo por pista, como en una mesa de mezclas: sin ningun SOLO se
    escuchan las dos pistas; con SOLO en una, solo esa; con SOLO en
    las dos, las dos otra vez. Solo afecta a la escucha: la mezcla
-   que se exporta sigue llevando voz y cortes. */
-function anySolo(){ return S.soloVoice||S.soloCuts; }
+   que se exporta sigue llevando voz y música. */
+function anySolo(){ return S.soloVoice||S.soloTrack2; }
 function voiceAudible(){ return !anySolo()||S.soloVoice; }
-function cutsAudible(){ return !anySolo()||S.soloCuts; }
+function track2Audible(){ return !anySolo()||S.soloTrack2; }
 function audibleLabel(){
-  if(voiceAudible()&&cutsAudible())return "Voz + cortes";
-  return voiceAudible()?"Solo voz · pista 1":"Solo cortes · pista 2";
+  if(voiceAudible()&&track2Audible())return "Voz + música";
+  return voiceAudible()?"Solo voz · pista 1":"Solo música · pista 2";
 }
 function syncSoloUI(){
-  var lv=$("laneVoice"), lc=$("laneCuts");
+  var lv=$("laneVoice"), lc=$("laneTrack2");
   if(!lv||!lc)return;
   lv.classList.toggle("solo-on",S.soloVoice);
-  lc.classList.toggle("solo-on",S.soloCuts);
+  lc.classList.toggle("solo-on",S.soloTrack2);
   lv.classList.toggle("track-off",!voiceAudible());
-  lc.classList.toggle("track-off",!cutsAudible());
+  lc.classList.toggle("track-off",!track2Audible());
   $("soloVoiceBtn").setAttribute("aria-pressed",S.soloVoice);
-  $("soloCutsBtn").setAttribute("aria-pressed",S.soloCuts);
+  $("soloTrack2Btn").setAttribute("aria-pressed",S.soloTrack2);
   var st=$("audibleStatus");
   st.textContent=audibleLabel();
-  st.classList.toggle("solo",!(voiceAudible()&&cutsAudible()));
-  $("btnBothTracks").classList.toggle("on",voiceAudible()&&cutsAudible());
+  st.classList.toggle("solo",!(voiceAudible()&&track2Audible()));
+  $("btnBothTracks").classList.toggle("on",voiceAudible()&&track2Audible());
 }
 function restartMixIfPlaying(){
   if(!S.mixPlaying)return;
@@ -2087,21 +2157,21 @@ function restartMixIfPlaying(){
   if(pos<end-0.03)playMix(pos,end); else stopPlayback();
 }
 function toggleSolo(track){
-  if(track==="voice")S.soloVoice=!S.soloVoice; else S.soloCuts=!S.soloCuts;
+  if(track==="voice")S.soloVoice=!S.soloVoice; else S.soloTrack2=!S.soloTrack2;
   syncSoloUI();
   restartMixIfPlaying();
-  $("stMsg").textContent=voiceAudible()&&cutsAudible()
+  $("stMsg").textContent=voiceAudible()&&track2Audible()
     ? (anySolo()
-      ? "SOLO en las dos pistas: se escuchan la voz y los cortes"
-      : "Sin SOLO: se escuchan las dos pistas, voz y cortes")
+      ? "SOLO en las dos pistas: se escuchan la voz y la música"
+      : "Sin SOLO: se escuchan las dos pistas, voz y música")
     : audibleLabel()+" · toca SOLO en la otra pista o «Ambas» para oír las dos (la exportación sigue llevando las dos)";
 }
 function clearSolos(){
-  if(!anySolo()){ $("stMsg").textContent="Ya se están escuchando las dos pistas: voz y cortes"; return; }
-  S.soloVoice=false; S.soloCuts=false;
+  if(!anySolo()){ $("stMsg").textContent="Ya se están escuchando las dos pistas: voz y música"; return; }
+  S.soloVoice=false; S.soloTrack2=false; S.multipista=false;
   syncSoloUI();
   restartMixIfPlaying();
-  $("stMsg").textContent="Escuchando las dos pistas: voz y cortes";
+  $("stMsg").textContent="Escuchando las dos pistas: voz y música";
 }
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 var dur=function(){ return S.buffer?S.buffer.duration:0; };
@@ -2179,7 +2249,7 @@ function loudForMix(from,to){
     if(c.muted||!clipAudible(c))return;
     var a=Math.max(from,c.offset), b=Math.min(to,clipEnd(c));
     if(b>a) analyzeInto(acc,c.buffer,c.trimStart+(a-c.offset),c.trimStart+(b-c.offset),
-      Math.pow(10,c.gainDb/20));
+      Math.pow(10,(c.gainDb+(clipTrack(c)===2?S.track2LevelDb:0))/20));
   });
   return applyLoudGain(acc);
 }
@@ -2243,7 +2313,10 @@ function concat(parts,ch,sr){
   return out;
 }
 function spliceReplace(buf,startSec,endSec,replacement){
-  var ch=buf.numberOfChannels,sr=buf.sampleRate,parts=[];
+  /* Si lo insertado es estéreo (la grabación del micrófono), la pista
+     pasa a estéreo: nunca se pierde un canal al empalmar. */
+  var ch=Math.min(2,Math.max(buf.numberOfChannels,
+    replacement?replacement.numberOfChannels:0)),sr=buf.sampleRate,parts=[];
   if(startSec>0.0005) parts.push(extract(buf,0,startSec));
   if(replacement) parts.push(replacement);
   if(endSec<buf.duration-0.0005) parts.push(extract(buf,endSec,buf.duration));
@@ -2414,7 +2487,10 @@ function snapshotClips(){
 function makeSnapshot(label){
   return {buffer:S.buffer,selection:S.selection?{start:S.selection.start,end:S.selection.end}:null,
     cursor:S.cursor,label:label,clips:snapshotClips(),selectedClipId:S.selectedClipId,
-    splits:S.splits.slice()};
+    splits:S.splits.slice(),multipista:S.multipista,
+    track2LevelDb:S.track2LevelDb,
+    duck:{on:S.duck.on,amountDb:S.duck.amountDb,thresholdDb:S.duck.thresholdDb,
+      attack:S.duck.attack,release:S.duck.release}};
 }
 function trimHistory(){
   var bufSamples=function(h){ return h.buffer?h.buffer.length*h.buffer.numberOfChannels:0; };
@@ -2438,6 +2514,11 @@ function restore(h){
   var spanBefore=S.viewEnd-S.viewStart;
   S.buffer=h.buffer; S.selection=h.selection;
   S.splits=h.splits?h.splits.slice():[];
+  if(h.duck){ S.duck=h.duck; S.track2LevelDb=h.track2LevelDb; S.multipista=!!h.multipista; }
+  if(!S.multipista&&S.mode==="mix"){
+    S.mode="edit"; $("editMode").hidden=false; $("mixMode").hidden=true;
+  }
+  syncDuckUI();
   if(h.clips){ S.clips=h.clips; S.selectedClipId=h.selectedClipId; }
   S.cursor=clamp(h.cursor,0,Math.max(dur(),mixTotal()));
   if(S.mode==="edit"&&clipsOn(1).length) flattenVoiceClips();
@@ -2726,11 +2807,15 @@ function refresh(){
     $("stFile").textContent="Sin archivo"; $("stView").textContent="Vista —"; $("zoomLabel").textContent="100%";
   }
   syncSoloUI();
+  var mb=$("btnMultipista");
+  if(mb){ mb.classList.toggle("on",S.multipista);
+    mb.setAttribute("aria-pressed",S.multipista); }
   updateTimecode();
   draw();
   if(S.mode==="mix"&&!S.tlDragging) renderMix();
 }
 function setMode(m){
+  if(m==="mix"&&!S.multipista){ S.multipista=true; syncDuckUI(); }
   if(S.mode===m){ refresh(); return; }
   stopPlayback(true);
   var joined=false, parts=0;
@@ -2744,10 +2829,10 @@ function setMode(m){
   if(m==="mix") requestAnimationFrame(function(){ renderMix(); });
   toast(m==="mix"
     ? (parts>1
-      ? "Crónica multipista: tus "+parts+" partes ya son audios movibles; arrástralos entre pistas o inserta otro en el hueco"
-      : "Crónica multipista: arrastra audios entre la pista 1 y la 2")
+      ? "Multipista: tus "+parts+" partes de voz ya son audios movibles en la pista 1; la música va en la 2, con su nivel y duck"
+      : "Multipista: pista 1 tu voz, pista 2 la música con nivel propio y duck")
     : joined
-      ? "Voz unida en una sola pista para editarla (los cortes de la pista 2 siguen en Crónica)"
+      ? "Voz unida en una sola pista para editarla (la música de la pista 2 sigue en Multipista)"
       : "Editar voz: mueve las asas de entrada y salida con el dedo");
 }
 function updateTimecode(){
@@ -2858,7 +2943,7 @@ function tick(){
 }
 function togglePlay(){
   if(S.mode==="mix"){
-    if(!hasMix()){ toast("Graba o carga la voz, o añade un corte, para escuchar la crónica",true); return; }
+    if(!hasMix()){ toast("Graba o carga la voz, o añade música, para escuchar la crónica",true); return; }
     if(S.mixPlaying){ S.cursor=currentPos(); stopMixSources(); syncPlayIcons(); refresh(); return; }
     stopSource();
     var mfrom,mto;
@@ -2960,6 +3045,16 @@ window.addEventListener("drop",function(e){
 function dbToGain(db){ return Math.pow(10,db/20); }
 /* Deja la grabación con el pico a -1 dB para que se escuche fuerte por el altavoz.
    La subida se limita a +36 dB para no disparar el ruido de fondo de una toma casi muda. */
+/* La grabación queda siempre en estéreo, por los dos canales: si la
+   entrada es estéreo se conserva tal cual y si el micrófono entrega
+   mono, se duplica a izquierdo y derecho. */
+function ensureStereo(buf){
+  if(buf.numberOfChannels===2)return buf;
+  var out=makeBuffer(2,buf.length,buf.sampleRate);
+  out.copyToChannel(buf.getChannelData(0),0);
+  out.copyToChannel(buf.getChannelData(buf.numberOfChannels>1?1:0),1);
+  return out;
+}
 function normalizeRecording(buf){
   var peak=0,c,i,d;
   for(c=0;c<buf.numberOfChannels;c++){ d=buf.getChannelData(c);
@@ -3064,9 +3159,9 @@ function showRecPanel(state){
     vuReset();
   }
   if(ready){
-    $("recHint").textContent=S.recTarget==="clip"
-      ? "El corte irá a la pista 2 cuando pulses REC (o al hueco del cursor, juntándose)"
-      : (S.buffer?"Se insertará en el cursor cuando pulses REC":"Tu voz quedará como pista 1 cuando pulses REC");
+    $("recHint").textContent=S.buffer
+      ? "Se grabará en estéreo y se insertará en la pista de voz, en el cursor"
+      : "Tu voz se grabará en estéreo (dos canales) en la pista 1";
   }
   if(asking) $("recHint").textContent="Si sale el aviso del navegador, toca «Permitir»";
 }
@@ -3087,7 +3182,7 @@ function armRecording(target){
     toast("Ya pulsaste REC y se está pidiendo el permiso: si sale el aviso, toca «Permitir»");
     return;
   }
-  S.recTarget=target||"voice";
+  S.recTarget="voice"; /* el micrófono graba siempre en la pista de voz */
   S.recArmed=true;
   hideMicHelp();
   showRecPanel("ready");
@@ -3195,15 +3290,26 @@ function beginRecording(stream,target,seq){
     setRecAsking(false);
     hideMicHelp();
     var chunks=[], t0=Date.now(), cancelled=false;
-    /* Cadena de entrada: micrófono → ganancia ajustable → compresor/limitador → grabadora.
-       Así la ganancia actúa de verdad sobre lo que se graba, no solo sobre el medidor,
-       y el limitador evita que la subida sature. */
+    /* Cadena de entrada en estéreo: micrófono (2 canales) → ganancia
+       ajustable → compresor/limitador → grabadora. Cada nodo se fija
+       a 2 canales para que ningún paso mezcle a mono: si la entrada
+       es mono se duplica a los dos canales y si es estéreo (una
+       interfaz, por ejemplo) se conserva izquierdo y derecho.
+       La ganancia actúa de verdad sobre lo que se graba, no solo
+       sobre el medidor, y el limitador evita que la subida sature. */
     var src=S.ctx.createMediaStreamSource(stream);
     var gainNode=S.ctx.createGain(); gainNode.gain.value=dbToGain(S.micGainDb);
     var comp=S.ctx.createDynamicsCompressor();
     comp.threshold.value=-12; comp.knee.value=6; comp.ratio.value=12;
     comp.attack.value=0.003; comp.release.value=0.25;
     var dest=S.ctx.createMediaStreamDestination();
+    [src,gainNode,comp,dest].forEach(function(node){
+      try{
+        node.channelCount=2;
+        node.channelCountMode="explicit";
+        node.channelInterpretation="speakers";
+      }catch(e){}
+    });
     var an=S.ctx.createAnalyser(); an.fftSize=1024;
     src.connect(gainNode); gainNode.connect(comp); comp.connect(dest); comp.connect(an);
     var rec;
@@ -3214,9 +3320,9 @@ function beginRecording(stream,target,seq){
     vuReset();
     $("btnRec").className="tbtn rec on";
     setRecAsking(false);
-    $("recHint").textContent=target==="clip"
-      ? "Al detener quedará como corte en la pista 2"
-      : (S.buffer?"Se insertará en el cursor al detener":"Habla cerca del micrófono");
+    $("recHint").textContent=S.buffer
+      ? "Grabando en estéreo · se insertará en la pista de voz al detener"
+      : "Grabando en estéreo · habla cerca del micrófono";
     var peakHold=0;
     timer=setInterval(function(){
       var s=Math.floor((Date.now()-t0)/1000);
@@ -3229,9 +3335,9 @@ function beginRecording(stream,target,seq){
       if(Date.now()-t0>1800){
         if(peakHold>0.97) $("recHint").textContent="Nivel muy alto: baja la ganancia";
         else if(peakHold<0.08) $("recHint").textContent="Nivel bajo: acércate o sube la ganancia";
-        else $("recHint").textContent=target==="clip"
-          ? "Buen nivel · al detener será un corte de la pista 2"
-          : (S.buffer?"Buen nivel · se insertará en el cursor":"Buen nivel · al detener se normalizará para el altavoz");
+        else $("recHint").textContent=S.buffer
+          ? "Buen nivel · se insertará en la pista de voz"
+          : "Buen nivel · al detener se normalizará para el altavoz";
       }
     },120);
     rec.ondataavailable=function(e){ if(e.data.size)chunks.push(e.data); };
@@ -3244,7 +3350,8 @@ function beginRecording(stream,target,seq){
       speakerSession("playback");
       if(cancelled){ toast("Grabación cancelada"); return; }
       var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
-      blobToArrayBuffer(blob).then(function(ab){ return S.ctx.decodeAudioData(ab); }).then(function(raw){
+      blobToArrayBuffer(blob).then(function(ab){ return S.ctx.decodeAudioData(ab); }).then(function(decoded){
+        var raw=ensureStereo(decoded);
         /* Blancos fuera antes de normalizar, para que el ruido de
            fondo no se suba con la voz: crónica lista al detener. */
         var blankNote="", rawDur=raw.duration;
@@ -3260,26 +3367,16 @@ function beginRecording(stream,target,seq){
           }
         }
         var norm=normalizeRecording(raw), buf=norm.buffer;
-        var note=(norm.gainDb>=1
+        var note=" · estéreo, dos canales"+(norm.gainDb>=1
           ? " · normalizada (+"+norm.gainDb.toFixed(0)+" dB) para escucharse fuerte por el altavoz"
           : " · ya entraba con buen nivel")+blankNote;
-        if(target==="clip"){
-          if(insertBufferInGap(buf,"Corte grabado")){
-            toast("Corte grabado e insertado en el hueco, juntado con la parte siguiente: "+fmt(buf.duration)+note);
-          }else{
-            addClip(buf,"Corte grabado",S.cursor,2);
-            setMode("mix");
-            toast("Corte grabado en la pista 2: "+fmt(buf.duration)+note+" · arrástralo para colocarlo, también a la pista de arriba");
-          }
-        }
-        else if(!S.buffer&&hasMix()){
-          if(!insertBufferInGap(buf,"Grabación")){
-            addClip(buf,"Grabación",S.cursor,1);
-            setMode("mix"); refresh();
-            toast("Grabación en la pista 1: "+fmt(buf.duration)+note);
-          }else{
-            toast("Grabación insertada en el hueco y juntada con la parte siguiente: "+fmt(buf.duration)+note);
-          }
+        /* La grabación va siempre a la pista del micrófono (la 1):
+           si ya hay voz, se inserta donde señala el cursor y lo de
+           después continúa; la música se desplaza con ella. */
+        if(!S.buffer&&hasMix()){
+          insertAudioBuffer(buf,"Grabación",
+            {at:clamp(S.selection?S.selection.start:S.cursor,0,mixTotal()),mode:"mix"});
+          toast("Grabación en la pista de voz: "+fmt(buf.duration)+note);
         }
         else if(!S.buffer){ setBuffer(buf,"grabacion"); toast("Grabación lista: "+fmt(buf.duration)+note); }
         else{
@@ -3287,8 +3384,13 @@ function beginRecording(stream,target,seq){
           var at=S.selection?S.selection.start:S.cursor;
           var end=S.selection?S.selection.end:S.cursor;
           adjustSplitsForReplace(at,end,buf.duration);
+          var delta=buf.duration-(end-at);
+          S.clips.forEach(function(c){
+            if(clipTrack(c)===2&&c.offset>=at-0.001)
+              c.offset=Math.max(0,c.offset+delta);
+          });
           var nb=spliceReplace(S.buffer,at,end,buf);
-          afterEdit(nb,"Grabación insertada en "+fmt(at)+" ("+fmt(buf.duration)+")"+note,
+          afterEdit(nb,"Grabación insertada en la pista de voz en "+fmt(at)+" ("+fmt(buf.duration)+")"+note,
             {start:at,end:at+buf.duration},at);
         }
       }).catch(function(e){
@@ -3314,8 +3416,7 @@ function startRecording(target){
     return;
   }
   if(S.recRequesting) return;
-  target=target||S.recTarget||"voice";
-  S.recTarget=target;
+  target="voice"; S.recTarget="voice";
   S.recArmed=false;
   var seq=++S.recRequestSeq;
   S.recRequesting=true;
@@ -3386,6 +3487,7 @@ function startRecording(target){
   /* Ajustes como «ideal», nunca obligatorios, para que ningún iPhone
      rechace la petición por no cumplirlos. */
   attempt({audio:{
+    channelCount:{ideal:2},
     echoCancellation:{ideal:false},
     noiseSuppression:{ideal:false},
     autoGainControl:{ideal:true}
@@ -3401,7 +3503,7 @@ function startRecording(target){
   },9000);
 }
 $("recStart").addEventListener("click",function(){
-  startRecording(S.recTarget||(S.mode==="mix"?"clip":"voice"));
+  startRecording("voice");
 });
 $("recStop").addEventListener("click",function(){ if(S.recording)S.recording.rec.stop(); });
 $("recCancel").addEventListener("click",function(){
@@ -3424,7 +3526,7 @@ $("recCancel").addEventListener("click",function(){
 });
 /* Reintentar pide el permiso otra vez en ese mismo toque, siempre. */
 $("micRetryBtn").addEventListener("click",function(){
-  var t=S.recTarget||"voice";
+  var t="voice";
   hideMicHelp();
   startRecording(t);
 });
@@ -3452,14 +3554,13 @@ function doCut(){ if(doCopy(true)) doDelete("cortar"); }
 function doPaste(){
   if(!S.clipboard){ toast("No hay nada copiado todavía",true); return; }
   if(S.mode==="mix"&&insertBufferInGap(cloneBuffer(S.clipboard),"Pegado")){
-    toast("Pegado en el hueco y juntado con la parte siguiente sin dejar silencio");
+    toast("Pegado en la pista de voz y juntado con la parte siguiente sin dejar silencio");
     return;
   }
   if(!S.buffer){
     if(hasMix()){
-      addClip(cloneBuffer(S.clipboard),"Pegado",S.cursor,1);
-      setMode("mix"); refresh();
-      toast("Pegado en la pista 1 en "+fmt(S.cursor));
+      insertAudioBuffer(cloneBuffer(S.clipboard),"Pegado",
+        {at:clamp(S.cursor,0,mixTotal()),mode:"mix"});
       return;
     }
     setBuffer(cloneBuffer(S.clipboard),"pegado");
@@ -3468,6 +3569,11 @@ function doPaste(){
   pushHistory("pegar");
   var at=S.selection?S.selection.start:S.cursor, end=S.selection?S.selection.end:S.cursor;
   adjustSplitsForReplace(at,end,S.clipboard.duration);
+  var pasteDelta=S.clipboard.duration-(end-at);
+  S.clips.forEach(function(c){
+    if(clipTrack(c)===2&&c.offset>=at-0.001)
+      c.offset=Math.max(0,c.offset+pasteDelta);
+  });
   var nb=spliceReplace(S.buffer,at,end,S.clipboard);
   afterEdit(nb,"Pegado en "+fmt(at),{start:at,end:at+S.clipboard.duration},at);
 }
@@ -3493,8 +3599,8 @@ function clearSel(){ S.selection=null; refresh(); }
    cerrando el hueco (la crónica se acorta).
    «Cortar»: el fragmento se extrae y queda silencio en su hueco,
    sin acortar nada. En ambos casos el fragmento queda copiado.
-   Los cortes de la pista 2 se mueven/recortan a la vez para que
-   la crónica no se descuadre; un corte que cruza el fragmento se
+   La música de la pista 2 se mueve/recorta a la vez para que la
+   crónica no se descuadre; un audio que cruza el fragmento se
    parte en dos. */
 function transformClips(s,e,mode){
   if(S.splits.length&&mode!=="gap"){
@@ -3676,7 +3782,7 @@ function mixVoiceToBuffer(){
 }
 /* Al volver a Editar, los audios de la pista 1 se unen en la pista de
    voz de siempre (con sus huecos como silencio) para poder editarla
-   con las asas; los de la pista 2 se quedan como cortes. */
+   con las asas; la música de la pista 2 se queda en su pista. */
 function flattenVoiceClips(){
   if(!clipsOn(1).length)return false;
   var wasFit=S.viewEnd-S.viewStart>=voiceEnd()-0.001;
@@ -3753,7 +3859,7 @@ function joinSplits(){
 $("splitToMix").addEventListener("click",function(){ setMode("mix"); });
 $("splitJoin").addEventListener("click",function(){ joinSplits(); });
 /* Al insertar o sustituir un tramo, las marcas de división se
-   desplazan con el audio para seguir señalando el mismo corte. */
+   desplazan con el audio para seguir señalando la misma división. */
 function adjustSplitsForReplace(start,end,newDur){
   if(!S.splits.length)return;
   var delta=newDur-(end-start), out=[];
@@ -3788,7 +3894,7 @@ function splitAction(){
       pushHistory("dividir en dos audios");
       splitClipAt(target,point);
       refresh();
-      toast("Dividido en dos audios en "+fmt(point)+" (pista "+clipTrack(target)+"): arrástralos entre pistas o inserta un audio en el hueco y se juntará sin dejar silencio");
+      toast("Dividido en dos audios en "+fmt(point)+" (pista "+clipTrack(target)+")"+(clipTrack(target)===1?": inserta un audio ahí y entrará en la voz, juntado sin dejar silencio":""));
       return;
     }
     if(!S.buffer){
@@ -3819,7 +3925,7 @@ function splitAction(){
   if(S.mode==="mix"){
     var parts=materializeSplits();
     refresh();
-    toast("Pista dividida en "+parts+" audios en "+fmt(point)+": arrastra la parte siguiente para abrir un hueco, o inserta un audio justo ahí y se juntarán sin dejar silencio");
+    toast("Voz dividida en "+parts+" audios en "+fmt(point)+": inserta un audio justo ahí y entrará en la pista de voz, juntado sin dejar silencio");
     return;
   }
   refresh();
@@ -3828,32 +3934,26 @@ function splitAction(){
   var to=idx<S.splits.length-1?S.splits[idx+1]:dur();
   toast("Dividido en "+fmt(point)+": parte "+(idx+1)+" ("+fmt(from)+" → "+fmt(point)+") y parte "
     +(idx+2)+" ("+fmt(point)+" → "+fmt(to)+"). Sigues en Editar con la onda grande; "
-    +"toca Crónica solo si quieres mover las partes o insertar un audio entre ellas.");
+    +"toca Multipista solo si quieres mover las partes; insertar va siempre a la pista de voz.");
 }
-/* ¿Hay un hueco (o el corte de una división) en el cursor donde
-   insertar juntando? Se mira primero la pista del audio elegido o
-   de la última división. */
+/* ¿Hay un hueco (o el punto de una división) en la pista de voz
+   donde insertar juntando? Insertar va siempre a la pista 1. */
 function findInsertPoint(allowBuffer){
   var t=S.selection?S.selection.start:S.cursor;
-  var sel=selectedClip();
-  var pref=sel?clipTrack(sel):(S.lastSplitTrack||1);
-  var order=pref===1?[1,2]:[2,1];
-  for(var k=0;k<order.length;k++){
-    var track=order[k], list=clipsOn(track), prev=null, next=null;
-    list.forEach(function(c){
-      if(clipEnd(c)<=t+0.02)prev=c;
-      if(!next&&c.offset>=t-0.02)next=c;
-    });
-    if(prev&&next){
-      var gap=next.offset-clipEnd(prev);
-      if(gap>0.03&&t>=clipEnd(prev)-0.02&&t<=next.offset+0.02)
-        return {track:track,at:clipEnd(prev),nextId:next.id};
-      if(Math.abs(clipEnd(prev)-t)<0.07&&Math.abs(next.offset-t)<0.07)
-        return {track:track,at:clipEnd(prev),nextId:next.id};
-    }
-    if(!prev&&next&&track===1&&next.offset>0.03&&t<next.offset)
-      return {track:track,at:0,nextId:next.id};
+  var list=clipsOn(1), prev=null, next=null;
+  list.forEach(function(c){
+    if(clipEnd(c)<=t+0.02)prev=c;
+    if(!next&&c.offset>=t-0.02)next=c;
+  });
+  if(prev&&next){
+    var gap=next.offset-clipEnd(prev);
+    if(gap>0.03&&t>=clipEnd(prev)-0.02&&t<=next.offset+0.02)
+      return {track:1,at:clipEnd(prev),nextId:next.id};
+    if(Math.abs(clipEnd(prev)-t)<0.07&&Math.abs(next.offset-t)<0.07)
+      return {track:1,at:clipEnd(prev),nextId:next.id};
   }
+  if(!prev&&next&&next.offset>0.03&&t<next.offset)
+    return {track:1,at:0,nextId:next.id};
   if(allowBuffer&&S.buffer&&!clipsOn(1).length&&t>0.02&&t<dur()-0.02)
     return {buffer:true,at:t};
   return null;
@@ -3866,6 +3966,11 @@ function insertClipRipple(buf,name,track,at,opts){
   var c=addClip(buf,name,at,track);
   c.fadeIn=0; c.fadeOut=0;
   following.forEach(function(o){ o.offset=Math.max(0,o.offset+delta); });
+  /* La otra pista se desplaza lo mismo: la música sigue alineada
+     con la voz que va después de lo insertado. */
+  if(delta)clipsOn(track===1?2:1).forEach(function(o){
+    if(o.offset>at+0.001)o.offset=Math.max(0,o.offset+delta);
+  });
   S.selectedClipId=c.id;
   S.lastSplitTrack=track;
   S.cursor=at+buf.duration; S.selection=null;
@@ -3876,7 +3981,7 @@ function insertBufferInGap(buf,name){
   if(!point)return null;
   var c=insertClipRipple(buf,name,point.track,point.at);
   if(S.mode!=="mix")setMode("mix"); else refresh();
-  toast("Insertado en el hueco de la pista "+point.track+" y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal()));
+  toast("Insertado en la pista de voz y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal()));
   return c;
 }
 /* Botón Insertar de la barra: donde señalo (la entrada de la
@@ -3893,61 +3998,49 @@ function insertAudioAction(){
   var total=S.mode==="mix"?mixTotal():dur();
   var at=clamp(S.selection?S.selection.start:S.cursor,0,total);
   S.pendingInsert={at:at,mode:S.mode};
-  toast("Elige el audio a insertar en "+fmt(at)+": lo que hay ahí continuará después, juntado");
+  toast("Elige el audio a insertar en la pista de voz en "+fmt(at)+": lo que hay ahí continuará después, juntado");
   $("insertInput").click();
 }
 function insertGapAction(){ insertAudioAction(); }
-/* Mete buf en el punto señalado separando la pista. En Editar se
-   empalma en la voz y los cortes de después se desplazan a la vez
-   para no descuadrar la crónica. En Crónica, si el punto cae dentro
-   de un audio, ese audio se divide ahí y la parte siguiente se
-   junta al final del insertado; si cae en un hueco, el hueco se
-   cierra igual. Queda seleccionado el audio insertado, para verlo. */
+/* Mete buf en la pista de voz en el punto señalado, separándola:
+   lo de después continúa juntado y la música se desplaza a la vez
+   para no descuadrar la crónica. */
 function insertAudioBuffer(buf,name,point){
   var at=point.at;
-  if(point.mode==="edit"&&S.buffer){
-    if(clipsOn(1).length)flattenVoiceClips();
+  /* Insertar va SIEMPRE a la misma pista del micrófono (la 1, voz),
+     estés en Editar o en Multipista y tengas lo que tengas elegido:
+     la pista se separa donde señalas, entra el audio y lo que había
+     continúa después, juntado sin hueco. La música de la pista 2 se
+     desplaza con la voz para no descuadrarse. */
+  if(S.buffer&&!clipsOn(1).length){
     at=clamp(at,0,dur());
-    pushHistory("insertar audio");
+    pushHistory("insertar audio en la voz");
     adjustSplitsForReplace(at,at,buf.duration);
-    S.clips.forEach(function(c){ if(c.offset>=at-0.001)c.offset+=buf.duration; });
-    var nb=spliceReplace(S.buffer,at,at,buf);
-    afterEdit(nb,"«"+name+"» insertado en "+fmt(at)+": lo que había continúa en "
-      +fmt(at+buf.duration)+", juntado sin hueco · ahora dura "+fmt(nb.duration),
-      {start:at,end:at+buf.duration},at+buf.duration);
-    return;
-  }
-  /* Crónica: pista del audio elegido si el punto cae en él; si no,
-     la voz (pista 1) cuando es un buffer sin dividir y el punto está
-     dentro de ella; en otro caso, la pista de la última división. */
-  var sel=selectedClip(), track=null;
-  if(sel&&at>=sel.offset-0.02&&at<=clipEnd(sel)+0.02)track=clipTrack(sel);
-  if(track===null&&S.buffer&&!clipsOn(1).length&&at<=dur()+0.02){
-    pushHistory("insertar audio");
-    at=clamp(at,0,dur());
     S.clips.forEach(function(c){ if(c.offset>=at-0.001)c.offset+=buf.duration; });
     S.buffer=spliceReplace(S.buffer,at,at,buf);
     S.selection={start:at,end:at+buf.duration};
     S.cursor=at+buf.duration;
-    if(S.mode!=="mix")setMode("mix"); else refresh();
-    toast("«"+name+"» insertado en la voz en "+fmt(at)+": lo que había continúa después, juntado sin hueco · la crónica dura ahora "+fmt(mixTotal()));
+    if(point.mode==="edit"){ S.viewStart=0; S.viewEnd=dur(); refresh(); }
+    else if(S.mode!=="mix")setMode("mix"); else refresh();
+    toast("«"+name+"» insertado en la pista de voz en "+fmt(at)
+      +": lo que había continúa en "+fmt(at+buf.duration)
+      +", juntado sin hueco · ahora dura "+fmt(S.mode==="mix"?mixTotal():dur()));
     return;
   }
-  if(track===null)track=clipsOn(1).length||!clipsOn(2).length?1:2;
-  var list=clipsOn(track);
-  if(list.length&&at>trackEnd(track))at=trackEnd(track); /* al final: pegado al último */
+  var list=clipsOn(1);
+  at=clamp(at,0,Math.max(mixTotal(),trackEnd(1)));
   var inside=null;
   list.forEach(function(c){
     if(at>c.offset+0.05&&at<clipEnd(c)-0.05)inside=c;
   });
-  pushHistory("insertar audio");
-  if(inside)splitClipAt(inside,at); /* separar la pista justo ahí */
-  var c=insertClipRipple(buf,name,track,at,{history:false});
+  pushHistory("insertar audio en la voz");
+  if(inside)splitClipAt(inside,at); /* separar la voz justo ahí */
+  var c=insertClipRipple(buf,name,1,at,{history:false});
   c.fadeIn=0; c.fadeOut=0;
   S.selection={start:at,end:at+buf.duration};
   S.cursor=at+buf.duration;
   if(S.mode!=="mix")setMode("mix"); else refresh();
-  toast("«"+name+"» insertado en la pista "+track+" en "+fmt(at)
+  toast("«"+name+"» insertado en la pista de voz en "+fmt(at)
     +": lo que había continúa en "+fmt(at+buf.duration)
     +", juntado sin hueco · la crónica dura ahora "+fmt(mixTotal()));
 }
@@ -3960,7 +4053,7 @@ $("insertInput").addEventListener("change",function(e){
     point={at:clamp(S.selection?S.selection.start:S.cursor,0,S.mode==="mix"?mixTotal():dur()),mode:S.mode};
   }
   ensureCtx();
-  toast("Insertando «"+file.name+"» en "+fmt(point.at)+"…");
+  toast("Insertando «"+file.name+"» en la pista de voz en "+fmt(point.at)+"…");
   file.arrayBuffer().then(function(ab){ return S.ctx.decodeAudioData(ab); })
   .then(function(buf){
     insertAudioBuffer(buf,file.name.replace(/\.[^.]+$/,""),point);
@@ -3970,7 +4063,7 @@ $("insertInput").addEventListener("change",function(e){
 });
 /* Botón Juntar: deja los audios pegados unos con otros en un solo
    conjunto. Quita las marcas de división de Editar y cierra los
-   huecos entre audios de cada pista (el primer corte de la pista 2
+   huecos entre audios de cada pista (la música de la pista 2
    conserva su sitio bajo la voz). Todo se puede deshacer. */
 function joinAllAction(){
   stopPlayback(true);
@@ -4454,6 +4547,9 @@ $("fxApply").addEventListener("click",function(){
   if(fx.special==="insertSilence"){
     pushHistory("insertar silencio");
     adjustSplitsForReplace(S.cursor,S.cursor,p.dur);
+    S.clips.forEach(function(c){
+      if(clipTrack(c)===2&&c.offset>=S.cursor-0.001)c.offset+=p.dur;
+    });
     var sil=makeBuffer(S.buffer.numberOfChannels,Math.round(p.dur*S.buffer.sampleRate),S.buffer.sampleRate);
     var nb=spliceReplace(S.buffer,S.cursor,S.cursor,sil);
     closeEffect();
@@ -4484,64 +4580,50 @@ $("fxApply").addEventListener("click",function(){
 
 /* ================= Multipista: crónica ================= */
 function addClip(buf,name,offset,track){
-  var c={id:++S.clipSeq,name:name||"Corte",buffer:buf,offset:Math.max(0,offset||0),
+  var c={id:++S.clipSeq,name:name||"Audio",buffer:buf,offset:Math.max(0,offset||0),
     trimStart:0,trimEnd:buf.duration,gainDb:0,
     fadeIn:Math.min(0.1,buf.duration/4),fadeOut:Math.min(0.1,buf.duration/4),muted:false,
     track:track===1?1:2};
   S.clips.push(c); S.selectedClipId=c.id;
   return c;
 }
-function loadCuts(files){
+/* Añadir música: entra en la pista 2 desde el cursor, una tras
+   otra si eliges varias, y pone la multipista. Su nivel y el duck
+   se ajustan en el panel bajo la línea de tiempo. */
+function loadTrack2(files){
   if(!files||!files.length)return;
   ensureCtx();
-  var list=Array.prototype.slice.call(files), at=S.cursor, ok=0, bad=0;
-  /* Si el cursor está en un hueco (o justo en el corte de una
-     división), los audios entran ahí y la parte siguiente se junta
-     con el último sin dejar silencio. Si no, van a la pista 2. */
-  var point=findInsertPoint(false), inserted=false;
-  if(point){ at=point.at; pushHistory("insertar en el hueco"); }
-  toast(point?"Insertando en el hueco de la pista "+point.track+"…"
-    :"Añadiendo "+list.length+(list.length===1?" corte…":" cortes…"));
+  var list=Array.prototype.slice.call(files);
+  var at=clamp(S.cursor,0,Math.max(mixTotal(),voiceEnd()));
+  var ok=0, bad=0;
+  pushSnapshot(makeSnapshot("añadir música a la pista 2"));
+  S.multipista=true;
+  toast("Añadiendo "+list.length+(list.length===1?" música":" músicas")+" a la pista 2…");
   var chain=Promise.resolve();
   list.forEach(function(file){
     chain=chain.then(function(){
       return file.arrayBuffer().then(function(ab){ return S.ctx.decodeAudioData(ab); })
         .then(function(buf){
-          var name=file.name.replace(/\.[^.]+$/,"");
-          if(point){
-            var c=insertClipRipple(buf,name,point.track,at,{history:false});
-            at=clipEnd(c); inserted=true;
-          }else{
-            var c2=addClip(buf,name,at,2);
-            at=clipEnd(c2);
-          }
-          ok++;
+          var c=addClip(buf,file.name.replace(/\.[^.]+$/,""),at,2);
+          at=clipEnd(c); ok++;
         }).catch(function(){ bad++; });
     });
   });
   chain.then(function(){
-    setMode("mix"); refresh();
-    if(ok&&inserted) toast(ok+(ok===1?" audio insertado":" audios insertados")+" en el hueco de la pista "+point.track+" y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal())+(bad?" · "+bad+" no se pudieron abrir":""));
-    else if(ok) toast(ok+(ok===1?" corte añadido":" cortes añadidos")+" a la pista 2 · arrástralos para colocarlos, también a la pista de arriba"+(bad?" · "+bad+" no se pudieron abrir":""));
-    else toast("No se pudo abrir ninguno de esos archivos",true);
+    if(!ok){
+      S.undo.pop(); /* no entró nada: fuera el paso de historial */
+      toast("No se pudo abrir ninguno de esos archivos",true);
+      refresh(); return;
+    }
+    setMode("mix"); syncDuckUI(); refresh();
+    toast((ok===1?"Música añadida":"Músicas añadidas")+" a la pista 2 · nivel "
+      +fmtDbShort(S.track2LevelDb)+(S.duck.on
+        ? " y duck −"+String(S.duck.amountDb).replace(".",",")+" dB: bajará cuando hables y subirá en los silencios"
+        : " · duck desactivado")
+      +(bad?" · "+bad+" no se pudieron abrir":""));
   });
 }
-$("cutInput").addEventListener("change",function(e){ loadCuts(e.target.files); e.target.value=""; });
-function selectionAsCut(){
-  if(!S.selection){ toast("Selecciona primero un fragmento entre entrada y salida",true); return; }
-  var at=S.selection.start;
-  var done=function(buf){
-    addClip(buf,"Corte de la selección",at,2);
-    setMode("mix"); refresh();
-    toast("Selección añadida como corte en la pista 2 · arrástrala donde quieras, también a la pista de arriba");
-  };
-  if(S.buffer&&at<S.buffer.duration){
-    done(extract(S.buffer,at,Math.min(S.selection.end,S.buffer.duration)));
-  }else if(hasMix()){
-    renderMixBuffer(S.selection.start,S.selection.end).then(done)
-      .catch(function(){ toast("No se pudo crear el corte de la selección",true); });
-  }else toast("Primero graba o carga un audio",true);
-}
+$("track2Input").addEventListener("change",function(e){ loadTrack2(e.target.files); e.target.value=""; });
 function clipMeta(c){
   return fmt(clipDur(c))+" · "+(c.gainDb>=0?"+":"")+c.gainDb.toFixed(1).replace(".",",")+" dB"
     +(c.muted?" · silenciado":"");
@@ -4553,8 +4635,27 @@ function clipGainAt(c,t){
   if(c.fadeOut>0&&d-t<c.fadeOut)g*=Math.max(0,(d-t)/c.fadeOut);
   return g;
 }
-function scheduleClipGain(param,c,when,segStart,segDur,rate){
+/* Ganancia de un audio en la mezcla. Para la pista 2 se multiplica
+   por su nivel propio y por la envolvente del duck (1 en los
+   silencios de la voz, baja cuando hay voz), muestreada cada 10 ms
+   en una curva: así suena igual en escucha, al exportar y al
+   finalizar. timelineStart = segundo de la crónica donde empieza
+   el tramo que se programa. */
+function scheduleClipGain(param,c,when,segStart,segDur,rate,duckEnv,timelineStart,levelLin){
   rate=rate||1;
+  levelLin=(levelLin==null?1:levelLin);
+  if(duckEnv||levelLin!==1){
+    var step=Math.max(0.01,segDur/6000);
+    var n=Math.max(2,Math.ceil(segDur/step)+1);
+    var curve=new Float32Array(n);
+    for(var i=0;i<n;i++){
+      var dt=Math.min(segDur,i*step);
+      var f=duckEnv?duckFactorAt(duckEnv,(timelineStart||0)+dt):1;
+      curve[i]=clipGainAt(c,segStart+dt)*levelLin*f;
+    }
+    param.setValueCurveAtTime(curve,when,segDur/rate);
+    return;
+  }
   param.setValueAtTime(clipGainAt(c,segStart),when);
   var pts=[];
   if(c.fadeIn>segStart&&c.fadeIn<segStart+segDur)pts.push(c.fadeIn);
@@ -4564,6 +4665,232 @@ function scheduleClipGain(param,c,when,segStart,segDur,rate){
   pts.forEach(function(p){ param.linearRampToValueAtTime(clipGainAt(c,p),when+(p-segStart)/rate); });
   param.linearRampToValueAtTime(clipGainAt(c,segStart+segDur),when+segDur/rate);
 }
+/* ================= Ducking de la pista 2 =================
+   Se detecta dónde hay voz y dónde hay silencios en la pista 1
+   (ventanas RMS de 10 ms con histéresis y retención, para que la
+   música no bombee entre palabras) y se construye la envolvente
+   de la pista 2: en los silencios vale 1 (la música sube a su
+   nivel) y con voz baja lo que marque el duck, con el ataque y la
+   liberación elegidos y un pequeño adelanto para que ya esté
+   abajo cuando entra la voz. La misma envolvente se usa en la
+   escucha, en la exportación y en Finalizar. */
+var duckCache=null;
+function voiceSignature(){
+  var sig=(S.buffer?("b"+S.buffer.length+"x"+S.buffer.numberOfChannels):"sin-voz");
+  clipsOn(1).forEach(function(c){
+    sig+="|"+c.id+","+c.offset.toFixed(3)+","+c.trimStart.toFixed(3)+","
+      +c.trimEnd.toFixed(3)+","+c.gainDb+","+c.fadeIn+","+c.fadeOut+","+(c.muted?1:0);
+  });
+  return sig;
+}
+function duckEnvelope(){
+  var total=Math.max(mixTotal(),voiceEnd(),0.01);
+  var key=voiceSignature()+"#"+total.toFixed(2)+"#"+S.duck.amountDb+"#"
+    +S.duck.thresholdDb+"#"+S.duck.attack+"#"+S.duck.release;
+  if(duckCache&&duckCache.key===key&&duckCache.bufferRef===S.buffer)
+    return duckCache.env;
+  var step=0.01, n=Math.max(1,Math.ceil(total/step));
+  var sumSq=new Float64Array(n), cnt=new Float64Array(n);
+  function addSource(buf,offset,trimStart,trimEnd,gainAt){
+    if(!buf||trimEnd<=trimStart)return;
+    var sr=buf.sampleRate, stride=Math.max(1,Math.floor(sr/8000));
+    var w0=Math.max(0,Math.floor(offset/step));
+    var w1=Math.min(n-1,Math.floor((offset+(trimEnd-trimStart))/step));
+    for(var w=w0;w<=w1;w++){
+      var t=w*step, local=t-offset;
+      var a=trimStart+Math.max(0,local), b=trimStart+Math.min(trimEnd-trimStart,local+step);
+      if(b<=a)continue;
+      var g=gainAt?gainAt(local+step/2):1;
+      if(g<=0)continue;
+      var ia=Math.max(0,Math.floor(a*sr)), ib=Math.min(buf.length,Math.ceil(b*sr));
+      var acc=0, k=0;
+      for(var c=0;c<buf.numberOfChannels;c++){
+        var d=buf.getChannelData(c);
+        for(var i=ia;i<ib;i+=stride){ var v=d[i]*g; acc+=v*v; k++; }
+      }
+      if(k){ sumSq[w]+=acc; cnt[w]+=k; }
+    }
+  }
+  if(S.buffer)addSource(S.buffer,0,0,S.buffer.duration,null);
+  clipsOn(1).forEach(function(c){
+    if(c.muted)return;
+    addSource(c.buffer,c.offset,c.trimStart,c.trimEnd,function(local){
+      return clipGainAt(c,local);
+    });
+  });
+  var thr=dbToGain(S.duck.thresholdDb), thrLow=thr*dbToGain(-6);
+  var active=new Uint8Array(n), on=false, i;
+  for(i=0;i<n;i++){
+    var rms=cnt[i]?Math.sqrt(sumSq[i]/cnt[i]):0;
+    if(!on&&rms>=thr)on=true;
+    else if(on&&rms<thrLow)on=false;
+    active[i]=on?1:0;
+  }
+  /* Retención: tras la voz, la música espera un poco antes de subir,
+     para no bombear en las pausas cortas entre palabras. */
+  var hold=Math.round(0.30/step), lastOn=-1e9;
+  var held=new Uint8Array(n);
+  for(i=0;i<n;i++){
+    if(active[i])lastOn=i;
+    held[i]=(i-lastOn<=hold)?1:0;
+  }
+  var duckLin=dbToGain(-Math.abs(S.duck.amountDb));
+  var look=Math.min(n-1,Math.round(Math.min(0.12,S.duck.attack)/step));
+  var aCoef=1-Math.exp(-step/Math.max(0.005,S.duck.attack));
+  var rCoef=1-Math.exp(-step/Math.max(0.02,S.duck.release));
+  var factor=new Float32Array(n);
+  var env=held[Math.min(n-1,look)]?duckLin:1;
+  for(i=0;i<n;i++){
+    var target=held[Math.min(n-1,i+look)]?duckLin:1;
+    env+=(target-env)*(target<env?aCoef:rCoef);
+    factor[i]=env;
+  }
+  var out={step:step,factor:factor,active:held,total:total};
+  duckCache={key:key,bufferRef:S.buffer,env:out};
+  return out;
+}
+function duckFactorAt(env,t){
+  if(!env)return 1;
+  var i=clamp(Math.floor(t/env.step),0,env.factor.length-1);
+  return env.factor[i];
+}
+function voiceActiveAt(env,t){
+  if(!env)return false;
+  var i=clamp(Math.floor(t/env.step),0,env.active.length-1);
+  return !!env.active[i];
+}
+function fmtDbShort(v){ return (v<0?"−":"+")+Math.abs(v).toFixed(1).replace(".",",")+" dB"; }
+function updateDuckStatus(pos){
+  var el=$("duckStatus"); if(!el)return;
+  if(!clipsOn(2).length){
+    el.textContent="Añade música a la pista 2";
+    el.className="duck-status"; return;
+  }
+  if(!S.duck.on){
+    el.textContent="Duck desactivado · música a "+fmtDbShort(S.track2LevelDb);
+    el.className="duck-status"; return;
+  }
+  var env=duckEnvelope(), t=(pos==null?currentPos():pos);
+  var levelDb=S.track2LevelDb+20*Math.log10(Math.max(0.0001,duckFactorAt(env,t)));
+  if(voiceActiveAt(env,t)){
+    el.textContent="Voz detectada · música baja a "+fmtDbShort(levelDb);
+    el.className="duck-status voice";
+  }else{
+    el.textContent="Silencio en la voz · música sube a "+fmtDbShort(levelDb);
+    el.className="duck-status";
+  }
+}
+/* Línea ámbar sobre la pista 2: el nivel de la música en cada
+   momento, para ver dónde baja con la voz y dónde sube. */
+function drawDuckCurve(){
+  var cv=$("duckCv"); if(!cv)return;
+  var lane=$("laneTrack2"), innerW=$("tlInner").clientWidth||600;
+  var dpr=window.devicePixelRatio||1, h=lane.clientHeight||110;
+  cv.width=innerW*dpr; cv.height=h*dpr;
+  var ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(!S.multipista||!S.duck.on||!clipsOn(2).length||!S.tlPps)return;
+  var env=duckEnvelope(), total=S.tlTotal||mixTotal();
+  var yFor=function(db){ return clamp((6-db)/48,0,1)*(h-14)+7; };
+  ctx.beginPath();
+  var started=false;
+  for(var x=0;x<=innerW;x+=3){
+    var t=x/S.tlPps;
+    if(t>total)break;
+    var db=S.track2LevelDb+20*Math.log10(Math.max(0.0001,duckFactorAt(env,t)));
+    var y=yFor(db)*dpr;
+    if(!started){ ctx.moveTo(x*dpr,y); started=true; }
+    else ctx.lineTo(x*dpr,y);
+  }
+  ctx.strokeStyle="rgba(251,191,36,.95)"; ctx.lineWidth=2*dpr;
+  ctx.setLineDash([6*dpr,4*dpr]); ctx.stroke(); ctx.setLineDash([]);
+}
+/* Controles del panel: nivel, duck, umbral, ataque y liberación.
+   Cada ajuste se puede deshacer y se oye al momento si suena. */
+var duckPendingSnap=null, duckRestartTimer=0;
+function syncDuckUI(){
+  var lvl=$("track2Level"); if(!lvl)return;
+  lvl.value=S.track2LevelDb;
+  $("track2LevelOut").textContent=fmtDbShort(S.track2LevelDb);
+  $("duckOn").checked=S.duck.on;
+  $("duckAmount").value=S.duck.amountDb;
+  $("duckAmountOut").textContent="−"+String(S.duck.amountDb).replace(".",",")+" dB";
+  $("duckThreshold").value=S.duck.thresholdDb;
+  $("duckThresholdOut").textContent="−"+Math.abs(S.duck.thresholdDb)+" dB";
+  $("duckAttack").value=Math.round(S.duck.attack*1000);
+  $("duckAttackOut").textContent=Math.round(S.duck.attack*1000)+" ms";
+  $("duckRelease").value=Math.round(S.duck.release*1000);
+  $("duckReleaseOut").textContent=S.duck.release>=1
+    ? String(S.duck.release).replace(".",",")+" s"
+    : Math.round(S.duck.release*1000)+" ms";
+  $("duckPanel").classList.toggle("off",!S.duck.on);
+  var btn=$("btnMultipista");
+  if(btn){ btn.classList.toggle("on",S.multipista);
+    btn.setAttribute("aria-pressed",S.multipista); }
+  updateDuckStatus();
+}
+function duckChanged(label){
+  if(duckPendingSnap){ duckPendingSnap.label=label; pushSnapshot(duckPendingSnap); duckPendingSnap=null; }
+  S.finalized=false;
+  syncDuckUI();
+  drawDuckCurve();
+  if(S.mixPlaying){
+    clearTimeout(duckRestartTimer);
+    duckRestartTimer=setTimeout(restartMixIfPlaying,180);
+  }
+}
+["track2Level","duckAmount","duckThreshold","duckAttack","duckRelease","duckOn"]
+.forEach(function(id){
+  var el=$(id); if(!el)return;
+  var grab=function(){ if(!duckPendingSnap)duckPendingSnap=makeSnapshot("ajustar duck"); };
+  el.addEventListener("pointerdown",grab);
+  el.addEventListener("focus",grab);
+  el.addEventListener("input",function(){
+    grab();
+    if(id==="track2Level")S.track2LevelDb=parseFloat(el.value);
+    else if(id==="duckAmount")S.duck.amountDb=parseFloat(el.value);
+    else if(id==="duckThreshold")S.duck.thresholdDb=parseFloat(el.value);
+    else if(id==="duckAttack")S.duck.attack=parseFloat(el.value)/1000;
+    else if(id==="duckRelease")S.duck.release=parseFloat(el.value)/1000;
+    else if(id==="duckOn")S.duck.on=el.checked;
+    syncDuckUI(); drawDuckCurve();
+    if(S.mixPlaying){
+      clearTimeout(duckRestartTimer);
+      duckRestartTimer=setTimeout(restartMixIfPlaying,220);
+    }
+  });
+  el.addEventListener("change",function(){
+    var labels={track2Level:"nivel de la pista 2",duckAmount:"duck de la música",
+      duckThreshold:"umbral del duck",duckAttack:"ataque del duck",
+      duckRelease:"liberación del duck",duckOn:S.duck.on?"activar duck":"desactivar duck"};
+    duckChanged(labels[id]||"ajustar duck");
+    if(id==="duckOn")
+      toast(S.duck.on
+        ? "Duck activado: la música baja "+String(S.duck.amountDb).replace(".",",")+" dB cuando hablas y sube en los silencios"
+        : "Duck desactivado: la música suena siempre a "+fmtDbShort(S.track2LevelDb));
+  });
+});
+/* Opción Multipista: pone o quita la pista 2. Al quitarla, la
+   música queda guardada pero no suena ni se exporta. */
+function setMultipista(on){
+  if(on===S.multipista&&on){ setMode("mix"); return; }
+  pushSnapshot(makeSnapshot(on?"poner multipista":"quitar multipista"));
+  S.multipista=on; S.finalized=false;
+  syncDuckUI();
+  if(on){
+    setMode("mix");
+    toast(clipsOn(2).length
+      ? "Multipista activada: voz en la pista 1 y música en la 2, con duck"
+      : "Multipista activada: añade música a la pista 2 y el duck la bajará cuando hables");
+  }else{
+    if(S.mode==="mix")setMode("edit");
+    else refresh();
+    toast(clipsOn(2).length
+      ? "Multipista desactivada: la música queda guardada en la pista 2, pero no suena ni se exporta"
+      : "Multipista desactivada: solo la pista de voz");
+  }
+}
+
 /* ---- Dibujo de la línea de tiempo ---- */
 function renderMix(){
   var scroll=$("tlScroll"), inner=$("tlInner");
@@ -4603,10 +4930,10 @@ function renderMix(){
   }
   /* audios de las dos pistas: cada uno en su carril, arrastrable
      en horizontal para colocarlo y en vertical para cambiar de pista */
-  var laneC=$("laneCuts");
+  var laneC=$("laneTrack2");
   laneV.querySelectorAll(".clip").forEach(function(el){ el.remove(); });
   laneC.querySelectorAll(".clip").forEach(function(el){ el.remove(); });
-  $("cutsEmpty").style.display=clipsOn(2).length?"none":"flex";
+  $("track2Empty").style.display=clipsOn(2).length?"none":"flex";
   S.clips.forEach(function(c){
     var track=clipTrack(c), lane=track===1?laneV:laneC;
     var el=document.createElement("div");
@@ -4627,6 +4954,8 @@ function renderMix(){
       wpx*dpr,Math.max(12,(hpx-8))*dpr,
       track===1?"#22d3ee":"#fbbf24",track===1?"#2dd4bf":"#fb923c");
   });
+  drawDuckCurve();
+  updateDuckStatus();
   /* selección y cabezal */
   var selEl=$("tlSel");
   if(S.selection){
@@ -4762,6 +5091,7 @@ function playMix(from,to){
     vs.start(t0,from,Math.min(to,S.buffer.duration)-from);
     S.mixSources.push(vs);
   }
+  var env=(S.multipista&&S.duck.on&&clipsOn(2).length)?duckEnvelope():null;
   S.clips.forEach(function(c){
     if(c.muted||!clipAudible(c))return;
     var a=Math.max(from,c.offset), b=Math.min(to,clipEnd(c));
@@ -4769,7 +5099,11 @@ function playMix(from,to){
     var src=S.ctx.createBufferSource(); src.buffer=c.buffer;
     src.playbackRate.value=S.mixRate;
     var g=S.ctx.createGain();
-    scheduleClipGain(g.gain,c,t0+(a-from)/S.mixRate,a-c.offset,b-a,S.mixRate);
+    if(clipTrack(c)===2)
+      scheduleClipGain(g.gain,c,t0+(a-from)/S.mixRate,a-c.offset,b-a,S.mixRate,
+        env,a,dbToGain(S.track2LevelDb));
+    else
+      scheduleClipGain(g.gain,c,t0+(a-from)/S.mixRate,a-c.offset,b-a,S.mixRate);
     src.connect(g); g.connect(S.bus);
     src.start(t0+(a-from)/S.mixRate,c.trimStart+(a-c.offset),b-a);
     S.mixSources.push(src);
@@ -4781,6 +5115,7 @@ function tickMix(){
   if(!S.mixPlaying)return;
   var pos=currentPos();
   updateTimecode(); positionPlayhead(); updateMeter();
+  if(S.multipista&&clipsOn(2).length)updateDuckStatus(pos);
   var scroll=$("tlScroll");
   if(scroll&&S.tlPps){
     var x=pos*S.tlPps;
@@ -4807,14 +5142,20 @@ function renderMixBuffer(a,b,onlyTrack){
     var vs=oc.createBufferSource(); vs.buffer=S.buffer; vs.connect(oc.destination);
     vs.start(0,a,Math.min(b,S.buffer.duration)-a);
   }
+  var env=(S.multipista&&S.duck.on&&clipsOn(2).length&&(!onlyTrack||onlyTrack===2))
+    ? duckEnvelope() : null;
   S.clips.forEach(function(c){
     if(c.muted)return;
     if(onlyTrack&&clipTrack(c)!==onlyTrack)return;
+    if(clipTrack(c)===2&&!S.multipista)return;
     var x=Math.max(a,c.offset), y=Math.min(b,clipEnd(c));
     if(y<=x)return;
     var src=oc.createBufferSource(); src.buffer=c.buffer;
     var g=oc.createGain();
-    scheduleClipGain(g.gain,c,x-a,x-c.offset,y-x,1);
+    if(clipTrack(c)===2)
+      scheduleClipGain(g.gain,c,x-a,x-c.offset,y-x,1,env,x,dbToGain(S.track2LevelDb));
+    else
+      scheduleClipGain(g.gain,c,x-a,x-c.offset,y-x,1);
     src.connect(g); g.connect(oc.destination);
     src.start(x-a,c.trimStart+(x-c.offset),y-x);
   });
@@ -4822,24 +5163,24 @@ function renderMixBuffer(a,b,onlyTrack){
 }
 /* ---- Solo por pista: tocar SOLO en una pista la deja sonando sola;
    tocar SOLO en las dos, o en ninguna, suenan las dos siempre ---- */
-[["soloVoiceBtn","voice"],["soloCutsBtn","cuts"]].forEach(function(pair){
+[["soloVoiceBtn","voice"],["soloTrack2Btn","track2"]].forEach(function(pair){
   var b=$(pair[0]);
   b.addEventListener("pointerdown",function(e){ e.stopPropagation(); });
   b.addEventListener("click",function(e){ e.stopPropagation(); toggleSolo(pair[1]); });
 });
 $("btnBothTracks").addEventListener("click",clearSolos);
 /* Tocar el fondo vacío de la pista 2 también selecciona esa pista en solo */
-var cutsBgTap=null;
-$("laneCuts").addEventListener("pointerdown",function(e){
-  if(activeGestureId!==null||e.target.closest(".clip")||e.target.closest(".lane-label")){ cutsBgTap=null; return; }
-  cutsBgTap={x:e.clientX,y:e.clientY,t:Date.now()};
+var track2BgTap=null;
+$("laneTrack2").addEventListener("pointerdown",function(e){
+  if(activeGestureId!==null||e.target.closest(".clip")||e.target.closest(".lane-label")){ track2BgTap=null; return; }
+  track2BgTap={x:e.clientX,y:e.clientY,t:Date.now()};
 });
-$("laneCuts").addEventListener("pointerup",function(e){
-  if(!cutsBgTap)return;
-  var quick=Date.now()-cutsBgTap.t<400
-    &&Math.abs(e.clientX-cutsBgTap.x)<9&&Math.abs(e.clientY-cutsBgTap.y)<9;
-  cutsBgTap=null;
-  if(quick&&Date.now()>S.suppressTlTapUntil)toggleSolo("cuts");
+$("laneTrack2").addEventListener("pointerup",function(e){
+  if(!track2BgTap)return;
+  var quick=Date.now()-track2BgTap.t<400
+    &&Math.abs(e.clientX-track2BgTap.x)<9&&Math.abs(e.clientY-track2BgTap.y)<9;
+  track2BgTap=null;
+  if(quick&&Date.now()>S.suppressTlTapUntil)toggleSolo("track2");
 });
 /* ---- Interacción táctil con la línea de tiempo ---- */
 function tlTime(clientX){
@@ -4850,7 +5191,7 @@ function showTlBubble(text,xPx,track){
   var bb=$("tlBubble");
   bb.textContent=text;
   bb.style.left=xPx+"px";
-  bb.style.top=((track===1?$("laneVoice"):$("laneCuts")).offsetTop+6)+"px";
+  bb.style.top=((track===1?$("laneVoice"):$("laneTrack2")).offsetTop+6)+"px";
   bb.className="tl-bubble show";
 }
 function hideTlBubble(){ $("tlBubble").className="tl-bubble"; }
@@ -4862,7 +5203,7 @@ function hideTlBubble(){ $("tlBubble").className="tl-bubble"; }
 var clipDrag=null;
 function dragTargetTrack(clientY){
   var v=$("laneVoice").getBoundingClientRect();
-  var c=$("laneCuts").getBoundingClientRect();
+  var c=$("laneTrack2").getBoundingClientRect();
   var mid=(v.bottom+c.top)/2;
   return clientY<mid?1:2;
 }
@@ -4906,7 +5247,7 @@ $("tlInner").addEventListener("pointermove",function(e){
       if(Math.abs(off-cand[i])<thr){ off=Math.max(0,cand[i]); break; }
     c.offset=off;
     clipDrag.targetTrack=dragTargetTrack(e.clientY);
-    var laneV=$("laneVoice"), laneC=$("laneCuts");
+    var laneV=$("laneVoice"), laneC=$("laneTrack2");
     var maxDy=(clipDrag.track===1?laneC.clientHeight:laneV.clientHeight);
     var visDy=clamp(dy,-maxDy,maxDy);
     clipDrag.el.classList.add("dragging");
@@ -4939,7 +5280,7 @@ function endClipDrag(e){
   clipDrag=null; S.tlDragging=false; hideTlBubble();
   activeGestureId=null;
   $("laneVoice").classList.remove("drop-target");
-  $("laneCuts").classList.remove("drop-target");
+  $("laneTrack2").classList.remove("drop-target");
   if(drag.el){ drag.el.classList.remove("dragging"); drag.el.style.transform=""; }
   var changed=drag.moved&&(Math.abs(c.offset-drag.offset)>0.001
     ||Math.abs(c.trimStart-drag.trimStart)>0.001
@@ -5076,7 +5417,7 @@ function tlPointerUp(e){
 
 /* Mantener el dedo sobre el área entre entrada y salida en la
    línea de tiempo abre el mismo menú de cortar. Si el dedo se
-   mueve, manda el gesto normal (seleccionar, mover un corte…). */
+   mueve, manda el gesto normal (seleccionar, mover un audio…). */
 (function tlLongPress(){
   var inner=$("tlInner"), timer=0, sx=0, sy=0;
   function cancel(){
@@ -5093,14 +5434,14 @@ function tlPointerUp(e){
     inner.classList.add("lp");
     timer=setTimeout(function(){
       timer=0; inner.classList.remove("lp");
-      tlSelDrag=null; clipDrag=null; cutsBgTap=null;
+      tlSelDrag=null; clipDrag=null; track2BgTap=null;
       S.tlDragging=false; hideTlBubble(); activeGestureId=null;
       $("tlInner").classList.remove("moving-sel");
       document.querySelectorAll(".clip.dragging").forEach(function(el){
         el.classList.remove("dragging"); el.style.transform="";
       });
       $("laneVoice").classList.remove("drop-target");
-      $("laneCuts").classList.remove("drop-target");
+      $("laneTrack2").classList.remove("drop-target");
       S.suppressTlTapUntil=Date.now()+700;
       openSelMenu();
       refresh();
@@ -5440,7 +5781,9 @@ function syncExportScope(){
   var what={
     voiceAll:"Todo el audio de la pista de voz",
     voiceSel:"Solo lo seleccionado de la voz ("+(S.selection?fmt(S.selection.start)+" → "+fmt(S.selection.end):"—")+")",
-    mixAll:"La mezcla completa de la crónica: "+S.clips.length+(S.clips.length===1?" audio":" audios")+" de las dos pistas"+(S.buffer?" + la voz":""),
+    mixAll:S.multipista
+      ? "La mezcla completa: voz + música de la pista 2 a "+fmtDbShort(S.track2LevelDb)+(S.duck.on?" con duck −"+String(S.duck.amountDb).replace(".",",")+" dB bajo la voz":"")
+      : "La mezcla sin multipista: solo la pista de voz (la música guardada no entra)", 
     mixSel:"La mezcla de la crónica solo entre "+(S.selection?fmt(S.selection.start)+" y "+fmt(S.selection.end):"—")
   }[scope];
   $("expInfo").textContent=what+" · "+fmt(d)+". "
@@ -5467,9 +5810,9 @@ function openExport(fmtWanted,presetScope){
     voiceSel:S.selection
       ? "De "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
       : "Marca antes la entrada y la salida con las asas",
-    mixAll:"Las dos pistas juntas · "+fmt(mixTotal()),
+    mixAll:(S.multipista?"Voz + música con duck · ":"Multipista desactivada: solo voz · ")+fmt(mixTotal()),
     mixSel:S.selection
-      ? "Voz + cortes de "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
+      ? "Voz + música con duck de "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
       : "Marca antes la entrada y la salida con las asas"
   };
   var cards={voiceAll:"cardVoiceAll",voiceSel:"cardVoiceSel",mixAll:"cardMixAll",mixSel:"cardMixSel"};
@@ -5617,7 +5960,7 @@ $("expGo").addEventListener("click",function(){
    editor avisa antes (con opción de exportarlo) para no perder
    nada sin guardar.
    «Finalizar» deja la crónica con calidad de radio: primero
-   equilibra el nivel de todas las partes (voz y cortes, o las
+   equilibra el nivel de todas las partes de la voz (o las
    partes de una división), después mete un compresor a toda la
    crónica, sube el nivel medio a la zona broadcast y cierra con
    un limitador de techo -1 dB para que no sature al guardar y
@@ -5657,8 +6000,9 @@ function measureRegion(buf,start,end,gainLin){
 }
 function measureLevel(buf){ return measureRegion(buf,0,buf.duration,1); }
 /* Las partes de la crónica en un tramo [a,b]: la voz (o sus partes
-   si está dividida en Editar) y los cortes de las dos pistas, con
-   su volumen y fundidos. Los audios silenciados no entran. */
+   si está dividida en Editar) y la música de la pista 2 si la
+   multipista está puesta, con su volumen y fundidos. Los audios
+   silenciados no entran. */
 function collectParts(a,b,onlyTrack){
   var parts=[], i;
   var useSplits=S.buffer&&S.splits.length&&!S.clips.length
@@ -5682,9 +6026,10 @@ function collectParts(a,b,onlyTrack){
   S.clips.forEach(function(c){
     if(c.muted)return;
     if(onlyTrack&&clipTrack(c)!==onlyTrack)return;
+    if(clipTrack(c)===2&&!S.multipista)return;
     var x=Math.max(a,c.offset), y=Math.min(b,clipEnd(c));
     if(y<=x)return;
-    parts.push({name:c.name,buffer:c.buffer,offset:x-a,
+    parts.push({name:c.name,buffer:c.buffer,offset:x-a,timelineOffset:x,
       trimStart:c.trimStart+(x-c.offset),trimEnd:c.trimStart+(y-c.offset),
       gainDb:c.gainDb,fadeIn:c.fadeIn,fadeOut:c.fadeOut,track:clipTrack(c),
       segStart:x-c.offset,fullDur:clipDur(c)});
@@ -5693,6 +6038,8 @@ function collectParts(a,b,onlyTrack){
 }
 function renderParts(parts,totalDur,ch,sr,useAdj){
   var oc=new OfflineAudioContext(ch,Math.max(1,Math.ceil(totalDur*sr)),sr);
+  var env=(S.multipista&&S.duck.on&&parts.some(function(p){return p.track===2;}))
+    ? duckEnvelope() : null;
   parts.forEach(function(p){
     var d=p.trimEnd-p.trimStart;
     if(d<=0)return;
@@ -5700,7 +6047,11 @@ function renderParts(parts,totalDur,ch,sr,useAdj){
     var g=oc.createGain();
     var fake={gainDb:p.gainDb+(useAdj?(p.adjDb||0):0),fadeIn:p.fadeIn,
       fadeOut:p.fadeOut,muted:false,trimStart:0,trimEnd:p.fullDur||d};
-    scheduleClipGain(g.gain,fake,p.offset,p.segStart||0,d,1);
+    if(p.track===2)
+      scheduleClipGain(g.gain,fake,p.offset,p.segStart||0,d,1,env,
+        p.timelineOffset!=null?p.timelineOffset:p.offset,dbToGain(S.track2LevelDb));
+    else
+      scheduleClipGain(g.gain,fake,p.offset,p.segStart||0,d,1);
     src.connect(g); g.connect(oc.destination);
     src.start(p.offset,p.trimStart,d);
   });
@@ -5746,10 +6097,11 @@ function masterChain(buf,preset){
     });
   });
 }
-/* Finaliza unas partes: equilibra cada una hacia el nivel objetivo
-   (los cortes, 1,5 dB por debajo de la voz, como en radio) y pasa
-   la mezcla por la cadena maestra. Devuelve el audio y las cifras
-   de antes/después para enseñarlas. */
+/* Finaliza unas partes: equilibra cada parte de la voz hacia el
+   nivel objetivo y pasa la mezcla por la cadena maestra. La música
+   de la pista 2 no se equilibra: manda su nivel y su duck, tal
+   como los has dejado. Devuelve el audio y las cifras de
+   antes/después para enseñarlas. */
 function finalizeCore(parts,totalDur,presetKey){
   var preset=FIN_PRESETS[presetKey]||FIN_PRESETS.radio;
   var ch=1, sr=44100;
@@ -5760,8 +6112,8 @@ function finalizeCore(parts,totalDur,presetKey){
   var adjustments=[];
   parts.forEach(function(p){
     var m=measureRegion(p.buffer,p.trimStart,p.trimEnd,dbToGain(p.gainDb));
-    var target=preset.partDb-(p.track===2?1.5:0), adj=0;
-    if(isFinite(m.rmsDb)&&parts.length>1){
+    var target=preset.partDb, adj=0;
+    if(p.track!==2&&isFinite(m.rmsDb)&&parts.length>1){
       adj=clamp(target-m.rmsDb,-preset.maxAdj,preset.maxAdj);
       if(m.rmsDb<-45)adj=Math.min(adj,4); /* casi silencio: no disparar el ruido */
     }
@@ -5788,9 +6140,10 @@ function resetEditor(){
   S.buffer=null; S.clips=[]; S.selectedClipId=null; S.splits=[];
   S.selection=null; S.cursor=0; S.clipboard=null; S.fileName="";
   S.undo.length=0; S.redo.length=0;
-  S.soloVoice=false; S.soloCuts=false;
+  S.soloVoice=false; S.soloTrack2=false;
   S.viewStart=0; S.viewEnd=0; S.mixPps=null; S.finalized=false;
   S.mode="edit"; $("editMode").hidden=false; $("mixMode").hidden=true;
+  syncDuckUI();
   refresh();
   $("stMsg").textContent="Audio nuevo: graba tu voz o abre un archivo para empezar";
 }
@@ -5845,7 +6198,9 @@ function openFinalize(){
     +parts.length+(parts.length===1?" parte":" partes")+" · "+fmt(mixTotal())
     +(S.selection?" (la selección no limita: entra todo)":"")
     +(muted?" · "+muted+(muted===1?" audio silenciado no entrará":" audios silenciados no entrarán"):"")
-    +(anySolo()?" · aunque tengas SOLO en una pista, entran las dos":"");
+    +(anySolo()?" · aunque tengas SOLO en una pista, entran las dos":"")
+    +(clipsOn(2).length&&!S.multipista?" · multipista desactivada: la música no entra":"")
+    +(clipsOn(2).length&&S.multipista?" · la música conserva su nivel y su duck":"");
   $("finInfo").innerHTML="Toca <b>Escuchar resultado</b> para oír cómo quedará antes de aplicar nada.";
   $("finApply").hidden=false;
   $("finUndo").hidden=true;
@@ -5960,7 +6315,8 @@ var MENUS=[
    ["exportMp3","i-download","Exportar MP3…","","buffer"],
    ["exportSel","i-trim","Exportar solo la selección…","","selection"],
    "-",
-   ["addCuts","i-folder","Añadir cortes a la pista 2…",""],
+   ["addTrack2","i-folder","Añadir música a la pista 2…",""],
+   ["toggleMultipista","i-sliders","Multipista: poner / quitar pista 2…",""],
    ["exportMixMp3","i-sliders","Exportar mezcla crónica…","","mix"]
  ]],
  ["Editar",[
@@ -5973,7 +6329,7 @@ var MENUS=[
    ["delete","i-trash","Borrar selección","Shift+B","selection"],
    ["trim","i-trim","Recortar a la selección","Shift+T","selection"],
    ["split","i-split","Dividir en dos audios en el cursor","Shift+S","mix"],
-   ["insertAudio","i-insert","Insertar audio donde señalo…","","mix"],
+   ["insertAudio","i-insert","Insertar audio en la pista de voz…","","mix"],
    ["joinAll","i-check","Juntar audios (cerrar huecos)","","mix"],
    ["playFromStart","i-start","Reproducir desde el inicio","","mix"],
    ["silences","i-silence","Reducir silencios…","Shift+K","mix"],
@@ -5985,7 +6341,7 @@ var MENUS=[
  ["Efectos",EFFECTS.map(function(fx){ return ["fx:"+fx.id,fx.icon,fx.name,"","buffer"]; })],
  ["Ver",[
    ["modeEdit","i-cut","Editar voz (asas entrada/salida)","",""],
-   ["modeMix","i-sliders","Crónica multipista","Shift+J",""],
+   ["modeMix","i-sliders","Multipista (voz + música)","Shift+J",""],
    "-",
    ["zoomIn","i-zoomin","Acercar","Shift++","buffer"],
    ["zoomOut","i-zoomout","Alejar","Shift+-","buffer"],
@@ -6042,13 +6398,12 @@ function doAction(a){
     case "open": $("fileInput").click(); break;
     case "newAudio": newAudioAction(); break;
     case "finalize": openFinalize(); break;
-    case "record": armRecording(S.mode==="mix"?"clip":"voice"); break;
+    case "record": armRecording("voice"); break;
     case "recVoice": armRecording("voice"); break;
-    case "recCut": armRecording("clip"); break;
-    case "addCuts": $("cutInput").click(); break;
-    case "selAsCut": selectionAsCut(); break;
+    case "addTrack2": $("track2Input").click(); break;
+    case "toggleMultipista": setMultipista(!S.multipista); break;
     case "modeEdit": setMode("edit"); break;
-    case "modeMix": setMode("mix"); break;
+    case "modeMix": S.multipista=true; syncDuckUI(); setMode("mix"); break;
     case "mixZoomIn": S.mixPps=clamp((S.tlPps||20)*1.6,2,240); renderMix(); break;
     case "mixZoomOut": S.mixPps=clamp((S.tlPps||20)/1.6,2,240); renderMix(); break;
     case "mixZoomFit": S.mixPps=null; renderMix(); break;
@@ -6121,7 +6476,7 @@ document.addEventListener("click",function(e){
   /* Desde el cajón: lo que abre otra cosa o empieza a sonar lo cierra
      para devolver el área de trabajo despejada; los ajustes finos
      (zoom, deshacer, selección…) lo dejan abierto. */
-  if(b.closest("#toolsDrawer")&&/^(open|newAudio|finalize|record|recVoice|recCut|addCuts|help|playSel|playFromStart|selAsCut|modeEdit|modeMix|export|split|insertAudio|joinAll|silences|trimBlanks)/.test(a))
+  if(b.closest("#toolsDrawer")&&/^(open|newAudio|finalize|record|recVoice|addTrack2|toggleMultipista|help|playSel|playFromStart|modeEdit|modeMix|export|split|insertAudio|joinAll|silences|trimBlanks)/.test(a))
     closeTools();
   doAction(a);
 });
@@ -6135,7 +6490,7 @@ var SHORTCUTS=[
  ["Shift+E","Exportar"],["Shift+Z","Deshacer"],["Shift+Y","Rehacer"],
  ["Shift+X","Cortar"],["Shift+C","Copiar"],["Shift+V","Pegar"],["Shift+B","Borrar selección"],
  ["Shift+T","Recortar a la selección"],["Shift+A","Seleccionar todo"],["Shift+L","Repetir selección en bucle"],
- ["Shift+J","Crónica multipista"],["Shift+D","Exportar solo la selección"],
+ ["Shift+J","Multipista (voz + música)"],["Shift+D","Exportar solo la selección"],
  ["Shift+S","Dividir la pista en dos audios en el cursor"],["Shift+K","Reducir silencios"],
  ["Shift+F","Finalizar crónica (niveles, compresor y limitador)"],
  ["Shift+I","Fundido de entrada"],["Shift+U","Fundido de salida"],["Shift+G","Ganancia / volumen"],
@@ -6500,8 +6855,8 @@ function toggleTools(){
   menubar.insertBefore(tabs,$("fileNameTop"));
   $("tabEdit").innerHTML='<svg class="ic"><use href="#i-cut"/></svg>Editar';
   $("tabEdit").title="Editar voz: asas de entrada y salida";
-  $("tabMix").innerHTML='<svg class="ic"><use href="#i-sliders"/></svg>Crónica';
-  $("tabMix").title="Crónica multipista: voz + cortes";
+  $("tabMix").innerHTML='<svg class="ic"><use href="#i-sliders"/></svg>Multipista';
+  $("tabMix").title="Multipista: pista 1 voz, pista 2 música con nivel y duck";
 
   /* Transporte inferior */
   var toolbar=document.querySelector(".toolbar");
@@ -6517,7 +6872,7 @@ function toggleTools(){
   expBtn.classList.add("export-main");
   expBtn.setAttribute("data-need","mix");
   expBtn.innerHTML='<svg class="ic"><use href="#i-download"/></svg>Exportar';
-  expBtn.title="Exportar (en Editar: la selección si la hay; en Crónica: la mezcla)";
+  expBtn.title="Exportar (en Editar: la selección si la hay; en Multipista: la mezcla con duck)";
   $("transportRight").appendChild(expBtn);
 
   /* Cajón: archivo/transporte/edición/zoom, selección/escucha, vista, efectos */
@@ -6527,12 +6882,6 @@ function toggleTools(){
   $("drawerSel").appendChild(document.querySelector(".selbar"));
   $("drawerView").appendChild(document.querySelector(".pan-row"));
   $("drawerFx").appendChild(document.querySelector(".fxbar"));
-
-  var selCutBtn=document.querySelector('.mix-actions [data-action="selAsCut"]');
-  if(selCutBtn){
-    selCutBtn.innerHTML='<svg class="ic"><use href="#i-cut"/></svg>Como corte';
-    selCutBtn.title="Usar la selección como corte en la pista 2";
-  }
 
   $("btnTools").addEventListener("click",toggleTools);
   $("btnToolsClose").addEventListener("click",closeTools);
@@ -6601,6 +6950,7 @@ window.addEventListener("resize",function(){
   resizeTimer=setTimeout(function(){ refresh(); },180);
 });
 
+syncDuckUI();
 refresh();
 </script>
 </body>
