@@ -1101,6 +1101,79 @@
     .selmenu-backdrop{transition:none}
     .rec-btns .rec-start:active{transform:none}
   }
+
+  /* ---------- Dividir, arrastrar entre pistas e insertar en el hueco ---------- */
+  .classicbar .cbtn.accent{color:var(--acc);border-color:#1d5a52;background:#0a2a26}
+  .clip.track1{
+    background:linear-gradient(180deg,#0d2b28,#09201d);border-color:#1d7a6e;
+  }
+  .clip.track1.selected{border-color:var(--acc);box-shadow:0 0 0 2px rgba(45,212,191,.5),0 8px 22px rgba(0,0,0,.5)}
+  .clip.track1 .clip-name{color:#a7f3ea}
+  .clip.track1 .clip-meta{color:#7dd8c8}
+  .clip.track1 .clip-h{background:rgba(45,212,191,.16);color:#7dd8c8}
+  .clip.track1 .clip-h.left{border-right-color:rgba(45,212,191,.55)}
+  .clip.track1 .clip-h.right{border-left-color:rgba(45,212,191,.55)}
+  .clip.track1.selected .clip-h{background:rgba(45,212,191,.34);color:#d7fff7}
+  .clip.dragging{z-index:20;opacity:.94;box-shadow:0 16px 34px rgba(0,0,0,.65);cursor:grabbing}
+  .lane.drop-target{box-shadow:inset 0 0 0 3px var(--amber)}
+  .lane-voice.drop-target{background:rgba(45,212,191,.07)}
+  .lane-cuts.drop-target{background:rgba(251,146,60,.08)}
+  .mix-actions .btn.accent{border-color:#1d5a52;background:#0a2a26;color:#a7f3ea}
+  .rec-trim{
+    display:flex;align-items:center;gap:11px;min-height:48px;padding:9px 12px;
+    background:#0a2a26;border:1px solid #1d5a52;border-radius:12px;
+    font-size:13.5px;font-weight:800;line-height:1.35;cursor:pointer;color:#c9f2e8;
+  }
+  .rec-trim input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+  .rec-trim small{display:block;color:#9fe8da;font-weight:600;font-size:12px;margin-top:2px}
+  .sil-info{
+    background:#0a2a26;border:1px solid #1d5a52;color:#c9f2e8;border-radius:11px;
+    padding:12px 14px;font-size:14px;line-height:1.55;font-weight:700;margin:4px 0 2px;
+  }
+  .sil-info.warn{background:#2a2113;border-color:#8a6420;color:#ffd9ae}
+  .sil-check{
+    display:flex;align-items:center;gap:10px;min-height:48px;font-weight:800;
+    font-size:14px;cursor:pointer;color:var(--txt);
+  }
+  .sil-check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+  #silBackdrop .modal header{position:sticky;top:0;z-index:2;background:#121b26}
+  #silBackdrop .modal footer{
+    position:sticky;bottom:0;z-index:2;background:#121b26;
+    padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  #silApply{flex:1;min-height:52px}
+  .clip{top:5px;bottom:5px}
+  .lane-voice .clip{top:5px;bottom:5px}
+  .clip .clip-name{top:auto;bottom:17px}
+  .lane-label{min-height:30px;margin-top:5px}
+  .recbar{max-height:calc(100dvh - 130px);overflow-y:auto}
+  @media (orientation:landscape) and (max-height:560px){
+    .clip{top:4px;bottom:4px}
+    .lane-voice .clip{top:4px;bottom:4px}
+    .recbar{max-height:calc(100dvh - 92px)}
+    .rec-trim{min-height:40px;padding:6px 10px}
+    .rec-trim small{display:none}
+  }
+  @media (max-width:760px){
+    .classicbar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1px}
+    .classicbar .csep{display:none}
+    .classicbar .cbtn{min-width:0;min-height:42px;padding:2px 0;font-size:7px;letter-spacing:-.4px}
+    .classicbar .cbtn .ic{width:18px;height:18px}
+    .classicbar .cbtn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    .mix-actions{gap:6px;padding:6px 10px}
+    .mix-actions .btn{flex:1 1 22%;font-size:12px;padding:0 4px;min-height:42px;line-height:1.15}
+    .mix-head{padding:6px 10px 0}
+    .clip-panel{max-height:24dvh;padding:10px 12px}
+    .cp-grid{grid-template-columns:1fr 1fr 1fr;gap:2px 12px}
+    .cp-grid .ctl label{font-size:11px;flex-direction:column;align-items:flex-start;gap:0}
+    .cp-grid .ctl input[type=range]{min-height:36px}
+    .cp-grid .scale{display:none}
+    .cp-btns .btn{min-height:42px;font-size:12.5px;padding:0 10px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    .classicbar{display:flex;flex-wrap:nowrap;overflow-x:auto}
+    .classicbar .cbtn{flex:1 0 auto;min-width:42px}
+  }
 </style>
 </head>
 <body>
@@ -1152,6 +1225,8 @@
     <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></g></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01" stroke-width="2.8"/></g></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="3 3"/><path d="M3 8h6M3 16h6M15 8h6M15 16h6"/><path d="M6.5 5.5L9 8l-2.5 2.5M17.5 13.5L15 16l2.5 2.5"/></g></symbol>
+    <symbol id="i-insert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5L12 14.5l4-4"/><path d="M3 19h18M3 19v-3M21 19v-3"/></g></symbol>
     <symbol id="i-selectall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"><rect x="3" y="5" width="18" height="14" rx="2"/></g></symbol>
   </defs>
 </svg>
@@ -1190,7 +1265,10 @@
   <button class="cbtn" data-action="paste" title="Pegar en el cursor" aria-label="Pegar"><svg class="ic"><use href="#i-paste"/></svg><span>Pegar</span></button>
   <button class="cbtn" data-action="delete" data-need="selection" title="Borrar la selección" aria-label="Borrar"><svg class="ic"><use href="#i-trash"/></svg><span>Borrar</span></button>
   <button class="cbtn" data-action="trim" data-need="selection" title="Recortar a la selección" aria-label="Recortar"><svg class="ic"><use href="#i-trim"/></svg><span>Recortar</span></button>
-  <button class="cbtn" data-action="selectAll" data-need="buffer" title="Seleccionar todo" aria-label="Seleccionar todo"><svg class="ic"><use href="#i-selectall"/></svg><span>Todo</span></button>
+  <button class="cbtn accent" data-action="split" data-need="mix" title="Dividir la pista en dos audios en el cursor (o en la entrada de la selección)" aria-label="Dividir la pista en dos audios"><svg class="ic"><use href="#i-split"/></svg><span>Dividir</span></button>
+  <button class="cbtn" data-action="silences" data-need="mix" title="Reducir silencios: tú gradúas el umbral y el tiempo que se deja" aria-label="Reducir silencios"><svg class="ic"><use href="#i-silence"/></svg><span>Silencios</span></button>
+  <button class="cbtn" data-action="trimBlanks" data-need="mix" title="Quitar los blancos del principio y del final" aria-label="Quitar blancos del principio y del final"><svg class="ic"><use href="#i-trim"/></svg><span>Blancos</span></button>
+  <button class="cbtn" data-action="selectAll" data-need="mix" title="Seleccionar todo" aria-label="Seleccionar todo"><svg class="ic"><use href="#i-selectall"/></svg><span>Todo</span></button>
   <span class="csep"></span>
   <button class="cbtn" data-action="zoomOut" title="Alejar" aria-label="Alejar"><svg class="ic"><use href="#i-zoomout"/></svg><span>Alejar</span></button>
   <button class="cbtn" data-action="zoomIn" title="Acercar" aria-label="Acercar"><svg class="ic"><use href="#i-zoomin"/></svg><span>Acercar</span></button>
@@ -1330,7 +1408,7 @@
 <section class="mixwrap" id="mixMode" hidden aria-label="Crónica multipista">
   <div class="mix-head">
     <h2>Crónica multipista</h2>
-    <span class="sub">Pista 1: tu voz. Pista 2: cortes que arrastras, recortas por las asas y mezclas con su volumen y fundidos. Toca <b>SOLO</b> en una pista para escuchar solo esa; toca SOLO en las dos (o ninguna) y se escuchan las dos.</span>
+    <span class="sub">Pista 1: tu voz. Pista 2: cortes. <b>Arrastra cualquier audio de una pista a la otra</b> con el dedo, recórtalo por sus asas y mezcla su volumen y fundidos. <b>Dividir</b> parte un audio en dos en el cursor; si insertas otro en el hueco, las partes se juntan sin dejar silencio. Toca <b>SOLO</b> en una pista para escuchar solo esa; en las dos (o ninguna), se escuchan las dos.</span>
     <span class="audible-box"><span class="audible-status" id="audibleStatus" role="status">Escuchando: voz + cortes</span><button class="btn on" id="btnBothTracks" title="Escuchar las dos pistas a la vez">Ambas</button></span>
     <span class="mix-zoom" role="group" aria-label="Zoom de la línea de tiempo">
       <button class="tbtn" data-action="mixZoomOut" aria-label="Alejar la línea de tiempo"><svg class="ic"><use href="#i-zoomout"/></svg></button>
@@ -1344,6 +1422,8 @@
     <button class="btn" data-action="selAsCut" data-need="selection"><svg class="ic"><use href="#i-cut"/></svg>Selección como corte</button>
     <button class="btn" data-action="open"><svg class="ic"><use href="#i-folder"/></svg>Cargar voz</button>
     <button class="btn" data-action="recVoice"><svg class="ic"><use href="#i-rec"/></svg>Grabar voz</button>
+    <button class="btn accent" data-action="split" data-need="mix"><svg class="ic"><use href="#i-split"/></svg>Dividir</button>
+    <button class="btn accent" data-action="insertGap" data-need="mix"><svg class="ic"><use href="#i-insert"/></svg>Insertar en hueco</button>
   </div>
   <div class="tl-scroll" id="tlScroll">
     <div class="tl-inner" id="tlInner">
@@ -1351,11 +1431,11 @@
       <div class="lane lane-voice" id="laneVoice">
         <canvas class="wave-cv" id="voiceCv"></canvas>
         <button type="button" class="lane-label" id="soloVoiceBtn" aria-pressed="false" title="Escuchar solo la pista 1 (voz). Tócalo otra vez para volver a las dos.">1 · Voz <span class="solo-chip">SOLO</span></button>
-        <div class="lane-empty" id="voiceEmpty">Sin voz todavía: pulsa «Grabar voz» o «Cargar voz»</div>
+        <div class="lane-empty" id="voiceEmpty">Sin voz todavía: pulsa «Grabar voz» o «Cargar voz», o arrastra aquí un audio de la pista 2</div>
       </div>
       <div class="lane lane-cuts" id="laneCuts">
         <button type="button" class="lane-label" id="soloCutsBtn" aria-pressed="false" title="Escuchar solo la pista 2 (cortes). Tócalo otra vez para volver a las dos.">2 · Cortes <span class="solo-chip">SOLO</span></button>
-        <div class="lane-empty" id="cutsEmpty">Añade cortes y colócalos arrastrándolos con el dedo</div>
+        <div class="lane-empty" id="cutsEmpty">Añade cortes y arrástralos con el dedo, también desde la pista de arriba a esta</div>
       </div>
       <div class="tl-sel" id="tlSel">
         <div class="sel-handle" id="tlHandleStart" data-side="start" aria-label="Asa de entrada de la selección"><span class="tag">ENTRADA</span><span class="grip">‹›</span><span class="bubble"></span></div>
@@ -1382,6 +1462,7 @@
 
 <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" hidden>
 <input type="file" id="cutInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" multiple hidden>
+<input type="file" id="insertInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.webm,.opus" hidden>
 
 <!-- Transporte inferior mínimo: tiempo · REC · PLAY · Bucle · Exportar.
      El resto de controles vive en el cajón de herramientas (ver JS final). -->
@@ -1406,6 +1487,10 @@
         <button class="btn" data-action="demo"><svg class="ic"><use href="#i-music"/></svg>Audio de prueba</button>
         <button class="btn" data-action="addCuts"><svg class="ic"><use href="#i-folder"/></svg>Añadir cortes (pista 2)</button>
         <button class="btn" data-action="exportMixMp3" data-need="mix"><svg class="ic"><use href="#i-sliders"/></svg>Exportar mezcla crónica</button>
+        <button class="btn" data-action="split" data-need="mix"><svg class="ic"><use href="#i-split"/></svg>Dividir en dos audios</button>
+        <button class="btn" data-action="insertGap" data-need="mix"><svg class="ic"><use href="#i-insert"/></svg>Insertar en el hueco</button>
+        <button class="btn" data-action="silences" data-need="mix"><svg class="ic"><use href="#i-silence"/></svg>Reducir silencios</button>
+        <button class="btn" data-action="trimBlanks" data-need="mix"><svg class="ic"><use href="#i-trim"/></svg>Quitar blancos inicio/final</button>
         <button class="btn" data-action="help"><svg class="ic"><use href="#i-help"/></svg>Ayuda y atajos</button>
       </div>
     </section>
@@ -1541,6 +1626,36 @@
   </div>
 </div>
 
+<!-- Modal reducir silencios -->
+<div class="backdrop" id="silBackdrop" role="dialog" aria-modal="true" aria-labelledby="silTitle">
+  <div class="modal">
+    <header><svg class="ic"><use href="#i-silence"/></svg><h3 id="silTitle">Reducir silencios</h3>
+      <button class="tbtn" id="silClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
+    <div class="body">
+      <div class="scope-note" id="silScopeNote"></div>
+      <p>Las pausas largas se borran y la grabación <b>se junta sin huecos</b>, como si hubieras hablado seguido. Los cortes de la pista 2 se mueven a la vez para que la crónica no se descuadre, y siempre puedes <b>deshacer</b>.</p>
+      <div class="ctl"><label for="silThreshold">Qué cuenta como silencio (umbral)<output id="silThresholdOut">−40 dB</output></label>
+        <input type="range" id="silThreshold" min="-60" max="-20" step="1" value="-40">
+        <div class="scale"><span>−60 dB · solo silencio total</span><span>−20 dB · también voz bajita</span></div></div>
+      <div class="ctl"><label for="silMin">Pausa mínima para reducirla<output id="silMinOut">0,7 s</output></label>
+        <input type="range" id="silMin" min="0.2" max="3" step="0.1" value="0.7">
+        <div class="scale"><span>0,2 s</span><span>3 s · solo pausas muy largas</span></div></div>
+      <div class="ctl"><label for="silKeep">Tiempo a dejar en cada pausa<output id="silKeepOut">0,25 s</output></label>
+        <input type="range" id="silKeep" min="0" max="1" step="0.05" value="0.25">
+        <div class="scale"><span>0 s · pegado</span><span>1 s · respiro amplio</span></div></div>
+      <label class="sil-check" for="silEnds">
+        <input type="checkbox" id="silEnds" checked aria-label="Quitar también los blancos del principio y del final">
+        <span>Quitar también los blancos del principio y del final</span>
+      </label>
+      <div class="sil-info" id="silInfo" role="status"></div>
+    </div>
+    <footer>
+      <button class="btn" id="silCancel">Cancelar</button>
+      <button class="btn primary" id="silApply"><svg class="ic"><use href="#i-check"/></svg>Borrar silencios y juntar</button>
+    </footer>
+  </div>
+</div>
+
 <!-- Modal ayuda -->
 <div class="backdrop" id="helpBackdrop" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="modal">
@@ -1551,6 +1666,8 @@
       <p>Arrastra sobre la forma de onda para seleccionar un fragmento y toca o haz clic para colocar el cursor. La selección tiene dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>: arrástralas con el dedo para ajustar el corte al milímetro (con zoom y los botones −0,1/+0,1 para el ajuste fino), arrastra el centro para mover toda la selección y escúchala en bucle con el botón de repetición. Con la rueda del ratón haces zoom donde apunta el puntero; en el móvil, pellizca con dos dedos. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
       <p><b>Crónica multipista:</b> en la pestaña «Crónica» la pista 1 es tu voz (grabada o cargada) y en la pista 2 añades cortes: arrástralos por la línea de tiempo, recórtalos por sus asas laterales y ajusta el volumen y los fundidos de cada corte en el panel inferior. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Cortes»): se oirá solo esa y la otra quedará apagada a la vista. Si tocas SOLO en las dos, o en ninguna, o el botón <b>Ambas</b>, se escuchan las dos siempre. El SOLO es solo de escucha: al exportar, la mezcla sigue llevando voz y cortes. Al exportar puedes guardar la mezcla completa o solo la selección, en WAV o MP3. Todo el procesamiento ocurre en tu dispositivo.</p>
       <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos cortes el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
+      <p><b>Dividir, arrastrar entre pistas e insertar en el hueco:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b> en la barra de iconos: la pista queda en <b>dos audios</b> en la crónica, cada uno movible con el dedo. En multipista puedes <b>arrastrar cualquier audio de la pista de arriba a la de abajo y al revés</b>: arrástralo en vertical y suéltalo sobre la otra pista. Si tras dividir abres un hueco (arrastrando la segunda parte) o dejas el cursor justo en el corte y tocas <b>«Insertar en hueco»</b> —o pegas, añades un corte o grabas uno ahí—, el audio nuevo entra en el hueco y <b>al acabar la parte siguiente se junta con él sin dejar silencio ni solaparse</b>, dure lo que dure el insertado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
+      <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar, se borra el silencio de antes de hablar y el de después y la crónica queda lista (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo los cortes a la vez. Todo se puede deshacer.</p>
       <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
       <p><b>Micrófono:</b> tocar <b>REC</b> abajo, «Grabar voz» o «Grabar corte» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. Al detener, la grabación se normaliza para que al reproducirla se escuche fuerte por el altavoz.</p>
       <table class="keys" id="keysTable"></table>
@@ -1619,6 +1736,11 @@
     <output class="mic-gain-out">+12 dB</output>
   </div>
   <p class="rec-ready-note" id="recReadyNote">Todavía <b>no se está grabando nada</b> y aún no se ha pedido permiso de micrófono. Ajusta la ganancia si quieres y, cuando estés listo, pulsa <b>REC</b>: solo entonces empezará a grabar.</p>
+  <label class="rec-trim" for="recTrimBlanks">
+    <input type="checkbox" id="recTrimBlanks" checked aria-label="Quitar los blancos del principio y del final al detener la grabación">
+    <span>Quitar los blancos del principio y del final al detener
+    <small>La crónica queda lista, sin el silencio de antes de hablar ni el de después. Desmárcalo si quieres la toma tal cual.</small></span>
+  </label>
   <div class="rec-btns">
     <button class="btn rec-start" id="recStart"><svg class="ic"><use href="#i-rec"/></svg>REC · Empezar a grabar</button>
     <button class="btn primary" id="recStop" hidden><svg class="ic"><use href="#i-stop"/></svg>Detener y usar</button>
@@ -1636,6 +1758,8 @@
   <div class="selmenu-grid">
     <button class="selact cut-reduce" data-selact="cutReduce"><svg class="ic"><use href="#i-cut"/></svg><span><b>Cortar y reducir</b><small>Elimina este fragmento y junta el audio cerrando el hueco: la crónica se acorta. El fragmento queda copiado.</small></span></button>
     <button class="selact cut-gap" data-selact="cutGap"><svg class="ic"><use href="#i-cut"/></svg><span><b>Cortar</b><small>Extrae este fragmento (queda copiado para pegarlo) y deja silencio en su hueco: la duración no cambia.</small></span></button>
+    <button class="selact" data-selact="split"><svg class="ic"><use href="#i-split"/></svg><span><b>Dividir aquí</b><small>Parte la pista en dos audios en la entrada de la selección, para moverlos o insertar otro audio entre ellos</small></span></button>
+    <button class="selact" data-selact="silences"><svg class="ic"><use href="#i-silence"/></svg><span><b>Reducir silencios</b><small>Gradúa el umbral y el tiempo a dejar; los silencios largos se borran y el audio se junta</small></span></button>
     <button class="selact" data-selact="listen"><svg class="ic"><use href="#i-play"/></svg><span><b>Escuchar selección</b><small>Reproduce solo entre la entrada y la salida</small></span></button>
     <button class="selact" data-selact="copy"><svg class="ic"><use href="#i-copy"/></svg><span><b>Copiar</b><small>Sin tocar el audio, para pegarlo en el cursor</small></span></button>
     <button class="selact" data-selact="export"><svg class="ic"><use href="#i-download"/></svg><span><b>Exportar selección</b><small>Guardar o enviar solo este fragmento</small></span></button>
@@ -1662,6 +1786,7 @@ var S = {
   recRequesting:false, recRequestSeq:0, recTarget:"voice", recArmed:false,
   soloVoice:false, soloCuts:false, suppressTlTapUntil:0,
   mode:"edit", clips:[], selectedClipId:null, clipSeq:0, mixPps:null, tlDragging:false,
+  lastSplitTrack:1, pendingInsert:null,
   mixPlaying:false, mixSources:[], mixStartedAt:0, mixOffset:0, mixEnd:0, mixRate:1, mixRaf:0
 };
 function clipDur(c){ return Math.max(0.01,c.trimEnd-c.trimStart); }
@@ -1676,6 +1801,20 @@ function selectedClip(){
   for(var i=0;i<S.clips.length;i++) if(S.clips[i].id===S.selectedClipId) return S.clips[i];
   return null;
 }
+/* Cada audio de la crónica vive en una pista: 1 (arriba, voz) o 2
+   (abajo, cortes), y se puede arrastrar de una a otra. La voz sin
+   dividir sigue siendo S.buffer; al dividirla pasa a ser dos audios
+   de la pista 1. */
+function clipTrack(c){ return c.track===1?1:2; }
+function clipsOn(track){
+  return S.clips.filter(function(c){ return clipTrack(c)===track; })
+    .sort(function(a,b){ return a.offset-b.offset; });
+}
+function trackEnd(track){
+  var m=0; clipsOn(track).forEach(function(c){ m=Math.max(m,clipEnd(c)); }); return m;
+}
+function voiceEnd(){ return Math.max(S.buffer?S.buffer.duration:0,trackEnd(1)); }
+function clipAudible(c){ return clipTrack(c)===1?voiceAudible():cutsAudible(); }
 /* Solo por pista, como en una mesa de mezclas: sin ningun SOLO se
    escuchan las dos pistas; con SOLO en una, solo esa; con SOLO en
    las dos, las dos otra vez. Solo afecta a la escucha: la mezcla
@@ -1796,7 +1935,7 @@ function loudForMix(from,to){
   var acc={peak:0,sumSq:0,n:0};
   if(S.buffer&&voiceAudible()) analyzeInto(acc,S.buffer,from,Math.min(to,S.buffer.duration),1);
   S.clips.forEach(function(c){
-    if(c.muted||!cutsAudible())return;
+    if(c.muted||!clipAudible(c))return;
     var a=Math.max(from,c.offset), b=Math.min(to,clipEnd(c));
     if(b>a) analyzeInto(acc,c.buffer,c.trimStart+(a-c.offset),c.trimStart+(b-c.offset),
       Math.pow(10,c.gainDb/20));
@@ -1871,6 +2010,94 @@ function spliceReplace(buf,startSec,endSec,replacement){
   return concat(parts,ch,sr);
 }
 
+/* ================= Silencios y blancos (análisis) =================
+   Ventanas de 10 ms con nivel RMS: una ventana es «silencio» si su
+   nivel queda por debajo del umbral elegido. Con eso se localizan
+   los blancos del principio/final y las pausas largas de dentro. */
+function windowRms(buf,winSec){
+  winSec=winSec||0.01;
+  var sr=buf.sampleRate, win=Math.max(1,Math.round(winSec*sr));
+  var n=Math.max(1,Math.ceil(buf.length/win)), rms=new Float32Array(n);
+  for(var i=0;i<n;i++){
+    var a=i*win, b=Math.min(buf.length,a+win), sum=0, cnt=0;
+    for(var c=0;c<buf.numberOfChannels;c++){
+      var d=buf.getChannelData(c);
+      for(var j=a;j<b;j++){ sum+=d[j]*d[j]; cnt++; }
+    }
+    rms[i]=cnt?Math.sqrt(sum/cnt):0;
+  }
+  return {rms:rms,winSec:win/sr};
+}
+function bufferPeak(buf){
+  var peak=0;
+  for(var c=0;c<buf.numberOfChannels;c++){
+    var d=buf.getChannelData(c);
+    for(var i=0;i<d.length;i++) peak=Math.max(peak,Math.abs(d[i]));
+  }
+  return peak;
+}
+/* Blancos de delante y de detrás: devuelve el tramo útil dejando un
+   pequeño margen para no comerse el ataque de la voz. El umbral se
+   adapta al nivel de la toma si no se le pasa uno. */
+function trimBlanksBuffer(buf,thresholdDb,padSec){
+  padSec=padSec==null?0.04:padSec;
+  var peak=bufferPeak(buf);
+  if(peak<0.0005) return null;
+  if(thresholdDb==null){
+    var peakDb=20*Math.log10(peak);
+    thresholdDb=clamp(peakDb-38,-55,-35);
+  }
+  var an=windowRms(buf,0.01), thr=Math.pow(10,thresholdDb/20);
+  var first=-1,last=-1;
+  for(var i=0;i<an.rms.length;i++){
+    if(an.rms[i]>=thr){ if(first<0)first=i; last=i; }
+  }
+  if(first<0) return null;
+  var start=clamp(first*an.winSec-padSec,0,buf.duration);
+  var end=clamp((last+1)*an.winSec+padSec,start,buf.duration);
+  return {start:start,end:end,removedStart:start,
+    removedEnd:Math.max(0,buf.duration-end),thresholdDb:thresholdDb,
+    buffer:(start<=0.001&&end>=buf.duration-0.001)?buf:extract(buf,start,end)};
+}
+/* Tramos a borrar para reducir silencios dentro de [rangeStart,rangeEnd]:
+   pausas internas de al menos minDur dejan keepDur de respiro (mitad a
+   cada lado); los blancos de los extremos dejan keepDur si ends. */
+function silenceRemovals(buf,rangeStart,rangeEnd,thresholdDb,minDur,keepDur,ends,analysis){
+  var an=analysis||windowRms(buf,0.01), thr=Math.pow(10,thresholdDb/20);
+  var runs=[], runStart=-1;
+  for(var i=0;i<=an.rms.length;i++){
+    var silent=i<an.rms.length&&an.rms[i]<thr;
+    if(silent&&runStart<0)runStart=i;
+    if(!silent&&runStart>=0){
+      runs.push({start:runStart*an.winSec,end:Math.min(buf.duration,i*an.winSec)});
+      runStart=-1;
+    }
+  }
+  var removals=[];
+  runs.forEach(function(r){
+    var s=Math.max(r.start,rangeStart), e=Math.min(r.end,rangeEnd);
+    if(e-s<0.02)return;
+    var leading=r.start<=rangeStart+0.001, trailing=r.end>=rangeEnd-0.001;
+    var a,b;
+    if(leading&&ends){ a=rangeStart; b=Math.min(e-keepDur,rangeEnd); }
+    else if(trailing&&ends){ a=Math.max(s+keepDur,rangeStart); b=rangeEnd; }
+    else{
+      if(r.end-r.start<minDur)return;
+      a=Math.max(r.start+keepDur/2,rangeStart);
+      b=Math.min(r.end-keepDur/2,rangeEnd);
+    }
+    if(b-a>0.02)removals.push({start:a,end:b});
+  });
+  removals.sort(function(x,y){return x.start-y.start;});
+  var merged=[];
+  removals.forEach(function(r){
+    var last=merged[merged.length-1];
+    if(last&&r.start<=last.end+0.001)last.end=Math.max(last.end,r.end);
+    else merged.push({start:r.start,end:r.end});
+  });
+  return merged;
+}
+
 /* ================= Formato de tiempos ================= */
 function fmt(t){
   if(!isFinite(t)||t<0)t=0;
@@ -1900,17 +2127,28 @@ function toast(msg,err){
 function snapshotClips(){
   return S.clips.map(function(c){
     return {id:c.id,name:c.name,buffer:c.buffer,offset:c.offset,trimStart:c.trimStart,
-      trimEnd:c.trimEnd,gainDb:c.gainDb,fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted};
+      trimEnd:c.trimEnd,gainDb:c.gainDb,fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted,
+      track:clipTrack(c)};
   });
 }
-function pushHistory(label){
-  if(!S.buffer&&!S.clips.length) return;
-  S.undo.push({buffer:S.buffer,selection:S.selection?{start:S.selection.start,end:S.selection.end}:null,cursor:S.cursor,label:label,
-    clips:snapshotClips(),selectedClipId:S.selectedClipId});
+function makeSnapshot(label){
+  return {buffer:S.buffer,selection:S.selection?{start:S.selection.start,end:S.selection.end}:null,
+    cursor:S.cursor,label:label,clips:snapshotClips(),selectedClipId:S.selectedClipId};
+}
+function trimHistory(){
   var bufSamples=function(h){ return h.buffer?h.buffer.length*h.buffer.numberOfChannels:0; };
   var samples=S.undo.reduce(function(a,h){return a+bufSamples(h);},0);
   while(S.undo.length>18||samples>240000000){ var old=S.undo.shift(); samples-=bufSamples(old); }
+}
+function pushHistory(label){
+  if(!S.buffer&&!S.clips.length) return;
+  S.undo.push(makeSnapshot(label));
+  trimHistory();
   S.redo.length=0;
+}
+function pushSnapshot(snap){
+  if(!snap) return;
+  S.undo.push(snap); trimHistory(); S.redo.length=0;
 }
 function restore(h){
   stopPlayback(true);
@@ -1918,21 +2156,20 @@ function restore(h){
   S.buffer=h.buffer; S.selection=h.selection;
   if(h.clips){ S.clips=h.clips; S.selectedClipId=h.selectedClipId; }
   S.cursor=clamp(h.cursor,0,Math.max(dur(),mixTotal()));
+  if(S.mode==="edit"&&clipsOn(1).length) flattenVoiceClips();
   if(spanBefore<=0.051&&dur()>0.2){ S.viewStart=0; S.viewEnd=dur(); }
   clampView(); refresh();
 }
 function undo(){
   if(!S.undo.length){ toast("Nada que deshacer"); return; }
   var h=S.undo.pop();
-  S.redo.push({buffer:S.buffer,selection:S.selection,cursor:S.cursor,label:h.label,
-    clips:snapshotClips(),selectedClipId:S.selectedClipId});
+  S.redo.push(makeSnapshot(h.label));
   restore(h); toast("Deshecho: "+h.label);
 }
 function redo(){
   if(!S.redo.length){ toast("Nada que rehacer"); return; }
   var h=S.redo.pop();
-  S.undo.push({buffer:S.buffer,selection:S.selection,cursor:S.cursor,label:h.label,
-    clips:snapshotClips(),selectedClipId:S.selectedClipId});
+  S.undo.push(makeSnapshot(h.label));
   restore(h); toast("Rehecho: "+h.label);
 }
 
@@ -2094,8 +2331,8 @@ function drawOverview(){
 /* ================= Interfaz ================= */
 function refresh(){
   var has=!!S.buffer, sel=!!S.selection;
-  $("emptyState").hidden=has;
-  $("fileNameTop").textContent=has?S.fileName:"Sin archivo";
+  $("emptyState").hidden=has||S.clips.length>0;
+  $("fileNameTop").textContent=S.fileName||(S.clips.length?"Crónica":"Sin archivo");
   $("tcTotal").textContent="total "+fmt(S.mode==="mix"?mixTotal():dur());
   $("tcSel").textContent=sel?("sel. "+fmt(S.selection.end-S.selection.start)):"sel. —";
   document.querySelectorAll("[data-need='buffer']").forEach(function(b){b.disabled=!has;});
@@ -2140,6 +2377,10 @@ function refresh(){
     var maxStart=Math.max(0,dur()-span);
     $("panRange").value=maxStart? Math.round(S.viewStart/maxStart*1000):0;
     $("panRange").disabled=maxStart<=0;
+  } else if(S.clips.length){
+    $("stFile").textContent=(S.fileName||"Crónica")+" · "+S.clips.length+
+      (S.clips.length===1?" audio":" audios")+" en multipista · "+fmt(mixTotal());
+    $("stView").textContent="Vista —"; $("zoomLabel").textContent="100%";
   } else {
     $("stFile").textContent="Sin archivo"; $("stView").textContent="Vista —"; $("zoomLabel").textContent="100%";
   }
@@ -2151,6 +2392,8 @@ function refresh(){
 function setMode(m){
   if(S.mode===m){ refresh(); return; }
   stopPlayback(true);
+  var joined=false;
+  if(m==="edit"&&clipsOn(1).length){ flattenVoiceClips(); joined=true; }
   S.mode=m;
   $("editMode").hidden=m!=="edit";
   $("mixMode").hidden=m!=="mix";
@@ -2158,8 +2401,10 @@ function setMode(m){
   refresh();
   if(m==="mix") requestAnimationFrame(function(){ renderMix(); });
   toast(m==="mix"
-    ? "Crónica multipista: voz en la pista 1, cortes en la 2"
-    : "Editar voz: mueve las asas de entrada y salida con el dedo");
+    ? "Crónica multipista: arrastra audios entre la pista 1 y la 2"
+    : joined
+      ? "Voz unida en una sola pista para editarla (los cortes de la pista 2 siguen en Crónica)"
+      : "Editar voz: mueve las asas de entrada y salida con el dedo");
 }
 function updateTimecode(){
   var pos=currentPos();
@@ -2170,6 +2415,10 @@ function updateTimecode(){
 function setBuffer(buf,name,opts){
   opts=opts||{};
   stopPlayback(true);
+  if(!opts.keepVoiceClips&&clipsOn(1).length){
+    S.clips=S.clips.filter(function(c){ return clipTrack(c)!==1; });
+    if(!selectedClip())S.selectedClipId=S.clips.length?S.clips[S.clips.length-1].id:null;
+  }
   S.buffer=buf; S.fileName=name||"audio";
   if(!opts.keepHistory){ S.undo.length=0; S.redo.length=0; }
   S.selection=opts.selection||null;
@@ -2502,7 +2751,7 @@ function showRecPanel(state){
   }
   if(ready){
     $("recHint").textContent=S.recTarget==="clip"
-      ? "El corte irá a la pista 2 cuando pulses REC"
+      ? "El corte irá a la pista 2 cuando pulses REC (o al hueco del cursor, juntándose)"
       : (S.buffer?"Se insertará en el cursor cuando pulses REC":"Tu voz quedará como pista 1 cuando pulses REC");
   }
   if(asking) $("recHint").textContent="Si sale el aviso del navegador, toca «Permitir»";
@@ -2682,14 +2931,40 @@ function beginRecording(stream,target,seq){
       if(cancelled){ toast("Grabación cancelada"); return; }
       var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
       blobToArrayBuffer(blob).then(function(ab){ return S.ctx.decodeAudioData(ab); }).then(function(raw){
+        /* Blancos fuera antes de normalizar, para que el ruido de
+           fondo no se suba con la voz: crónica lista al detener. */
+        var blankNote="";
+        if($("recTrimBlanks").checked){
+          var trimmed=trimBlanksBuffer(raw,null,0.04);
+          if(trimmed&&(trimmed.removedStart+trimmed.removedEnd)>=0.08){
+            raw=trimmed.buffer;
+            blankNote=" · blancos quitados ("+fmt(trimmed.removedStart)+" delante, "+
+              fmt(trimmed.removedEnd)+" detrás): crónica lista";
+          }else if(trimmed){
+            blankNote=" · sin blancos que quitar";
+          }
+        }
         var norm=normalizeRecording(raw), buf=norm.buffer;
-        var note=norm.gainDb>=1
+        var note=(norm.gainDb>=1
           ? " · normalizada (+"+norm.gainDb.toFixed(0)+" dB) para escucharse fuerte por el altavoz"
-          : " · ya entraba con buen nivel";
+          : " · ya entraba con buen nivel")+blankNote;
         if(target==="clip"){
-          addClip(buf,"Corte grabado",S.cursor);
-          setMode("mix");
-          toast("Corte grabado en la pista 2: "+fmt(buf.duration)+note+" · arrástralo para colocarlo");
+          if(insertBufferInGap(buf,"Corte grabado")){
+            toast("Corte grabado e insertado en el hueco, juntado con la parte siguiente: "+fmt(buf.duration)+note);
+          }else{
+            addClip(buf,"Corte grabado",S.cursor,2);
+            setMode("mix");
+            toast("Corte grabado en la pista 2: "+fmt(buf.duration)+note+" · arrástralo para colocarlo, también a la pista de arriba");
+          }
+        }
+        else if(!S.buffer&&hasMix()){
+          if(!insertBufferInGap(buf,"Grabación")){
+            addClip(buf,"Grabación",S.cursor,1);
+            setMode("mix"); refresh();
+            toast("Grabación en la pista 1: "+fmt(buf.duration)+note);
+          }else{
+            toast("Grabación insertada en el hueco y juntada con la parte siguiente: "+fmt(buf.duration)+note);
+          }
         }
         else if(!S.buffer){ setBuffer(buf,"grabacion"); toast("Grabación lista: "+fmt(buf.duration)+note); }
         else{
@@ -2860,7 +3135,17 @@ function doDelete(label){
 function doCut(){ if(doCopy(true)) doDelete("cortar"); }
 function doPaste(){
   if(!S.clipboard){ toast("No hay nada copiado todavía",true); return; }
+  if(S.mode==="mix"&&insertBufferInGap(cloneBuffer(S.clipboard),"Pegado")){
+    toast("Pegado en el hueco y juntado con la parte siguiente sin dejar silencio");
+    return;
+  }
   if(!S.buffer){
+    if(hasMix()){
+      addClip(cloneBuffer(S.clipboard),"Pegado",S.cursor,1);
+      setMode("mix"); refresh();
+      toast("Pegado en la pista 1 en "+fmt(S.cursor));
+      return;
+    }
     setBuffer(cloneBuffer(S.clipboard),"pegado");
     toast("Pegado como audio nuevo: "+fmt(dur())); return;
   }
@@ -2912,7 +3197,7 @@ function transformClips(s,e,mode){
         offset:Math.max(0,seg.offset),
         trimStart:c.trimStart+(seg.from-a),
         trimEnd:c.trimStart+(seg.to-a),
-        gainDb:c.gainDb,fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted};
+        gainDb:c.gainDb,fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted,track:clipTrack(c)};
       nc.fadeIn=Math.min(nc.fadeIn,clipDur(nc)/2);
       nc.fadeOut=Math.min(nc.fadeOut,clipDur(nc)/2);
       out.push(nc);
@@ -3013,13 +3298,419 @@ $("selMenu").addEventListener("click",function(e){
   var b=e.target.closest("[data-selact]"); if(!b)return;
   var act=b.getAttribute("data-selact");
   closeSelMenu();
-  if(act==="cutReduce")applyRangeCut("reduce");
+  if(act==="split")splitAction();
+  else if(act==="silences")openSilences();
+  else if(act==="cutReduce")applyRangeCut("reduce");
   else if(act==="cutGap")applyRangeCut("gap");
   else if(act==="trim")applyRangeCut("trim");
   else if(act==="listen")playSelection();
   else if(act==="copy")copySelectionSmart();
   else if(act==="export")openExport("mp3",S.mode==="mix"?"mixSel":"voiceSel");
   else if(act==="clear")clearSel();
+});
+
+/* ================= Dividir, insertar en el hueco y juntar =================
+   Dividir parte un audio en dos audios movibles de la misma pista.
+   Insertar en el hueco mete un audio entre las dos partes y desplaza
+   la parte siguiente para que al acabar queden juntadas, sin dejar
+   silencio ni solaparse, dure lo que dure el audio insertado. */
+function mixVoiceToBuffer(){
+  var vclips=clipsOn(1);
+  var sr=S.buffer?S.buffer.sampleRate:(vclips.length?vclips[0].buffer.sampleRate:44100);
+  var ch=S.buffer?S.buffer.numberOfChannels:1;
+  vclips.forEach(function(c){ ch=Math.max(ch,c.buffer.numberOfChannels); });
+  ch=Math.min(2,ch);
+  var total=Math.max(voiceEnd(),0.01);
+  var out=makeBuffer(ch,Math.ceil(total*sr),sr);
+  function mixInto(buf,offset,trimStart,trimEnd,gainDb,fadeIn,fadeOut,muted){
+    if(muted||trimEnd<=trimStart)return;
+    var seg=extract(buf,trimStart,trimEnd);
+    if(seg.numberOfChannels!==ch||seg.sampleRate!==sr)seg=conform(seg,ch,sr);
+    var g=Math.pow(10,(gainDb||0)/20), a=Math.round(offset*sr);
+    for(var c=0;c<ch;c++){
+      var dst=out.getChannelData(c), src=seg.getChannelData(Math.min(c,seg.numberOfChannels-1));
+      for(var i=0;i<src.length&&a+i<dst.length;i++){
+        if(a+i<0)continue;
+        var tt=i/sr, env=g, d=src.length/sr;
+        if(fadeIn>0&&tt<fadeIn)env*=tt/fadeIn;
+        if(fadeOut>0&&d-tt<fadeOut)env*=Math.max(0,(d-tt)/fadeOut);
+        dst[a+i]+=src[i]*env;
+      }
+    }
+  }
+  if(S.buffer)mixInto(S.buffer,0,0,S.buffer.duration,0,0,0,false);
+  vclips.forEach(function(c){
+    mixInto(c.buffer,c.offset,c.trimStart,c.trimEnd,c.gainDb,c.fadeIn,c.fadeOut,c.muted);
+  });
+  return out;
+}
+/* Al volver a Editar, los audios de la pista 1 se unen en la pista de
+   voz de siempre (con sus huecos como silencio) para poder editarla
+   con las asas; los de la pista 2 se quedan como cortes. */
+function flattenVoiceClips(){
+  if(!clipsOn(1).length)return false;
+  var wasFit=S.viewEnd-S.viewStart>=voiceEnd()-0.001;
+  S.buffer=mixVoiceToBuffer();
+  S.clips=S.clips.filter(function(c){ return clipTrack(c)!==1; });
+  if(!selectedClip())S.selectedClipId=S.clips.length?S.clips[S.clips.length-1].id:null;
+  if(S.selection){
+    if(S.selection.start>=S.buffer.duration)S.selection=null;
+    else S.selection.end=Math.min(S.selection.end,S.buffer.duration);
+  }
+  S.cursor=clamp(S.cursor,0,S.buffer.duration);
+  if(wasFit||S.viewEnd<=S.viewStart){ S.viewStart=0; S.viewEnd=S.buffer.duration; }
+  clampView();
+  return true;
+}
+function splitClipAt(c,point){
+  var local=point-c.offset, d=clipDur(c);
+  if(local<0.05||local>d-0.05)return null;
+  var base=c.name.replace(/ · [AB]$/,"").replace(/ · parte [12]$/,"");
+  var left={id:c.id,name:base+" · A",buffer:c.buffer,offset:c.offset,
+    trimStart:c.trimStart,trimEnd:c.trimStart+local,gainDb:c.gainDb,
+    fadeIn:c.fadeIn,fadeOut:0,muted:c.muted,track:clipTrack(c)};
+  var right={id:++S.clipSeq,name:base+" · B",buffer:c.buffer,offset:point,
+    trimStart:c.trimStart+local,trimEnd:c.trimEnd,gainDb:c.gainDb,
+    fadeIn:0,fadeOut:c.fadeOut,muted:c.muted,track:clipTrack(c)};
+  var idx=S.clips.indexOf(c);
+  S.clips.splice(idx,1,left,right);
+  S.selectedClipId=right.id;
+  S.lastSplitTrack=clipTrack(c);
+  S.cursor=point; S.selection=null;
+  return right;
+}
+function splitAction(){
+  stopPlayback(true);
+  var point=S.selection
+    ? (S.cursor>S.selection.start+0.05&&S.cursor<S.selection.end-0.05
+        ? S.cursor
+        : (S.selection.start>0.05?S.selection.start:S.selection.end))
+    : S.cursor;
+  /* En multipista, si el cursor cae dentro del audio elegido, ese es
+     el que se divide; si no, el audio que haya bajo el cursor. */
+  if(S.mode==="mix"&&S.clips.length){
+    var sel=selectedClip(), target=null;
+    if(sel&&point>sel.offset+0.05&&point<clipEnd(sel)-0.05)target=sel;
+    else if(!(S.buffer&&point>0.05&&point<dur()-0.05)){
+      var under=S.clips.filter(function(c){
+        return point>c.offset+0.05&&point<clipEnd(c)-0.05;
+      }).sort(function(a,b){ return clipTrack(a)-clipTrack(b); });
+      target=under[0]||null;
+    }
+    if(target){
+      pushHistory("dividir en dos audios");
+      splitClipAt(target,point);
+      refresh();
+      toast("Dividido en dos audios en "+fmt(point)+" (pista "+clipTrack(target)+"): arrástralos entre pistas o inserta un audio en el hueco y se juntará sin dejar silencio");
+      return;
+    }
+    if(!S.buffer){
+      toast("Coloca el cursor dentro del audio que quieres dividir (toca la regla) y pulsa Dividir",true);
+      return;
+    }
+  }
+  if(!S.buffer){
+    toast("Primero graba o carga un audio para poder dividirlo",true);
+    return;
+  }
+  if(point<0.05||point>dur()-0.05){
+    toast("Coloca el cursor donde quieres partir (toca la forma de onda) o marca la entrada con la selección, y pulsa Dividir",true);
+    return;
+  }
+  pushHistory("dividir en dos audios");
+  var base=S.fileName||"Voz";
+  var left={id:++S.clipSeq,name:base+" · parte 1",buffer:S.buffer,offset:0,
+    trimStart:0,trimEnd:point,gainDb:0,fadeIn:0,fadeOut:0,muted:false,track:1};
+  var right={id:++S.clipSeq,name:base+" · parte 2",buffer:S.buffer,offset:point,
+    trimStart:point,trimEnd:S.buffer.duration,gainDb:0,fadeIn:0,fadeOut:0,muted:false,track:1};
+  S.buffer=null;
+  S.clips.push(left,right);
+  S.selectedClipId=right.id;
+  S.lastSplitTrack=1;
+  S.cursor=point; S.selection=null;
+  if(S.mode!=="mix")setMode("mix"); else refresh();
+  toast("Pista dividida en dos audios en "+fmt(point)+": arrastra la parte 2 para abrir un hueco, o inserta un audio justo ahí y las partes se juntarán sin dejar silencio");
+}
+/* ¿Hay un hueco (o el corte de una división) en el cursor donde
+   insertar juntando? Se mira primero la pista del audio elegido o
+   de la última división. */
+function findInsertPoint(allowBuffer){
+  var t=S.selection?S.selection.start:S.cursor;
+  var sel=selectedClip();
+  var pref=sel?clipTrack(sel):(S.lastSplitTrack||1);
+  var order=pref===1?[1,2]:[2,1];
+  for(var k=0;k<order.length;k++){
+    var track=order[k], list=clipsOn(track), prev=null, next=null;
+    list.forEach(function(c){
+      if(clipEnd(c)<=t+0.02)prev=c;
+      if(!next&&c.offset>=t-0.02)next=c;
+    });
+    if(prev&&next){
+      var gap=next.offset-clipEnd(prev);
+      if(gap>0.03&&t>=clipEnd(prev)-0.02&&t<=next.offset+0.02)
+        return {track:track,at:clipEnd(prev),nextId:next.id};
+      if(Math.abs(clipEnd(prev)-t)<0.07&&Math.abs(next.offset-t)<0.07)
+        return {track:track,at:clipEnd(prev),nextId:next.id};
+    }
+    if(!prev&&next&&track===1&&next.offset>0.03&&t<next.offset)
+      return {track:track,at:0,nextId:next.id};
+  }
+  if(allowBuffer&&S.buffer&&!clipsOn(1).length&&t>0.02&&t<dur()-0.02)
+    return {buffer:true,at:t};
+  return null;
+}
+function insertClipRipple(buf,name,track,at,opts){
+  opts=opts||{};
+  if(opts.history!==false)pushHistory("insertar en el hueco");
+  var following=clipsOn(track).filter(function(c){ return c.offset>=at-0.001; });
+  var delta=following.length?(at+buf.duration)-following[0].offset:0;
+  var c=addClip(buf,name,at,track);
+  c.fadeIn=0; c.fadeOut=0;
+  following.forEach(function(o){ o.offset=Math.max(0,o.offset+delta); });
+  S.selectedClipId=c.id;
+  S.lastSplitTrack=track;
+  S.cursor=at+buf.duration; S.selection=null;
+  return c;
+}
+function insertBufferInGap(buf,name){
+  var point=findInsertPoint(false);
+  if(!point)return null;
+  var c=insertClipRipple(buf,name,point.track,point.at);
+  if(S.mode!=="mix")setMode("mix"); else refresh();
+  toast("Insertado en el hueco de la pista "+point.track+" y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal()));
+  return c;
+}
+function insertGapAction(){
+  var point=findInsertPoint(true);
+  if(!point){
+    toast("No hay hueco en el cursor: divide la pista, arrastra la segunda parte para abrir un hueco (o deja el cursor justo en el corte) y vuelve a tocar «Insertar en hueco»",true);
+    return;
+  }
+  S.pendingInsert=point;
+  $("insertInput").click();
+}
+$("insertInput").addEventListener("change",function(e){
+  var file=e.target.files[0]; e.target.value="";
+  if(!file)return;
+  var point=S.pendingInsert||findInsertPoint(true);
+  S.pendingInsert=null;
+  if(!point){ toast("Se perdió el hueco: coloca el cursor en el hueco y reinténtalo",true); return; }
+  ensureCtx();
+  toast("Insertando «"+file.name+"» en el hueco…");
+  file.arrayBuffer().then(function(ab){ return S.ctx.decodeAudioData(ab); })
+  .then(function(buf){
+    var name=file.name.replace(/\.[^.]+$/,"");
+    if(point.buffer){
+      pushHistory("insertar en el hueco");
+      var nb=spliceReplace(S.buffer,point.at,point.at,buf);
+      afterEdit(nb,"Insertado en "+fmt(point.at)+" y juntado con la parte siguiente sin dejar silencio · ahora dura "+fmt(nb.duration),
+        {start:point.at,end:point.at+buf.duration},point.at+buf.duration);
+      return;
+    }
+    insertClipRipple(buf,name,point.track,point.at);
+    if(S.mode!=="mix")setMode("mix"); else refresh();
+    toast("«"+name+"» insertado en el hueco de la pista "+point.track+" y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal()));
+  }).catch(function(){
+    toast("No se pudo abrir ese archivo: formato no soportado por el navegador",true);
+  });
+});
+function joinWithPrevious(c){
+  var prev=null;
+  clipsOn(clipTrack(c)).forEach(function(o){
+    if(o!==c&&clipEnd(o)<=c.offset+0.001)prev=o;
+  });
+  if(!prev){ toast("Este audio no tiene otro delante en su pista con el que juntarse",true); return; }
+  var delta=c.offset-clipEnd(prev);
+  if(delta<0.01){ toast("Ya está juntado con el anterior, sin hueco"); return; }
+  pushHistory("juntar con el anterior");
+  clipsOn(clipTrack(c)).forEach(function(o){
+    if(o.offset>=c.offset-0.001)o.offset=Math.max(0,o.offset-delta);
+  });
+  S.cursor=clipEnd(prev);
+  refresh();
+  toast("Juntado con el anterior: fuera el hueco de "+fmt(delta)+" · la crónica dura ahora "+fmt(mixTotal()));
+}
+function moveClipToTrack(c,track){
+  if(clipTrack(c)===track)return;
+  pushHistory("mover a la pista "+track);
+  c.track=track;
+  S.lastSplitTrack=track;
+  refresh();
+  toast("«"+c.name+"» movido a la pista "+track+(track===1?" (arriba)":" (abajo)"));
+}
+/* Borra tramos de la línea de tiempo y junta lo que queda: la voz se
+   empalma y los audios de las dos pistas se desplazan a la vez. */
+function applyRemovals(removals){
+  var mapped=S.cursor;
+  removals.forEach(function(r){
+    if(S.cursor>r.end)mapped-=r.end-r.start;
+    else if(S.cursor>r.start)mapped-=S.cursor-r.start;
+  });
+  removals.slice().sort(function(a,b){return b.start-a.start;}).forEach(function(r){
+    transformClips(r.start,r.end,"reduce");
+    if(S.buffer&&r.start<S.buffer.duration)
+      S.buffer=spliceReplace(S.buffer,r.start,Math.min(r.end,S.buffer.duration),null);
+  });
+  S.selection=null;
+  S.cursor=Math.max(0,mapped);
+  if(S.buffer&&S.viewEnd-S.viewStart>=S.buffer.duration-0.001){
+    S.viewStart=0; S.viewEnd=S.buffer.duration;
+  }
+  clampView();
+  refresh();
+}
+function trimBlanksAction(){
+  stopPlayback(true);
+  if(S.buffer||clipsOn(1).length){
+    var src=S.buffer||mixVoiceToBuffer();
+    var info=trimBlanksBuffer(src,null,0.04);
+    if(!info){ toast("No se detecta voz en ese audio: no hay blancos que quitar",true); return; }
+    if(info.removedStart+info.removedEnd<0.08){
+      toast("Ya está limpio: no hay blancos apreciables ni delante ni detrás");
+      return;
+    }
+    pushHistory("quitar blancos");
+    if(clipsOn(1).length)flattenVoiceClips();
+    var removals=[];
+    if(info.removedEnd>0.02)removals.push({start:info.end,end:src.duration});
+    if(info.removedStart>0.02)removals.push({start:0,end:info.start});
+    applyRemovals(removals);
+    toast("Blancos quitados: "+fmt(info.removedStart)+" de delante y "+fmt(info.removedEnd)+" de detrás · crónica lista, dura "+fmt(S.mode==="mix"?mixTotal():dur()));
+    return;
+  }
+  var c=selectedClip();
+  if(c){
+    var seg=extract(c.buffer,c.trimStart,c.trimEnd);
+    var inf2=trimBlanksBuffer(seg,null,0.04);
+    if(!inf2){ toast("No se detecta voz en ese audio: no hay blancos que quitar",true); return; }
+    if(inf2.removedStart+inf2.removedEnd<0.08){
+      toast("«"+c.name+"» ya está limpio de blancos");
+      return;
+    }
+    pushHistory("quitar blancos");
+    var oldEnd=clipEnd(c), removed=inf2.removedStart+inf2.removedEnd;
+    c.trimStart+=inf2.removedStart;
+    c.trimEnd-=inf2.removedEnd;
+    S.clips.forEach(function(o){
+      if(o!==c&&o.offset>=oldEnd-0.001)o.offset=Math.max(0,o.offset-removed);
+    });
+    refresh();
+    toast("Blancos quitados en «"+c.name+"»: "+fmt(inf2.removedStart)+" de delante y "+fmt(inf2.removedEnd)+" de detrás · lo siguiente se ha juntado");
+    return;
+  }
+  toast("Primero graba o carga un audio para quitarle los blancos",true);
+}
+
+/* ================= Reducir silencios (ventana graduable) ================= */
+var silState=null;
+function silParams(){
+  return {
+    thresholdDb:parseFloat($("silThreshold").value),
+    minDur:parseFloat($("silMin").value),
+    keepDur:parseFloat($("silKeep").value),
+    ends:$("silEnds").checked
+  };
+}
+function openSilences(){
+  stopPlayback(true);
+  var buf=null, range=null, clipId=null, scopeText="";
+  if(S.buffer||clipsOn(1).length){
+    buf=S.buffer||mixVoiceToBuffer();
+    var total=buf.duration;
+    if(S.selection&&S.selection.start<total&&S.selection.end-S.selection.start<total-0.01){
+      range={start:clamp(S.selection.start,0,total),end:clamp(S.selection.end,0,total)};
+      scopeText="Se aplicará solo a la selección ("+fmt(range.start)+" → "+fmt(range.end)+").";
+    }else{
+      range={start:0,end:total};
+      scopeText="Se aplicará a toda la grabación de voz ("+fmt(total)+").";
+    }
+    if(!S.buffer)scopeText+=" La voz dividida se unirá primero en una pista.";
+  }else if(selectedClip()){
+    var c=selectedClip();
+    buf=extract(c.buffer,c.trimStart,c.trimEnd);
+    range={start:0,end:buf.duration};
+    clipId=c.id;
+    scopeText="Se aplicará al audio elegido, «"+c.name+"» ("+fmt(buf.duration)+").";
+  }else{
+    toast("Primero graba o carga un audio para reducirle los silencios",true);
+    return;
+  }
+  silState={buf:buf,range:range,clipId:clipId,analysis:windowRms(buf,0.01),removals:[]};
+  $("silScopeNote").textContent=scopeText;
+  updateSilenceInfo();
+  $("silBackdrop").className="backdrop show";
+}
+function updateSilenceInfo(){
+  if(!silState)return;
+  var p=silParams();
+  $("silThresholdOut").textContent="−"+Math.abs(p.thresholdDb)+" dB";
+  $("silMinOut").textContent=p.minDur.toFixed(1).replace(".",",")+" s";
+  $("silKeepOut").textContent=p.keepDur.toFixed(2).replace(".",",")+" s";
+  var removals=silenceRemovals(silState.buf,silState.range.start,silState.range.end,
+    p.thresholdDb,p.minDur,p.keepDur,p.ends,silState.analysis);
+  silState.removals=removals;
+  var removed=removals.reduce(function(a,r){return a+(r.end-r.start);},0);
+  var rangeDur=silState.range.end-silState.range.start;
+  var info=$("silInfo");
+  if(!removals.length){
+    info.className="sil-info warn";
+    info.textContent="Con estos ajustes no se quitaría nada: sube el umbral (hacia −20 dB) o baja la pausa mínima si quieres recortar más.";
+  }else{
+    info.className="sil-info";
+    info.textContent="Se borrarán "+fmt(removed)+" en "+removals.length+
+      (removals.length===1?" pausa":" pausas")+" y la grabación se juntará sin esos silencios: de "+
+      fmt(rangeDur)+" a "+fmt(Math.max(0,rangeDur-removed))+" en el tramo tratado.";
+  }
+  $("silApply").disabled=!removals.length;
+}
+["silThreshold","silMin","silKeep","silEnds"].forEach(function(id){
+  $(id).addEventListener("input",updateSilenceInfo);
+  $(id).addEventListener("change",updateSilenceInfo);
+});
+function closeSilences(){ $("silBackdrop").className="backdrop"; silState=null; }
+$("silClose").addEventListener("click",closeSilences);
+$("silCancel").addEventListener("click",closeSilences);
+$("silBackdrop").addEventListener("click",function(e){ if(e.target===this)closeSilences(); });
+$("silApply").addEventListener("click",function(){
+  if(!silState||!silState.removals.length)return;
+  var removals=silState.removals, clipId=silState.clipId;
+  var removed=removals.reduce(function(a,r){return a+(r.end-r.start);},0);
+  closeSilences();
+  pushHistory("reducir silencios");
+  if(clipId!=null){
+    var c=null;
+    S.clips.forEach(function(x){ if(x.id===clipId)c=x; });
+    if(!c){ toast("Ese audio ya no está",true); return; }
+    var segDur=clipDur(c), oldEnd=clipEnd(c), keeps=[], at=0;
+    removals.forEach(function(r){
+      if(r.start>at)keeps.push({start:at,end:r.start});
+      at=Math.max(at,r.end);
+    });
+    if(at<segDur)keeps.push({start:at,end:segDur});
+    var idx=S.clips.indexOf(c), subs=[], off=c.offset;
+    keeps.forEach(function(k,i){
+      var nc={id:i===0?c.id:++S.clipSeq,name:c.name,buffer:c.buffer,offset:off,
+        trimStart:c.trimStart+k.start,trimEnd:c.trimStart+k.end,
+        gainDb:c.gainDb,fadeIn:i===0?c.fadeIn:0,
+        fadeOut:i===keeps.length-1?c.fadeOut:0,muted:c.muted,track:clipTrack(c)};
+      subs.push(nc); off+=k.end-k.start;
+    });
+    S.clips.splice.apply(S.clips,[idx,1].concat(subs));
+    S.clips.forEach(function(o){
+      if(subs.indexOf(o)<0&&o.offset>=oldEnd-0.001)
+        o.offset=Math.max(0,o.offset-removed);
+    });
+    S.selectedClipId=subs.length?subs[0].id:null;
+    S.selection=null;
+    refresh();
+    toast("Silencios reducidos: fuera "+fmt(removed)+" y el audio se ha juntado sin ellos · deshacer si no te gusta");
+    return;
+  }
+  if(clipsOn(1).length)flattenVoiceClips();
+  applyRemovals(removals);
+  toast("Silencios reducidos: fuera "+fmt(removed)+" en "+removals.length+
+    (removals.length===1?" pausa":" pausas")+" y la grabación se ha juntado sin ellos · ahora dura "+
+    fmt(S.mode==="mix"?mixTotal():dur())+" · deshacer si no te gusta");
 });
 
 /* ================= Efectos ================= */
@@ -3294,10 +3985,11 @@ $("fxApply").addEventListener("click",function(){
 })();
 
 /* ================= Multipista: crónica ================= */
-function addClip(buf,name,offset){
+function addClip(buf,name,offset,track){
   var c={id:++S.clipSeq,name:name||"Corte",buffer:buf,offset:Math.max(0,offset||0),
     trimStart:0,trimEnd:buf.duration,gainDb:0,
-    fadeIn:Math.min(0.1,buf.duration/4),fadeOut:Math.min(0.1,buf.duration/4),muted:false};
+    fadeIn:Math.min(0.1,buf.duration/4),fadeOut:Math.min(0.1,buf.duration/4),muted:false,
+    track:track===1?1:2};
   S.clips.push(c); S.selectedClipId=c.id;
   return c;
 }
@@ -3305,30 +3997,52 @@ function loadCuts(files){
   if(!files||!files.length)return;
   ensureCtx();
   var list=Array.prototype.slice.call(files), at=S.cursor, ok=0, bad=0;
-  toast("Añadiendo "+list.length+(list.length===1?" corte…":" cortes…"));
+  /* Si el cursor está en un hueco (o justo en el corte de una
+     división), los audios entran ahí y la parte siguiente se junta
+     con el último sin dejar silencio. Si no, van a la pista 2. */
+  var point=findInsertPoint(false), inserted=false;
+  if(point){ at=point.at; pushHistory("insertar en el hueco"); }
+  toast(point?"Insertando en el hueco de la pista "+point.track+"…"
+    :"Añadiendo "+list.length+(list.length===1?" corte…":" cortes…"));
   var chain=Promise.resolve();
   list.forEach(function(file){
     chain=chain.then(function(){
       return file.arrayBuffer().then(function(ab){ return S.ctx.decodeAudioData(ab); })
         .then(function(buf){
-          var c=addClip(buf,file.name.replace(/\.[^.]+$/,""),at);
-          at=clipEnd(c); ok++;
+          var name=file.name.replace(/\.[^.]+$/,"");
+          if(point){
+            var c=insertClipRipple(buf,name,point.track,at,{history:false});
+            at=clipEnd(c); inserted=true;
+          }else{
+            var c2=addClip(buf,name,at,2);
+            at=clipEnd(c2);
+          }
+          ok++;
         }).catch(function(){ bad++; });
     });
   });
   chain.then(function(){
     setMode("mix"); refresh();
-    if(ok) toast(ok+(ok===1?" corte añadido":" cortes añadidos")+" a la pista 2 · arrástralos para colocarlos"+(bad?" · "+bad+" no se pudieron abrir":""));
+    if(ok&&inserted) toast(ok+(ok===1?" audio insertado":" audios insertados")+" en el hueco de la pista "+point.track+" y juntado con la parte siguiente sin dejar silencio · la crónica dura ahora "+fmt(mixTotal())+(bad?" · "+bad+" no se pudieron abrir":""));
+    else if(ok) toast(ok+(ok===1?" corte añadido":" cortes añadidos")+" a la pista 2 · arrástralos para colocarlos, también a la pista de arriba"+(bad?" · "+bad+" no se pudieron abrir":""));
     else toast("No se pudo abrir ninguno de esos archivos",true);
   });
 }
 $("cutInput").addEventListener("change",function(e){ loadCuts(e.target.files); e.target.value=""; });
 function selectionAsCut(){
-  if(!requireSelection())return;
-  var buf=extract(S.buffer,S.selection.start,S.selection.end);
-  addClip(buf,"Corte de la selección",S.selection.start);
-  setMode("mix"); refresh();
-  toast("Selección añadida como corte en la pista 2 · arrástrala donde quieras");
+  if(!S.selection){ toast("Selecciona primero un fragmento entre entrada y salida",true); return; }
+  var at=S.selection.start;
+  var done=function(buf){
+    addClip(buf,"Corte de la selección",at,2);
+    setMode("mix"); refresh();
+    toast("Selección añadida como corte en la pista 2 · arrástrala donde quieras, también a la pista de arriba");
+  };
+  if(S.buffer&&at<S.buffer.duration){
+    done(extract(S.buffer,at,Math.min(S.selection.end,S.buffer.duration)));
+  }else if(hasMix()){
+    renderMixBuffer(S.selection.start,S.selection.end).then(done)
+      .catch(function(){ toast("No se pudo crear el corte de la selección",true); });
+  }else toast("Primero graba o carga un audio",true);
 }
 function clipMeta(c){
   return fmt(clipDur(c))+" · "+(c.gainDb>=0?"+":"")+c.gainDb.toFixed(1).replace(".",",")+" dB"
@@ -3382,33 +4096,38 @@ function renderMix(){
   vcv.width=innerW*dpr; vcv.height=vh*dpr;
   var vctx=vcv.getContext("2d");
   vctx.clearRect(0,0,vcv.width,vcv.height);
-  $("voiceEmpty").style.display=S.buffer?"none":"flex";
+  $("voiceEmpty").style.display=(S.buffer||clipsOn(1).length)?"none":"flex";
   if(S.buffer){
     drawPeaks(vctx,S.buffer,0,S.buffer.duration,0,8*dpr,
       Math.max(2,S.buffer.duration*pps*dpr),(vh-16)*dpr,"#22d3ee","#2dd4bf");
     vctx.fillStyle="rgba(45,212,191,.35)";
     vctx.fillRect(S.buffer.duration*pps*dpr,0,2*dpr,vh*dpr);
   }
-  /* pista de cortes */
+  /* audios de las dos pistas: cada uno en su carril, arrastrable
+     en horizontal para colocarlo y en vertical para cambiar de pista */
   var laneC=$("laneCuts");
+  laneV.querySelectorAll(".clip").forEach(function(el){ el.remove(); });
   laneC.querySelectorAll(".clip").forEach(function(el){ el.remove(); });
-  $("cutsEmpty").style.display=S.clips.length?"none":"flex";
+  $("cutsEmpty").style.display=clipsOn(2).length?"none":"flex";
   S.clips.forEach(function(c){
+    var track=clipTrack(c), lane=track===1?laneV:laneC;
     var el=document.createElement("div");
-    el.className="clip"+(c.id===S.selectedClipId?" selected":"")+(c.muted?" muted":"");
+    el.className="clip track"+track+(c.id===S.selectedClipId?" selected":"")+(c.muted?" muted":"");
     el.setAttribute("data-clip-id",c.id);
+    el.setAttribute("data-track",track);
     el.style.left=(c.offset*pps)+"px";
     el.style.width=Math.max(36,clipDur(c)*pps)+"px";
     el.innerHTML='<canvas></canvas><div class="clip-name"></div><div class="clip-meta"></div>'
-      +'<div class="clip-h left" aria-label="Asa de entrada del corte">‹</div>'
-      +'<div class="clip-h right" aria-label="Asa de salida del corte">›</div>';
+      +'<div class="clip-h left" aria-label="Asa de entrada del audio">‹</div>'
+      +'<div class="clip-h right" aria-label="Asa de salida del audio">›</div>';
     el.querySelector(".clip-name").textContent=c.name;
     el.querySelector(".clip-meta").textContent=clipMeta(c);
-    laneC.appendChild(el);
-    var cv=el.querySelector("canvas"), wpx=Math.max(36,clipDur(c)*pps), hpx=laneC.clientHeight-44;
+    lane.appendChild(el);
+    var cv=el.querySelector("canvas"), wpx=Math.max(36,clipDur(c)*pps), hpx=lane.clientHeight-44;
     cv.width=wpx*dpr; cv.height=Math.max(20,hpx)*dpr;
     drawPeaks(cv.getContext("2d"),c.buffer,c.trimStart,c.trimEnd,0,4*dpr,
-      wpx*dpr,Math.max(12,(hpx-8))*dpr,"#fbbf24","#fb923c");
+      wpx*dpr,Math.max(12,(hpx-8))*dpr,
+      track===1?"#22d3ee":"#fbbf24",track===1?"#2dd4bf":"#fb923c");
   });
   /* selección y cabezal */
   var selEl=$("tlSel");
@@ -3434,32 +4153,35 @@ function positionPlayhead(){
 function renderClipPanel(){
   var panel=$("clipPanel"), c=selectedClip();
   if(!c){
-    panel.innerHTML='<p class="hint">Toca un corte de la pista 2 para ajustar su <b>volumen</b> y sus <b>fundidos</b> de entrada y salida. '
-      +'Arrástralo por el centro para colocarlo en la crónica y tira de sus asas laterales <b>‹ ›</b> para recortarlo. '
-      +'La voz y los cortes suenan a la vez: deja la voz baja bajo un corte o sube el corte sobre la voz, como en la radio.</p>';
+    panel.innerHTML='<p class="hint">Toca un audio de cualquier pista para ajustar su <b>volumen</b> y sus <b>fundidos</b>. '
+      +'Arrástralo por el centro para colocarlo, <b>en vertical para pasarlo a la otra pista</b>, y tira de sus asas laterales <b>‹ ›</b> para recortarlo. '
+      +'Con <b>Dividir</b> partes un audio en dos en el cursor; insertando otro en el hueco, las partes se juntan sin dejar silencio.</p>';
     return;
   }
   var maxFade=Math.max(0.1,Math.min(5,clipDur(c)/2));
   var num=function(v){ return v.toFixed(1).replace(".",","); };
   panel.innerHTML=
-    '<div class="cp-head"><b></b><span class="mono" id="cpInfo">en '+fmt(c.offset)+' · dura '+fmt(clipDur(c))
+    '<div class="cp-head"><b></b><span class="mono" id="cpInfo">pista '+clipTrack(c)+' · en '+fmt(c.offset)+' · dura '+fmt(clipDur(c))
     +' · recorte '+fmt(c.trimStart)+' → '+fmt(c.trimEnd)+'</span></div>'
     +'<div class="cp-grid">'
-    +'<div class="ctl"><label>Volumen del corte<output id="cpVolOut">'+(c.gainDb>=0?"+":"")+num(c.gainDb)+' dB</output></label>'
-    +'<input type="range" id="cpVol" min="-24" max="12" step="0.5" value="'+c.gainDb+'" aria-label="Volumen del corte en decibelios">'
+    +'<div class="ctl"><label>Volumen del audio<output id="cpVolOut">'+(c.gainDb>=0?"+":"")+num(c.gainDb)+' dB</output></label>'
+    +'<input type="range" id="cpVol" min="-24" max="12" step="0.5" value="'+c.gainDb+'" aria-label="Volumen del audio en decibelios">'
     +'<div class="scale"><span>-24 dB</span><span>0</span><span>+12 dB</span></div></div>'
     +'<div class="ctl"><label>Fundido de entrada<output id="cpFiOut">'+num(c.fadeIn)+' s</output></label>'
-    +'<input type="range" id="cpFadeIn" min="0" max="'+maxFade+'" step="0.05" value="'+Math.min(c.fadeIn,maxFade)+'" aria-label="Fundido de entrada del corte en segundos">'
+    +'<input type="range" id="cpFadeIn" min="0" max="'+maxFade+'" step="0.05" value="'+Math.min(c.fadeIn,maxFade)+'" aria-label="Fundido de entrada del audio en segundos">'
     +'<div class="scale"><span>0 s</span><span>'+num(maxFade)+' s</span></div></div>'
     +'<div class="ctl"><label>Fundido de salida<output id="cpFoOut">'+num(c.fadeOut)+' s</output></label>'
-    +'<input type="range" id="cpFadeOut" min="0" max="'+maxFade+'" step="0.05" value="'+Math.min(c.fadeOut,maxFade)+'" aria-label="Fundido de salida del corte en segundos">'
+    +'<input type="range" id="cpFadeOut" min="0" max="'+maxFade+'" step="0.05" value="'+Math.min(c.fadeOut,maxFade)+'" aria-label="Fundido de salida del audio en segundos">'
     +'<div class="scale"><span>0 s</span><span>'+num(maxFade)+' s</span></div></div>'
     +'</div>'
     +'<div class="cp-btns">'
-    +'<button class="btn" data-clipact="listen"><svg class="ic"><use href="#i-ears"/></svg>Escuchar corte</button>'
+    +'<button class="btn" data-clipact="listen"><svg class="ic"><use href="#i-ears"/></svg>Escuchar</button>'
+    +'<button class="btn" data-clipact="split"><svg class="ic"><use href="#i-split"/></svg>Dividir en el cursor</button>'
+    +'<button class="btn" data-clipact="moveTrack"><svg class="ic"><use href="#i-insert"/></svg>Mover a la pista '+(clipTrack(c)===1?"2 (abajo)":"1 (arriba)")+'</button>'
+    +'<button class="btn" data-clipact="joinPrev"><svg class="ic"><use href="#i-check"/></svg>Juntar con el anterior</button>'
     +'<button class="btn" data-clipact="dup"><svg class="ic"><use href="#i-copy"/></svg>Duplicar</button>'
     +'<button class="btn" data-clipact="mute"><svg class="ic"><use href="#i-silence"/></svg>'+(c.muted?"Activar":"Silenciar")+'</button>'
-    +'<button class="btn danger" data-clipact="del"><svg class="ic"><use href="#i-trash"/></svg>Eliminar corte</button>'
+    +'<button class="btn danger" data-clipact="del"><svg class="ic"><use href="#i-trash"/></svg>Eliminar</button>'
     +'</div>';
   panel.querySelector(".cp-head b").textContent=c.name;
 }
@@ -3481,19 +4203,24 @@ $("clipPanel").addEventListener("click",function(e){
   var c=selectedClip(); if(!c)return;
   var act=b.getAttribute("data-clipact");
   if(act==="del"){
+    pushHistory("eliminar audio");
     S.clips=S.clips.filter(function(x){return x.id!==c.id;});
     S.selectedClipId=S.clips.length?S.clips[S.clips.length-1].id:null;
-    toast("Corte eliminado: «"+c.name+"»");
+    toast("Audio eliminado: «"+c.name+"» · deshacer si fue sin querer");
   } else if(act==="dup"){
+    pushHistory("duplicar audio");
     var d={id:++S.clipSeq,name:c.name+" (copia)",buffer:c.buffer,offset:clipEnd(c)+0.2,
       trimStart:c.trimStart,trimEnd:c.trimEnd,gainDb:c.gainDb,
-      fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted};
+      fadeIn:c.fadeIn,fadeOut:c.fadeOut,muted:c.muted,track:clipTrack(c)};
     S.clips.push(d); S.selectedClipId=d.id;
-    toast("Corte duplicado tras el original");
+    toast("Audio duplicado tras el original en la pista "+clipTrack(c));
   } else if(act==="mute"){
     c.muted=!c.muted;
-    toast(c.muted?"Corte silenciado (no sonará en la mezcla)":"Corte activado");
-  } else if(act==="listen"){ previewClip(c); return; }
+    toast(c.muted?"Audio silenciado (no sonará en la mezcla)":"Audio activado");
+  } else if(act==="moveTrack"){ moveClipToTrack(c,clipTrack(c)===1?2:1); return; }
+  else if(act==="joinPrev"){ joinWithPrevious(c); return; }
+  else if(act==="split"){ splitAction(); return; }
+  else if(act==="listen"){ previewClip(c); return; }
   refresh();
 });
 function previewClip(c){
@@ -3519,9 +4246,9 @@ function playMix(from,to){
   ensureCtx();
   stopMixSources(); stopSource();
   if(to<=from){ toast("Nada que reproducir ahí",true); return; }
-  var audibleThere=(voiceAudible()&&S.buffer&&from<S.buffer.duration)
-    ||(cutsAudible()&&S.clips.some(function(c){
-      return !c.muted&&Math.min(to,clipEnd(c))>Math.max(from,c.offset); }));
+  var audibleThere=(voiceAudible()&&S.buffer&&from<S.buffer.duration&&to>0)
+    ||S.clips.some(function(c){
+      return !c.muted&&clipAudible(c)&&Math.min(to,clipEnd(c))>Math.max(from,c.offset); });
   if(!audibleThere){
     toast(audibleLabel()+" · pero esa pista no tiene audio en ese tramo: toca «Ambas» para oír las dos",true);
     syncPlayIcons(); positionPlayhead();
@@ -3538,7 +4265,7 @@ function playMix(from,to){
     S.mixSources.push(vs);
   }
   S.clips.forEach(function(c){
-    if(c.muted||!cutsAudible())return;
+    if(c.muted||!clipAudible(c))return;
     var a=Math.max(from,c.offset), b=Math.min(to,clipEnd(c));
     if(b<=a)return;
     var src=S.ctx.createBufferSource(); src.buffer=c.buffer;
@@ -3573,16 +4300,17 @@ function tickMix(){
   S.mixRaf=requestAnimationFrame(tickMix);
 }
 /* ---- Render de la mezcla para exportar ---- */
-function renderMixBuffer(a,b){
-  var sr=S.buffer?S.buffer.sampleRate:44100;
+function renderMixBuffer(a,b,onlyTrack){
+  var sr=S.buffer?S.buffer.sampleRate:(S.clips.length?S.clips[0].buffer.sampleRate:44100);
   var len=Math.max(1,Math.ceil((b-a)*sr));
   var oc=new OfflineAudioContext(2,len,sr);
-  if(S.buffer&&a<S.buffer.duration){
+  if(S.buffer&&(!onlyTrack||onlyTrack===1)&&a<S.buffer.duration){
     var vs=oc.createBufferSource(); vs.buffer=S.buffer; vs.connect(oc.destination);
     vs.start(0,a,Math.min(b,S.buffer.duration)-a);
   }
   S.clips.forEach(function(c){
     if(c.muted)return;
+    if(onlyTrack&&clipTrack(c)!==onlyTrack)return;
     var x=Math.max(a,c.offset), y=Math.min(b,clipEnd(c));
     if(y<=x)return;
     var src=oc.createBufferSource(); src.buffer=c.buffer;
@@ -3619,16 +4347,27 @@ function tlTime(clientX){
   var r=$("tlInner").getBoundingClientRect();
   return clamp((clientX-r.left)/(S.tlPps||10),0,S.tlTotal||0);
 }
-function showTlBubble(text,xPx){
+function showTlBubble(text,xPx,track){
   var bb=$("tlBubble");
   bb.textContent=text;
   bb.style.left=xPx+"px";
-  bb.style.top=($("laneCuts").offsetTop+6)+"px";
+  bb.style.top=((track===1?$("laneVoice"):$("laneCuts")).offsetTop+6)+"px";
   bb.className="tl-bubble show";
 }
 function hideTlBubble(){ $("tlBubble").className="tl-bubble"; }
+/* Arrastrar un audio: en horizontal se coloca en el tiempo (con
+   imán a los bordes de los demás) y en vertical se pasa de la pista
+   de arriba a la de abajo y al revés. Mientras se arrastra, la pista
+   destino se ilumina y el audio sigue al dedo; al soltar, queda en
+   esa pista. Todo el gesto se puede deshacer. */
 var clipDrag=null;
-$("laneCuts").addEventListener("pointerdown",function(e){
+function dragTargetTrack(clientY){
+  var v=$("laneVoice").getBoundingClientRect();
+  var c=$("laneCuts").getBoundingClientRect();
+  var mid=(v.bottom+c.top)/2;
+  return clientY<mid?1:2;
+}
+$("tlInner").addEventListener("pointerdown",function(e){
   var el=e.target.closest(".clip");
   if(!el)return;
   var id=parseInt(el.getAttribute("data-clip-id"),10);
@@ -3636,6 +4375,7 @@ $("laneCuts").addEventListener("pointerdown",function(e){
   S.clips.forEach(function(x){ if(x.id===id)c=x; });
   if(!c)return;
   e.preventDefault();
+  e.stopPropagation();
   S.selectedClipId=id;
   document.querySelectorAll(".clip").forEach(function(x){
     x.classList.toggle("selected",x===el);
@@ -3643,15 +4383,18 @@ $("laneCuts").addEventListener("pointerdown",function(e){
   renderClipPanel();
   var mode=e.target.closest(".clip-h.left")?"trimL"
     : e.target.closest(".clip-h.right")?"trimR" : "move";
-  clipDrag={c:c,el:el,mode:mode,startX:e.clientX,
-    offset:c.offset,trimStart:c.trimStart,trimEnd:c.trimEnd,moved:false};
+  clipDrag={c:c,el:el,mode:mode,startX:e.clientX,startY:e.clientY,
+    offset:c.offset,trimStart:c.trimStart,trimEnd:c.trimEnd,
+    track:clipTrack(c),targetTrack:clipTrack(c),moved:false,
+    before:makeSnapshot(mode==="move"?"mover audio":"recortar audio")};
   S.tlDragging=true;
   try{ el.setPointerCapture(e.pointerId); }catch(err){}
 });
-$("laneCuts").addEventListener("pointermove",function(e){
+$("tlInner").addEventListener("pointermove",function(e){
   if(!clipDrag)return;
   var c=clipDrag.c, dt=(e.clientX-clipDrag.startX)/(S.tlPps||10);
-  if(Math.abs(e.clientX-clipDrag.startX)>3)clipDrag.moved=true;
+  var dy=e.clientY-clipDrag.startY;
+  if(Math.abs(e.clientX-clipDrag.startX)>3||Math.abs(dy)>3)clipDrag.moved=true;
   if(clipDrag.mode==="move"){
     var off=Math.max(0,clipDrag.offset+dt);
     var cand=[0,S.cursor];
@@ -3662,15 +4405,24 @@ $("laneCuts").addEventListener("pointermove",function(e){
     for(var i=0;i<cand.length;i++)
       if(Math.abs(off-cand[i])<thr){ off=Math.max(0,cand[i]); break; }
     c.offset=off;
-    showTlBubble("Inicio "+fmt(c.offset),(c.offset+clipDur(c)/2)*S.tlPps);
+    clipDrag.targetTrack=dragTargetTrack(e.clientY);
+    var laneV=$("laneVoice"), laneC=$("laneCuts");
+    var maxDy=(clipDrag.track===1?laneC.clientHeight:laneV.clientHeight);
+    var visDy=clamp(dy,-maxDy,maxDy);
+    clipDrag.el.classList.add("dragging");
+    clipDrag.el.style.transform="translateY("+visDy+"px)";
+    laneV.classList.toggle("drop-target",clipDrag.targetTrack===1&&clipDrag.track!==1);
+    laneC.classList.toggle("drop-target",clipDrag.targetTrack===2&&clipDrag.track!==2);
+    showTlBubble("Pista "+clipDrag.targetTrack+" · inicio "+fmt(c.offset),
+      (c.offset+clipDur(c)/2)*S.tlPps,clipDrag.targetTrack);
   } else if(clipDrag.mode==="trimL"){
     var nts=clamp(clipDrag.trimStart+dt,0,clipDrag.trimEnd-0.05);
     c.offset=Math.max(0,clipDrag.offset+(nts-clipDrag.trimStart));
     c.trimStart=nts;
-    showTlBubble("Entrada "+fmt(c.offset),c.offset*S.tlPps);
+    showTlBubble("Entrada "+fmt(c.offset),c.offset*S.tlPps,clipTrack(c));
   } else {
     c.trimEnd=clamp(clipDrag.trimEnd+dt,clipDrag.trimStart+0.05,c.buffer.duration);
-    showTlBubble("Salida "+fmt(clipEnd(c)),clipEnd(c)*S.tlPps);
+    showTlBubble("Salida "+fmt(clipEnd(c)),clipEnd(c)*S.tlPps,clipTrack(c));
   }
   c.fadeIn=Math.min(c.fadeIn,clipDur(c)/2);
   c.fadeOut=Math.min(c.fadeOut,clipDur(c)/2);
@@ -3680,17 +4432,46 @@ $("laneCuts").addEventListener("pointermove",function(e){
   if(meta)meta.textContent=clipMeta(c);
   positionPlayhead();
 });
-function endClipDrag(){
+function endClipDrag(e){
   if(!clipDrag)return;
+  var drag=clipDrag, c=drag.c;
   clipDrag=null; S.tlDragging=false; hideTlBubble();
+  $("laneVoice").classList.remove("drop-target");
+  $("laneCuts").classList.remove("drop-target");
+  if(drag.el){ drag.el.classList.remove("dragging"); drag.el.style.transform=""; }
+  var changed=drag.moved&&(Math.abs(c.offset-drag.offset)>0.001
+    ||Math.abs(c.trimStart-drag.trimStart)>0.001
+    ||Math.abs(c.trimEnd-drag.trimEnd)>0.001
+    ||(drag.mode==="move"&&drag.targetTrack!==drag.track));
+  if(changed){
+    if(drag.mode==="move"&&drag.targetTrack!==drag.track){
+      c.track=drag.targetTrack;
+      S.lastSplitTrack=drag.targetTrack;
+      drag.before.label="mover a la pista "+drag.targetTrack;
+    }
+    pushSnapshot(drag.before);
+    refresh();
+    if(drag.mode==="move"&&drag.targetTrack!==drag.track)
+      toast("«"+c.name+"» ahora está en la pista "+drag.targetTrack+
+        (drag.targetTrack===1?" (arriba)":" (abajo)")+" · deshacer si fue sin querer");
+    return;
+  }
   refresh();
 }
-$("laneCuts").addEventListener("pointerup",endClipDrag);
-$("laneCuts").addEventListener("pointercancel",endClipDrag);
+$("tlInner").addEventListener("pointerup",endClipDrag);
+$("tlInner").addEventListener("pointercancel",function(e){
+  /* Si el gesto se cancela, el audio vuelve a como estaba */
+  if(clipDrag){
+    var c=clipDrag.c;
+    c.offset=clipDrag.offset; c.trimStart=clipDrag.trimStart; c.trimEnd=clipDrag.trimEnd;
+    c.track=clipDrag.track;
+  }
+  endClipDrag(e);
+});
 /* Selección desde la regla / pista de voz + asas de la línea de tiempo */
 var tlSelDrag=null;
 function tlPointerDown(e){
-  if(e.target.closest(".sel-handle"))return;
+  if(e.target.closest(".sel-handle")||e.target.closest(".clip")||e.target.closest(".lane-label"))return;
   var t=tlTime(e.clientX);
   tlSelDrag={startT:t,startX:e.clientX,moved:false,side:null};
   S.tlDragging=true;
@@ -3781,6 +4562,11 @@ function tlPointerUp(e){
       timer=0; inner.classList.remove("lp");
       tlSelDrag=null; clipDrag=null; cutsBgTap=null;
       S.tlDragging=false; hideTlBubble();
+      document.querySelectorAll(".clip.dragging").forEach(function(el){
+        el.classList.remove("dragging"); el.style.transform="";
+      });
+      $("laneVoice").classList.remove("drop-target");
+      $("laneCuts").classList.remove("drop-target");
       S.suppressTlTapUntil=Date.now()+700;
       openSelMenu();
       refresh();
@@ -4105,7 +4891,7 @@ $("ftpCurl").addEventListener("click",function(){
 var expNameTouched=false;
 $("expName").addEventListener("input",function(){ expNameTouched=true; });
 function expScopeDuration(scope){
-  if(scope==="voiceAll")return dur();
+  if(scope==="voiceAll")return voiceEnd();
   if(scope==="voiceSel"||scope==="mixSel")
     return S.selection?S.selection.end-S.selection.start:0;
   return mixTotal();
@@ -4120,7 +4906,7 @@ function syncExportScope(){
   var what={
     voiceAll:"Todo el audio de la pista de voz",
     voiceSel:"Solo lo seleccionado de la voz ("+(S.selection?fmt(S.selection.start)+" → "+fmt(S.selection.end):"—")+")",
-    mixAll:"La mezcla completa de la crónica: voz + "+S.clips.length+(S.clips.length===1?" corte":" cortes"),
+    mixAll:"La mezcla completa de la crónica: "+S.clips.length+(S.clips.length===1?" audio":" audios")+" de las dos pistas"+(S.buffer?" + la voz":""),
     mixSel:"La mezcla de la crónica solo entre "+(S.selection?fmt(S.selection.start)+" y "+fmt(S.selection.end):"—")
   }[scope];
   $("expInfo").textContent=what+" · "+fmt(d)+". El archivo se genera en tu dispositivo; al terminar podrás guardarlo o enviarlo por WhatsApp, Telegram, correo o FTP.";
@@ -4135,17 +4921,17 @@ function openExport(fmtWanted,presetScope){
   document.querySelectorAll("input[name=expFmt]").forEach(function(r){ r.checked=r.value===fmtWanted; });
   expNameTouched=false;
   var avail={
-    voiceAll:!!S.buffer,
-    voiceSel:!!(S.buffer&&S.selection),
+    voiceAll:voiceEnd()>0,
+    voiceSel:!!(voiceEnd()>0&&S.selection),
     mixAll:hasMix(),
     mixSel:!!(hasMix()&&S.selection)
   };
   var subs={
-    voiceAll:S.buffer?"La pista de voz completa · "+fmt(dur()):"Sin voz cargada todavía",
+    voiceAll:voiceEnd()>0?"La pista 1 completa · "+fmt(voiceEnd()):"Sin voz cargada todavía",
     voiceSel:S.selection
       ? "De "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
       : "Marca antes la entrada y la salida con las asas",
-    mixAll:"Voz + "+S.clips.length+(S.clips.length===1?" corte":" cortes")+" · "+fmt(mixTotal()),
+    mixAll:"Las dos pistas juntas · "+fmt(mixTotal()),
     mixSel:S.selection
       ? "Voz + cortes de "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
       : "Marca antes la entrada y la salida con las asas"
@@ -4159,7 +4945,7 @@ function openExport(fmtWanted,presetScope){
     $(subEls[k]).textContent=subs[k];
   });
   var wanted=presetScope||(S.mode==="mix"?"mixAll":(S.selection?"voiceSel":"voiceAll"));
-  if(!avail[wanted]) wanted=S.buffer?"voiceAll":"mixAll";
+  if(!avail[wanted]) wanted=voiceEnd()>0?"voiceAll":"mixAll";
   document.querySelector("input[name=expScope][value="+wanted+"]").checked=true;
   $("expReady").className="exp-ready";
   $("sendBox").className="send-box";
@@ -4191,12 +4977,16 @@ $("expGo").addEventListener("click",function(){
   var scope=expScopeValue();
   var bufDur=expScopeDuration(scope);
   var makeBuf=function(){
-    if(scope==="voiceSel"&&S.selection)
-      return Promise.resolve(extract(S.buffer,S.selection.start,S.selection.end));
+    if(scope==="voiceSel"&&S.selection){
+      if(S.buffer&&!clipsOn(1).length)
+        return Promise.resolve(extract(S.buffer,S.selection.start,Math.min(S.selection.end,S.buffer.duration)));
+      return renderMixBuffer(S.selection.start,S.selection.end,1);
+    }
     if(scope==="mixAll") return renderMixBuffer(0,mixTotal());
     if(scope==="mixSel"&&S.selection)
       return renderMixBuffer(S.selection.start,S.selection.end);
-    return Promise.resolve(S.buffer);
+    if(S.buffer&&!clipsOn(1).length)return Promise.resolve(S.buffer);
+    return renderMixBuffer(0,voiceEnd(),1);
   };
   var btn=this;
   $("expReady").className="exp-ready";
@@ -4281,8 +5071,12 @@ var MENUS=[
    ["paste","i-paste","Pegar en el cursor","Shift+V"],
    ["delete","i-trash","Borrar selección","Shift+B","selection"],
    ["trim","i-trim","Recortar a la selección","Shift+T","selection"],
+   ["split","i-split","Dividir en dos audios en el cursor","Shift+S","mix"],
+   ["insertGap","i-insert","Insertar audio en el hueco…","","mix"],
+   ["silences","i-silence","Reducir silencios…","Shift+K","mix"],
+   ["trimBlanks","i-trim","Quitar blancos del principio y del final","","mix"],
    "-",
-   ["selectAll","i-fit","Seleccionar todo","Shift+A","buffer"],
+   ["selectAll","i-fit","Seleccionar todo","Shift+A","mix"],
    ["clearSel","i-x","Limpiar selección","","selection"]
  ]],
  ["Efectos",EFFECTS.map(function(fx){ return ["fx:"+fx.id,fx.icon,fx.name,"","buffer"]; })],
@@ -4377,11 +5171,23 @@ function doAction(a){
       toast(S.loop?"Bucle activado: la selección se repetirá":"Bucle desactivado"); break;
     case "undo": undo(); break;
     case "redo": redo(); break;
-    case "cut": doCut(); break;
-    case "copy": doCopy(); break;
+    case "split": splitAction(); break;
+    case "insertGap": insertGapAction(); break;
+    case "silences": openSilences(); break;
+    case "trimBlanks": trimBlanksAction(); break;
+    case "cut":
+      if(S.mode==="mix"&&!S.buffer)applyRangeCut("reduce"); else doCut();
+      break;
+    case "copy":
+      if(S.mode==="mix"&&!S.buffer)copySelectionSmart(); else doCopy();
+      break;
     case "paste": doPaste(); break;
-    case "delete": doDelete(); break;
-    case "trim": doTrim(); break;
+    case "delete":
+      if(S.mode==="mix"&&!S.buffer)applyRangeCut("reduce"); else doDelete();
+      break;
+    case "trim":
+      if(S.mode==="mix"&&!S.buffer)applyRangeCut("trim"); else doTrim();
+      break;
     case "selectAll": selectAll(); break;
     case "clearSel": clearSel(); break;
     case "zoomIn":
@@ -4406,7 +5212,7 @@ document.addEventListener("click",function(e){
   /* Desde el cajón: lo que abre otra cosa o empieza a sonar lo cierra
      para devolver el área de trabajo despejada; los ajustes finos
      (zoom, deshacer, selección…) lo dejan abierto. */
-  if(b.closest("#toolsDrawer")&&/^(open|record|recVoice|recCut|addCuts|demo|help|playSel|selAsCut|modeEdit|modeMix|export)/.test(a))
+  if(b.closest("#toolsDrawer")&&/^(open|record|recVoice|recCut|addCuts|demo|help|playSel|selAsCut|modeEdit|modeMix|export|split|insertGap|silences|trimBlanks)/.test(a))
     closeTools();
   doAction(a);
 });
@@ -4421,6 +5227,7 @@ var SHORTCUTS=[
  ["Shift+X","Cortar"],["Shift+C","Copiar"],["Shift+V","Pegar"],["Shift+B","Borrar selección"],
  ["Shift+T","Recortar a la selección"],["Shift+A","Seleccionar todo"],["Shift+L","Repetir selección en bucle"],
  ["Shift+J","Crónica multipista"],["Shift+D","Exportar solo la selección"],
+ ["Shift+S","Dividir la pista en dos audios en el cursor"],["Shift+K","Reducir silencios"],
  ["Shift+I","Fundido de entrada"],["Shift+U","Fundido de salida"],["Shift+G","Ganancia / volumen"],
  ["Shift+N","Normalizar"],["Shift+M","Silencio en la selección"],["Shift+Q","Ecualizador"],
  ["Shift++ / Shift+-","Zoom acercar / alejar"],["Shift+0","Ver todo el audio"],
@@ -4663,7 +5470,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
     closeSelMenu();
     closeTools();
-    closeEffect(); closeExport();
+    closeEffect(); closeExport(); closeSilences();
     $("helpBackdrop").className="backdrop";
     hideMicHelp();
     document.querySelectorAll(".menu.open").forEach(function(m){m.classList.remove("open");});
@@ -4690,7 +5497,8 @@ document.addEventListener("keydown",function(e){
   if(!e.shiftKey)return;
   if(e.code==="Digit0"){ e.preventDefault(); if(requireBuffer())zoomFit(); return; }
   var map={z:"undo",y:"redo",x:"cut",c:"copy",v:"paste",b:"delete",t:"trim",a:"selectAll",
-           o:"open",r:"record",e:"exportWav",p:"play",l:"loop",h:"help",j:"modeMix",d:"exportSel","0":"zoomFit"};
+           o:"open",r:"record",e:"exportWav",p:"play",l:"loop",h:"help",j:"modeMix",d:"exportSel",
+           s:"split",k:"silences","0":"zoomFit"};
   if(FX_KEYS[k]){
     e.preventDefault();
     var fx=EFFECTS.filter(function(f){return f.id===FX_KEYS[k];})[0];
