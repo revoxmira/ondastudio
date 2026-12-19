@@ -2066,7 +2066,7 @@
       <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Multipista</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles de la pista de voz. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —entra <b>siempre en la misma pista del micrófono</b>, que se separa justo ahí, y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
       <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo la música a la vez. Todo se puede deshacer.</p>
       <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
-      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. Al detener va siempre a la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
+      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener va siempre a la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
       <table class="keys" id="keysTable"></table>
     </div>
     <footer><button class="btn primary" id="helpOk">Entendido</button></footer>
@@ -2730,38 +2730,42 @@ function draw(){
     ctx.fillStyle="#5f7488";
     ctx.fillText(step<1? t2.toFixed(2)+"s" : fmt(t2).replace(/\.\d+$/,""),x2+4*dpr,13*dpr);
   }
-  /* canales */
-  var ch=S.buffer.numberOfChannels, laneH=(H-rulerH)/ch;
-  for(var c=0;c<ch;c++){
-    var y0=rulerH+c*laneH;
-    if(c>0){ ctx.fillStyle="#1a2836"; ctx.fillRect(0,y0,W,1); }
-    /* líneas de nivel */
-    [0.5,0,-0.5].forEach(function(lv){
-      var y=y0+laneH/2-lv*(laneH/2-2);
-      ctx.strokeStyle=lv===0?"rgba(143,163,181,.28)":"rgba(143,163,181,.08)";
-      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
-    });
-    /* picos de este canal */
-    var sr=S.buffer.sampleRate,a=Math.floor(S.viewStart*sr),b=Math.ceil(S.viewEnd*sr);
-    var spp=(b-a)/W, stride=Math.max(1,Math.floor(spp/48)), data=S.buffer.getChannelData(c);
-    var grad=ctx.createLinearGradient(0,y0,0,y0+laneH);
-    grad.addColorStop(0,"#22d3ee"); grad.addColorStop(.5,"#2dd4bf"); grad.addColorStop(1,"#159e8c");
-    ctx.fillStyle=grad;
-    var mid=y0+laneH/2, amp=laneH/2-3*dpr;
-    for(var x3=0;x3<W;x3++){
-      var s0=a+Math.floor(x3*spp), s1=Math.max(s0+1,a+Math.floor((x3+1)*spp)), mn=1,mx=-1;
+  /* Una única pista de voz a toda altura: no se divide en derecho
+     e izquierdo, así la onda se ve grande y hay más espacio para
+     editar. El audio sigue siendo estéreo por los dos canales al
+     grabar, escuchar y exportar; solo el dibujo junta los picos de
+     ambos canales (el mínimo y el máximo de los dos) en una sola
+     forma de onda. */
+  var laneH=H-rulerH, y0=rulerH;
+  /* líneas de nivel */
+  [0.5,0,-0.5].forEach(function(lv){
+    var y=y0+laneH/2-lv*(laneH/2-2);
+    ctx.strokeStyle=lv===0?"rgba(143,163,181,.28)":"rgba(143,163,181,.08)";
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  });
+  /* picos de los dos canales juntos, en una sola onda */
+  var sr=S.buffer.sampleRate,a=Math.floor(S.viewStart*sr),b=Math.ceil(S.viewEnd*sr);
+  var spp=(b-a)/W, stride=Math.max(1,Math.floor(spp/48));
+  var chans=[];
+  for(var c=0;c<S.buffer.numberOfChannels;c++)chans.push(S.buffer.getChannelData(c));
+  var grad=ctx.createLinearGradient(0,y0,0,y0+laneH);
+  grad.addColorStop(0,"#22d3ee"); grad.addColorStop(.5,"#2dd4bf"); grad.addColorStop(1,"#159e8c");
+  ctx.fillStyle=grad;
+  var mid=y0+laneH/2, amp=laneH/2-3*dpr;
+  for(var x3=0;x3<W;x3++){
+    var s0=a+Math.floor(x3*spp), s1=Math.max(s0+1,a+Math.floor((x3+1)*spp)), mn=1,mx=-1;
+    for(var ci=0;ci<chans.length;ci++){
+      var data=chans[ci];
       for(var i=s0;i<s1&&i<data.length;i+=stride){ var v=data[i]; if(v<mn)mn=v; if(v>mx)mx=v; }
-      if(mn>mx){mn=0;mx=0;}
-      ctx.fillRect(x3,mid-mx*amp,1,Math.max(1,(mx-mn)*amp));
     }
-    if(ch>1){ ctx.fillStyle="rgba(143,163,181,.75)"; ctx.font="700 "+(10*dpr)+"px Manrope,sans-serif";
-      ctx.fillText(c===0?"L":"R",7*dpr,y0+11*dpr); }
-    ctx.fillStyle="rgba(95,116,136,.85)"; ctx.font=(9*dpr)+"px JetBrains Mono, monospace";
-    [-6,-12,-24].forEach(function(dbv){
-      var yy=y0+laneH/2-Math.pow(10,dbv/20)*(laneH/2-3*dpr);
-      ctx.fillText(dbv+"",7*dpr,yy);
-    });
+    if(mn>mx){mn=0;mx=0;}
+    ctx.fillRect(x3,mid-mx*amp,1,Math.max(1,(mx-mn)*amp));
   }
+  ctx.fillStyle="rgba(95,116,136,.85)"; ctx.font=(9*dpr)+"px JetBrains Mono, monospace";
+  [-6,-12,-24].forEach(function(dbv){
+    var yy=y0+laneH/2-Math.pow(10,dbv/20)*(laneH/2-3*dpr);
+    ctx.fillText(dbv+"",7*dpr,yy);
+  });
   /* Una sola selección, inconfundible: lo de fuera se oscurece, lo de
      dentro queda claro y arriba se leen entrada, salida y duración. */
   if(S.selection){
