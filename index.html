@@ -1413,6 +1413,58 @@
     .sel-fade{top:56px}
     .sel-handle .tag{top:110px}
   }
+
+  /* ============================================================
+     Multipista con todo el hueco para las pistas: el panel de
+     nivel/duck nace minimizado en una sola fila (resumen +
+     estado + «Ajustar») y solo se despliega cuando el usuario
+     toca para ajustar; mientras está minimizado, los carriles
+     crecen para aprovechar la pantalla. Arriba, zoom con los
+     símbolos + y − bien grandes. La voz de la pista 1 es un
+     audio movible más: se arrastra respecto a la música.
+     ============================================================ */
+  .lane{transition:height .25s ease}
+  .mixwrap.duck-closed .lane-voice{height:clamp(130px,26dvh,250px)}
+  .mixwrap.duck-closed .lane-cuts{height:clamp(160px,32dvh,310px)}
+  .duck-panel{padding:8px 12px}
+  .duck-head{margin-bottom:0;flex-wrap:nowrap;cursor:pointer;min-height:48px}
+  .duck-head b{white-space:nowrap}
+  .duck-summary{color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .duck-status{margin-left:auto;white-space:nowrap}
+  .duck-adjust{
+    flex:none;min-height:48px;padding:0 16px;border-radius:12px;
+    background:#2a2113;border:1.5px solid #8a6420;color:#ffd9ae;
+    font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;
+  }
+  .duck-adjust:active{background:#3a2c16}
+  .duck-panel .duck-grid{display:none}
+  .duck-panel.open .duck-grid{display:grid;margin-top:8px}
+  .duck-panel.open .duck-head{margin-bottom:2px}
+  .duck-grid .duck-toggle{grid-column:1/-1}
+  .mix-zoom .zoom-cap{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+  .mix-zoom .zoom-btn{
+    min-width:54px;min-height:54px;border-radius:13px;padding:0;
+    font-size:32px;font-weight:900;line-height:1;font-family:inherit;
+    background:var(--panel2);border:1.5px solid var(--line2);color:var(--txt);cursor:pointer;
+  }
+  .mix-zoom .zoom-btn:active{background:#123a36;color:var(--acc);border-color:#1d5a52}
+  .mix-zoom .btn{min-height:54px}
+  @media (max-width:760px){
+    .mixwrap.duck-closed .lane-voice{height:clamp(120px,24dvh,220px)}
+    .mixwrap.duck-closed .lane-cuts{height:clamp(150px,30dvh,270px)}
+    .duck-panel{padding:6px 8px}
+    .duck-head{gap:7px;min-height:46px}
+    .duck-head b{font-size:14px}
+    .duck-summary{display:none}
+    .duck-title-long{display:none}
+    .duck-status{font-size:11px;padding:4px 8px;overflow:hidden;text-overflow:ellipsis}
+    .duck-adjust{min-height:46px;padding:0 13px;font-size:14px}
+    .mix-zoom{gap:4px}
+    .mix-zoom .zoom-cap{display:none}
+    .mix-zoom .zoom-btn{min-width:48px;min-height:48px;font-size:30px}
+    .mix-zoom .btn{min-height:48px;padding:0 10px}
+  }
+  @media (prefers-reduced-motion:reduce){ .lane{transition:none} }
 </style>
 </head>
 <body>
@@ -1658,15 +1710,16 @@
 </div><!-- /editMode -->
 
 <!-- Multipista: crónica -->
-<section class="mixwrap" id="mixMode" hidden aria-label="Multipista: voz y música">
+<section class="mixwrap duck-closed" id="mixMode" hidden aria-label="Multipista: voz y música">
   <div class="mix-head">
     <h2>Multipista</h2>
-    <span class="sub">Pista 1: tu voz (el micrófono graba aquí, en estéreo). Pista 2: música. <b>Insertar</b> mete el audio siempre en la pista de voz, donde señales, y lo de después continúa juntado. Con el <b>duck</b>, la música baja sola cuando hablas y sube en los silencios: la línea ámbar sobre la pista 2 enseña su nivel en cada momento. <b>Recortar y fundir arrastrando:</b> tira de las asas laterales <b>‹ ›</b> de un audio y se recorta hasta donde las lleves; si al moverlo lo empujas contra otro, se recorta hasta pegarse a él, sin solaparse. Y arrastrando hacia dentro las pestañas de arriba, <b>↗</b> al principio crea el fundido de entrada y <b>↘</b> al final el de salida, con la curva sobre la onda.</span>
+    <span class="sub">Pista 1: tu voz (el micrófono graba aquí, en estéreo). Pista 2: música. <b>Arrastra la voz por su centro para moverla respecto a la música</b> —por ejemplo, para que entre más tarde— y con <b>+</b> y <b>−</b> de arriba acercas o alejas la vista. El panel de <b>duck</b> queda minimizado abajo para dejar todo el hueco a las pistas: toca <b>Ajustar</b> solo cuando quieras tocarlo. <b>Insertar</b> mete el audio siempre en la pista de voz, donde señales, y lo de después continúa juntado. Con el <b>duck</b>, la música baja sola cuando hablas y sube en los silencios: la línea ámbar sobre la pista 2 enseña su nivel en cada momento. <b>Recortar y fundir arrastrando:</b> tira de las asas laterales <b>‹ ›</b> de un audio y se recorta hasta donde las lleves; si al moverlo lo empujas contra otro, se recorta hasta pegarse a él, sin solaparse. Y arrastrando hacia dentro las pestañas de arriba, <b>↗</b> al principio crea el fundido de entrada y <b>↘</b> al final el de salida, con la curva sobre la onda.</span>
     <span class="audible-box"><span class="audible-status" id="audibleStatus" role="status" title="Qué se escucha ahora en la crónica">Voz + música</span><button class="btn on" id="btnBothTracks" title="Escuchar las dos pistas a la vez">Ambas</button></span>
-    <span class="mix-zoom" role="group" aria-label="Zoom de la línea de tiempo">
-      <button class="tbtn" data-action="mixZoomOut" aria-label="Alejar la línea de tiempo"><svg class="ic"><use href="#i-zoomout"/></svg></button>
-      <button class="tbtn" data-action="mixZoomIn" aria-label="Acercar la línea de tiempo"><svg class="ic"><use href="#i-zoomin"/></svg></button>
-      <button class="btn" data-action="mixZoomFit">Ajustar</button>
+    <span class="mix-zoom" role="group" aria-label="Zoom de la línea de tiempo: más para ver los audios más cerca, menos para verlos más lejos">
+      <span class="zoom-cap" aria-hidden="true">Zoom</span>
+      <button class="zoom-btn" data-action="mixZoomOut" title="Alejar: ver los audios más lejos" aria-label="Alejar: ver los audios más lejos">−</button>
+      <button class="zoom-btn" data-action="mixZoomIn" title="Acercar: ver los audios más cerca" aria-label="Acercar: ver los audios más cerca">+</button>
+      <button class="btn" data-action="mixZoomFit" title="Ver toda la crónica de una vez">Ajustar</button>
     </span>
   </div>
   <div class="mix-actions">
@@ -1700,12 +1753,14 @@
     </div>
   </div>
   <section class="duck-panel" id="duckPanel" aria-label="Nivel de la pista 2 y ducking">
-    <div class="duck-head">
-      <b>Pista 2 · Música y duck</b>
-      <label class="duck-toggle" for="duckOn"><input type="checkbox" id="duckOn" checked aria-label="Activar el ducking: la música baja cuando hay voz y sube en los silencios"><span>Duck activado</span></label>
+    <div class="duck-head" id="duckHead" title="Toca para desplegar los ajustes de nivel y duck">
+      <b>Pista 2 · <span class="duck-title-long">Música y </span>duck</b>
+      <span class="duck-summary" id="duckSummary">Nivel −6 dB · Duck −12 dB</span>
       <span class="duck-status" id="duckStatus" role="status">Añade música a la pista 2</span>
+      <button type="button" class="duck-adjust" id="duckAdjustBtn" aria-expanded="false" aria-controls="duckGrid" title="Desplegar los ajustes de nivel de la pista 2 y duck">Ajustar ▾</button>
     </div>
-    <div class="duck-grid">
+    <div class="duck-grid" id="duckGrid">
+      <label class="duck-toggle" for="duckOn"><input type="checkbox" id="duckOn" checked aria-label="Activar el ducking: la música baja cuando hay voz y sube en los silencios"><span>Duck activado: la música baja cuando hablas y sube en los silencios</span></label>
       <div class="ctl wide"><label for="track2Level">Nivel pista 2 (en silencios)<output id="track2LevelOut">−6 dB</output></label>
         <input type="range" id="track2Level" min="-36" max="6" step="0.5" value="-6" aria-label="Nivel de la pista 2 en decibelios">
         <div class="scale"><span>−36 dB</span><span>0</span><span>+6 dB</span></div></div>
@@ -2004,7 +2059,7 @@
     <div class="body">
       <p><b>Interfaz:</b> el área de edición manda. En vertical la barra de iconos va en <b>dos filas compactas</b> con lo esencial —abrir, <b>Nuevo</b>, deshacer, cortar, recortar, <b>Dividir</b>, <b>Insertar</b>, <b>Juntar</b>, <b>Silencios</b>, <b>Finalizar</b> y zoom— para que la forma de onda sea lo más grande posible; el resto —copiar, pegar, fundidos, normalizar, ganancia, efectos y selección fina— está en <b>Herramientas</b>, arriba a la derecha. En horizontal y en pantalla ancha la barra clásica se ve completa. Abajo quedan el tiempo, <b>Inicio</b> (reproduce desde el segundo cero), <b>REC</b>, el botón <b>Play</b> grande, bucle y exportar. La app arranca vacía, lista para abrir un archivo o grabar. <b>Gira el móvil</b> a horizontal y el editor aprovecha todo el ancho y alto; con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
       <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
-      <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
+      <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. El panel del duck <b>queda minimizado</b> en una fila al poner el multipista, para dejar todo el hueco posible a las pistas: toca <b>Ajustar</b> solo cuando quieras desplegarlo. La <b>voz de la pista 1 se arrastra</b> por su centro para moverla respecto a la música —por ejemplo, para que entre más tarde— y arriba tienes <b>+</b> para ver los audios más cerca y <b>−</b> para verlos más lejos (Ajustar enseña toda la crónica). Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
       <p><b>Recortar y fundir arrastrando:</b> en <b>Multipista</b>, tira de las asas laterales <b>‹ ›</b> de un audio y se <b>recorta hasta donde las lleves</b>, viendo la onda recortada y cuánto queda; hacia fuera recuperas audio. Si al <b>mover</b> un audio por el centro lo empujas contra otro de la misma pista, <b>se recorta hasta pegarse a él</b> —sin solaparse ni dejar hueco raro— y si sigues arrastrando más allá recupera su tamaño. Para los <b>fundidos</b>, arrastra hacia dentro las pestañas de arriba: <b>↗ al principio</b> crea el fundido de entrada y <b>↘ al final</b> el de salida; la <b>curva se ve sobre la forma de onda</b> mientras arrastras, con la duración en la burbuja y en el audio (↗ 1,5 s). En <b>Editar</b>, con una selección marcada, las mismas pestañas ↗ ↘ arriba de la selección hacen el fundido de entrada desde su principio y el de salida hasta su final. Todo suena en la escucha, se aplica al <b>exportar</b> y al <b>Finalizar</b>, y se puede <b>deshacer</b>.</p>
       <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b>: equilibra el nivel de <b>todas las partes</b> (la voz floja sube, la fuerte baja; la música conserva su nivel y su duck), mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando el nivel medio en zona de radio y sin saturar al guardar y exportar. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese proceso se aplique solo al archivo que sale, sin tocar tu edición.</p>
       <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos casos el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
@@ -2859,6 +2914,7 @@ function drawOverview(){
 
 /* ================= Interfaz ================= */
 function refresh(){
+  if(S.mode==="mix"&&S.buffer&&!clipsOn(1).length)materializeVoice();
   var has=!!S.buffer, sel=!!S.selection;
   document.body.classList.toggle("has-audio",hasMix());
   updateSplitChip();
@@ -2932,7 +2988,7 @@ function setMode(m){
   stopPlayback(true);
   var joined=false, parts=0;
   if(m==="edit"&&clipsOn(1).length){ flattenVoiceClips(); joined=true; }
-  if(m==="mix") parts=materializeSplits();
+  if(m==="mix"){ parts=materializeVoice(); setDuckOpen(false); }
   S.mode=m;
   $("editMode").hidden=m!=="edit";
   $("mixMode").hidden=m!=="mix";
@@ -2941,8 +2997,8 @@ function setMode(m){
   if(m==="mix") requestAnimationFrame(function(){ renderMix(); });
   toast(m==="mix"
     ? (parts>1
-      ? "Multipista: tus "+parts+" partes de voz ya son audios movibles en la pista 1; la música va en la 2, con su nivel y duck"
-      : "Multipista: pista 1 tu voz, pista 2 la música con nivel propio y duck")
+      ? "Multipista: tus "+parts+" partes de voz ya son audios movibles en la pista 1; arrástralas respecto a la música, con + y − acercas o alejas la vista y el duck queda minimizado abajo"
+      : "Multipista: arrastra la voz (pista 1) para que entre más tarde o antes respecto a la música; con + y − acercas o alejas la vista y el duck queda minimizado abajo, toca «Ajustar» para tocarlo")
     : joined
       ? "Voz unida en una sola pista para editarla (la música de la pista 2 sigue en Multipista)"
       : "Editar voz: mueve las asas de entrada y salida con el dedo");
@@ -3954,6 +4010,23 @@ function materializeSplits(){
   S.lastSplitTrack=1;
   return made.length;
 }
+/* En Multipista la voz de la pista 1 es un audio movible más,
+   igual que la música: se arrastra por el centro para colocarla
+   respecto a la pista 2 (que entre más tarde, por ejemplo), se
+   recorta por las asas y se funde por las pestañas de arriba.
+   Si venía dividida, cada parte es su audio. Al volver a Editar
+   se une en la pista de voz de siempre, con su hueco inicial
+   como silencio si la habías movido. */
+function materializeVoice(){
+  if(!S.buffer||clipsOn(1).length)return 0;
+  if(S.splits.length)return materializeSplits();
+  var c={id:++S.clipSeq,name:S.fileName||"Voz",buffer:S.buffer,
+    offset:0,trimStart:0,trimEnd:S.buffer.duration,
+    gainDb:0,fadeIn:0,fadeOut:0,muted:false,track:1};
+  S.buffer=null; S.splits=[];
+  S.clips.push(c);
+  return 1;
+}
 function joinSplits(){
   if(S.splits.length){
     pushHistory("unir partes divididas");
@@ -4922,6 +4995,24 @@ function drawDuckCurve(){
 /* Controles del panel: nivel, duck, umbral, ataque y liberación.
    Cada ajuste se puede deshacer y se oye al momento si suena. */
 var duckPendingSnap=null, duckRestartTimer=0;
+/* El panel de nivel/duck nace minimizado para dejar todo el
+   hueco posible a las pistas; solo se despliega cuando el
+   usuario toca «Ajustar» (o la fila del panel), y al entrar en
+   Multipista vuelve a minimizarse. */
+function setDuckOpen(open){
+  var panel=$("duckPanel"), wrap=$("mixMode"), btn=$("duckAdjustBtn");
+  if(!panel||!wrap||!btn)return;
+  panel.classList.toggle("open",!!open);
+  wrap.classList.toggle("duck-closed",!open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.textContent=open?"Cerrar ▴":"Ajustar ▾";
+  btn.title=open?"Minimizar los ajustes y dejar el hueco a las pistas"
+    :"Desplegar los ajustes de nivel de la pista 2 y duck";
+  if(S.mode==="mix")requestAnimationFrame(function(){ renderMix(); });
+}
+$("duckHead").addEventListener("click",function(){
+  setDuckOpen(!$("duckPanel").classList.contains("open"));
+});
 function syncDuckUI(){
   var lvl=$("track2Level"); if(!lvl)return;
   lvl.value=S.track2LevelDb;
@@ -4938,6 +5029,10 @@ function syncDuckUI(){
     ? String(S.duck.release).replace(".",",")+" s"
     : Math.round(S.duck.release*1000)+" ms";
   $("duckPanel").classList.toggle("off",!S.duck.on);
+  var sum=$("duckSummary");
+  if(sum)sum.textContent="Nivel "+fmtDbShort(S.track2LevelDb)+(S.duck.on
+    ? " · Duck −"+String(S.duck.amountDb).replace(".",",")+" dB"
+    : " · Duck desactivado");
   var btn=$("btnMultipista");
   if(btn){ btn.classList.toggle("on",S.multipista);
     btn.setAttribute("aria-pressed",S.multipista); }
@@ -5076,6 +5171,22 @@ function snapFade(v,pps){
   for(var i=0;i<nice.length;i++)if(Math.abs(v-nice[i])<thr)return nice[i];
   return Math.round(v*20)/20;
 }
+/* Zoom de la línea de tiempo con + y −: el centro de lo que
+   estás viendo se queda en su sitio, así los audios se acercan
+   o se alejan sin perder de vista el tramo que editabas. */
+function mixZoom(factor){
+  var scroll=$("tlScroll");
+  var pps=S.tlPps||20;
+  var centerT=scroll?(scroll.scrollLeft+scroll.clientWidth/2)/pps:0;
+  S.mixPps=clamp(pps*factor,2,240);
+  renderMix();
+  if(scroll&&S.tlPps)
+    scroll.scrollLeft=Math.max(0,centerT*S.tlPps-scroll.clientWidth/2);
+}
+function mixZoomFit(){
+  S.mixPps=null; renderMix();
+  var scroll=$("tlScroll"); if(scroll)scroll.scrollLeft=0;
+}
 function renderMix(){
   var scroll=$("tlScroll"), inner=$("tlInner");
   if(!scroll||S.mode!=="mix")return;
@@ -5164,7 +5275,7 @@ function renderClipPanel(){
   var panel=$("clipPanel"), c=selectedClip();
   if(!c){
     panel.innerHTML='<p class="hint">Toca un audio de cualquier pista para ajustar su <b>volumen</b> y sus <b>fundidos</b>. '
-      +'Arrástralo por el centro para colocarlo, <b>en vertical para pasarlo a la otra pista</b>; si lo empujas contra otro audio, <b>se recorta hasta pegarse a él</b>, sin solaparse. '
+      +'Arrástralo por el centro para colocarlo —la voz también, para que entre más tarde o antes respecto a la música—, <b>en vertical para pasarlo a la otra pista</b>; si lo empujas contra otro audio, <b>se recorta hasta pegarse a él</b>, sin solaparse. Con <b>+</b> y <b>−</b> de arriba acercas o alejas la vista. '
       +'Tira de sus asas laterales <b>‹ ›</b> y se recorta hasta donde las lleves. '
       +'Y arrastrando hacia dentro las pestañas de arriba, <b>↗</b> al principio haces el <b>fundido de entrada</b> y <b>↘</b> al final el de <b>salida</b>, viendo la curva sobre la onda. '
       +'Con <b>Dividir</b> partes un audio en dos en el cursor; insertando otro en el hueco, las partes se juntan sin dejar silencio.</p>';
@@ -5524,7 +5635,9 @@ $("tlInner").addEventListener("pointermove",function(e){
     laneC.classList.toggle("drop-target",drag.targetTrack===2&&drag.track!==2);
     showTlBubble(drag.trimmed>0.01
         ? "Se recorta hasta pegarse · queda "+fmt(clipDur(c))
-        : "Pista "+drag.targetTrack+" · inicio "+fmt(c.offset),
+        : drag.targetTrack!==drag.track
+          ? "Pista "+drag.targetTrack+" · entra en "+fmt(c.offset)
+          : "«"+(c.name.length>20?c.name.slice(0,19)+"…":c.name)+"» entra en "+fmt(c.offset),
       (c.offset+clipDur(c)/2)*pps,drag.targetTrack);
   } else if(drag.mode==="trimL"){
     /* Recorte de entrada: el principio se mueve hasta donde lleves
@@ -5637,6 +5750,12 @@ function endClipDrag(e){
     else if(drag.mode==="move"&&drag.targetTrack!==drag.track)
       toast("«"+c.name+"» ahora está en la pista "+drag.targetTrack+
         (drag.targetTrack===1?" (arriba)":" (abajo)")+" · deshacer si fue sin querer");
+    else if(drag.mode==="move")
+      toast(c.offset>0.01
+        ? "«"+c.name+"» entra en "+fmt(c.offset)+" en la pista "+drag.track
+          +" · deshacer si fue sin querer"
+        : "«"+c.name+"» entra desde el principio en la pista "+drag.track
+          +" · deshacer si fue sin querer");
     return;
   }
   refresh();
@@ -6741,9 +6860,9 @@ function doAction(a){
     case "toggleMultipista": setMultipista(!S.multipista); break;
     case "modeEdit": setMode("edit"); break;
     case "modeMix": S.multipista=true; syncDuckUI(); setMode("mix"); break;
-    case "mixZoomIn": S.mixPps=clamp((S.tlPps||20)*1.6,2,240); renderMix(); break;
-    case "mixZoomOut": S.mixPps=clamp((S.tlPps||20)/1.6,2,240); renderMix(); break;
-    case "mixZoomFit": S.mixPps=null; renderMix(); break;
+    case "mixZoomIn": mixZoom(1.6); break;
+    case "mixZoomOut": mixZoom(1/1.6); break;
+    case "mixZoomFit": mixZoomFit(); break;
     case "exportWav": openExport("wav"); break;
     case "exportMp3": openExport("mp3"); break;
     case "exportSel": openExport("mp3",S.mode==="mix"?"mixSel":"voiceSel"); break;
@@ -6792,15 +6911,15 @@ function doAction(a){
     case "selectAll": selectAll(); break;
     case "clearSel": clearSel(); break;
     case "zoomIn":
-      if(S.mode==="mix"){ S.mixPps=clamp((S.tlPps||20)*1.6,2,240); renderMix(); }
+      if(S.mode==="mix"){ mixZoom(1.6); }
       else zoomBy(0.5);
       break;
     case "zoomOut":
-      if(S.mode==="mix"){ S.mixPps=clamp((S.tlPps||20)/1.6,2,240); renderMix(); }
+      if(S.mode==="mix"){ mixZoom(1/1.6); }
       else zoomBy(2);
       break;
     case "zoomFit":
-      if(S.mode==="mix"){ S.mixPps=null; renderMix(); }
+      if(S.mode==="mix"){ mixZoomFit(); }
       else if(requireBuffer())zoomFit();
       break;
     case "help": $("helpBackdrop").className="backdrop show"; break;
