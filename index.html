@@ -778,6 +778,210 @@
   @media (prefers-reduced-motion:reduce){
     #btnRec.asking .ic{animation:none}
   }
+
+  /* ============================================================
+     Barra clásica de iconos: solo con el móvil girado en horizontal.
+     En vertical la interfaz sigue mínima y todo vive en Herramientas.
+     ============================================================ */
+  .classicbar{display:none}
+  @media (orientation:landscape) and (max-height:560px){
+    .classicbar{
+      flex:none;display:flex;align-items:stretch;gap:2px;
+      padding:4px 8px;background:linear-gradient(180deg,#101922,#0b1118);
+      border-bottom:1px solid var(--line2);
+      overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    }
+    .classicbar::-webkit-scrollbar{display:none}
+    .classicbar .cbtn{
+      flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+      min-width:46px;min-height:48px;padding:3px 2px;border-radius:9px;
+      background:transparent;border:1px solid transparent;color:var(--txt);
+      font-size:9.5px;font-weight:800;line-height:1.1;white-space:nowrap;
+    }
+    .classicbar .cbtn .ic{width:21px;height:21px}
+    .classicbar .cbtn:hover:not(:disabled),.classicbar .cbtn:active:not(:disabled){
+      background:var(--panel3);border-color:var(--line2);
+    }
+    .classicbar .cbtn:disabled{opacity:.3}
+    .classicbar .csep{flex:none;width:1px;margin:6px 4px;background:var(--line2)}
+  }
+  @media (orientation:landscape) and (max-height:560px) and (max-width:720px){
+    .classicbar .cbtn{min-width:42px}
+    .classicbar .cbtn span{display:none}
+    .classicbar .cbtn .ic{width:23px;height:23px}
+  }
+
+  /* ============================================================
+     Panel de grabación: ganancia grande + vúmetro en directo.
+     Aparece ya al pedir permiso, para ajustar antes de hablar.
+     ============================================================ */
+  .recbar{
+    left:50%;transform:translateX(-50%);
+    width:min(660px,calc(100vw - 16px));max-width:calc(100vw - 16px);
+    flex-direction:column;align-items:stretch;gap:10px;
+    padding:14px 16px;border-radius:18px;
+    background:linear-gradient(180deg,#1d1418,#140e12);
+  }
+  .rec-head{display:flex;align-items:center;gap:11px;min-width:0}
+  .rec-head .rec-title{font-size:16px;font-weight:900;white-space:nowrap}
+  .rec-head .rec-hint{
+    flex:1;min-width:0;color:var(--mut);font-size:12.5px;font-weight:600;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .rec-head .rtime{margin-left:auto;font-size:23px}
+  .recbar.asking .dot{background:var(--amber)}
+  .recbar.asking .rec-title{color:var(--amber)}
+  .vu-wrap{
+    background:#05080b;border:1px solid #3a2320;border-radius:12px;
+    padding:10px 12px 7px;cursor:pointer;
+  }
+  .vu-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .vu-top .vu-lbl{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--mut)}
+  .vu-db{
+    font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;
+    color:var(--acc);min-width:96px;
+  }
+  .vu-db.hot{color:var(--amber)} .vu-db.clip{color:#ff7a68}
+  .vu-state{font-size:12.5px;font-weight:800;color:var(--mut)}
+  .vu-state.good{color:var(--acc)} .vu-state.low{color:var(--amber)} .vu-state.high{color:#ff7a68}
+  .vu-clip{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:900;letter-spacing:.8px;color:var(--dim);
+  }
+  .vu-clip i{width:11px;height:11px;border-radius:50%;background:#33241f;border:1px solid #553128;display:block}
+  .vu-clip.on{color:#ff7a68}
+  .vu-clip.on i{background:var(--red);border-color:#ff8a76;box-shadow:0 0 10px rgba(244,80,60,.8)}
+  .vu-segs{display:flex;gap:2px;height:34px}
+  .vu-segs i{
+    flex:1;border-radius:2.5px;background:#17212c;opacity:.55;
+  }
+  .vu-segs i.z1{background:#134e45} .vu-segs i.z2{background:#14532d}
+  .vu-segs i.z3{background:#713f12} .vu-segs i.z4{background:#7f1d1d}
+  .vu-segs i.lit{opacity:1}
+  .vu-segs i.lit.z1{background:var(--acc)} .vu-segs i.lit.z2{background:#4ade80}
+  .vu-segs i.lit.z3{background:var(--amber)} .vu-segs i.lit.z4{background:var(--red)}
+  .vu-segs i.peak{opacity:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+  .vu-scale{
+    position:relative;height:16px;margin-top:3px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--dim);
+  }
+  .vu-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .vu-scale span:first-child{transform:none}
+  .vu-scale span:last-child{transform:translateX(-100%)}
+  .rec-gain{display:flex;align-items:center;gap:10px}
+  .rec-gain .g-lbl{
+    display:flex;align-items:center;gap:7px;font-weight:900;font-size:13.5px;white-space:nowrap;
+  }
+  .rec-gain .g-lbl .ic{color:var(--red);width:20px;height:20px}
+  .rec-gain input[type=range]{
+    flex:1;min-width:0;accent-color:var(--warn);min-height:48px;height:48px;margin:0;
+  }
+  .rec-gain output{
+    font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:700;
+    color:var(--warn);min-width:64px;text-align:right;
+  }
+  .g-step{
+    flex:none;width:48px;height:48px;border-radius:12px;
+    background:var(--panel3);border:1px solid var(--line2);color:var(--txt);
+    font-size:22px;font-weight:900;line-height:1;
+  }
+  .g-step:active{background:#2a2113;color:var(--warn)}
+  .rec-btns{display:flex;gap:9px}
+  .rec-btns .btn{flex:1;min-height:54px;font-size:15px;border-radius:13px}
+  .rec-btns .btn.danger{flex:0 1 34%}
+  @media (orientation:landscape) and (max-height:560px){
+    .recbar{gap:7px;padding:10px 14px;width:min(820px,calc(100vw - 16px))}
+    .vu-segs{height:26px}
+    .rec-gain input[type=range]{min-height:40px;height:40px}
+    .g-step{width:42px;height:42px}
+    .rec-btns .btn{min-height:46px}
+    .rec-head .rtime{font-size:20px}
+  }
+
+  /* ============================================================
+     Exportar: qué se exporta, en tarjetas grandes y claras,
+     y envío del archivo terminado (WhatsApp, Telegram, mail, FTP).
+     ============================================================ */
+  .exp-step{
+    margin:0 0 9px;font-size:12px;font-weight:900;letter-spacing:1px;
+    text-transform:uppercase;color:var(--mut);
+  }
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+  .scope-card{
+    display:flex;gap:10px;align-items:flex-start;text-align:left;
+    padding:13px 13px;min-height:74px;border-radius:13px;cursor:pointer;
+    background:#0a1017;border:1.5px solid var(--line2);color:var(--txt);
+  }
+  .scope-card input{accent-color:var(--acc);width:20px;height:20px;flex:none;margin-top:2px}
+  .scope-card b{display:block;font-size:15px;line-height:1.2}
+  .scope-card small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:3px}
+  .scope-card:has(input:checked){border-color:var(--acc);background:#0a2a26}
+  .scope-card:has(input:checked) small{color:#9fe8da}
+  .scope-card.off{opacity:.42;cursor:not-allowed}
+  @media (max-width:520px){ .scope-grid{grid-template-columns:1fr} .scope-card{min-height:0} }
+  .send-box{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
+  .send-box.show{display:block}
+  .send-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .send-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    min-height:72px;padding:10px 4px;border-radius:13px;
+    background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+    font-size:13px;font-weight:900;
+  }
+  .send-btn .ic{width:25px;height:25px}
+  .send-btn:active{background:var(--panel3)}
+  .send-btn.wa .ic{color:#4ade80} .send-btn.tg .ic{color:#38bdf8}
+  .send-btn.mail .ic{color:var(--amber)} .send-btn.ftp .ic{color:var(--acc2)}
+  .send-btn.ftp.on{border-color:var(--acc2);background:#0a2530}
+  .send-note{color:var(--mut);font-size:12.5px;line-height:1.55;margin:10px 0 0}
+  .send-note b{color:var(--txt)}
+  .ftp-box{
+    display:none;margin-top:14px;background:#0a1017;border:1px solid var(--line2);
+    border-radius:13px;padding:14px;
+  }
+  .ftp-box.show{display:block}
+  .ftp-box h4{margin:0 0 8px;font-size:15px}
+  .ftp-box p{color:var(--mut);font-size:13px;line-height:1.55;margin:0 0 12px}
+  .ftp-box p b{color:var(--txt)}
+  .ftp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .ftp-grid .wide{grid-column:1/-1}
+  @media (max-width:520px){ .ftp-grid{grid-template-columns:1fr} .send-grid{grid-template-columns:repeat(2,1fr)} }
+  .ftp-box .ctl{margin-bottom:12px}
+  .ftp-box .ctl input[type=text],.ftp-box .ctl input[type=password],
+  .ftp-box .ctl input[type=number],.ftp-box .ctl input[type=url]{
+    width:100%;background:#05080b;border:1px solid var(--line);border-radius:9px;
+    min-height:46px;padding:0 12px;font-weight:600;color:var(--txt);
+  }
+  .ftp-check{
+    display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;
+    color:var(--mut);min-height:44px;cursor:pointer;
+  }
+  .ftp-check input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+  .ftp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .ftp-actions .btn{flex:1;min-height:50px}
+  .ftp-status{
+    display:none;margin-top:12px;border-radius:10px;padding:11px 13px;
+    font-size:13px;line-height:1.55;font-weight:600;
+    background:#0a2a26;border:1px solid #1d5a52;color:#c9f2e8;word-break:break-word;
+  }
+  .ftp-status.show{display:block}
+  .ftp-status.err{background:#2a1712;border-color:#6e2a20;color:#ffd9d2}
+  .ftp-cmd{
+    display:none;margin-top:12px;background:#05080b;border:1px solid var(--line);
+    border-radius:10px;padding:11px 13px;font-family:"JetBrains Mono",monospace;
+    font-size:11.5px;line-height:1.6;color:var(--acc);word-break:break-all;white-space:pre-wrap;
+  }
+  .ftp-cmd.show{display:block}
+  /* El diálogo de exportar es largo: cabecera y botón de exportar fijos */
+  #expBackdrop .modal header{
+    position:sticky;top:0;z-index:2;background:#121b26;
+  }
+  #expBackdrop .modal footer{
+    position:sticky;bottom:0;z-index:2;background:#121b26;
+    padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  #expBackdrop .modal footer .btn{min-height:52px}
+  #expGo{flex:1}
 </style>
 </head>
 <body>
@@ -824,6 +1028,12 @@
     <symbol id="i-comp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6 8-6 8M20 4l-6 8 6 8"/></g></symbol>
     <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5L12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01" stroke-width="2.8"/></g></symbol>
+    <symbol id="i-selectall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"><rect x="3" y="5" width="18" height="14" rx="2"/></g></symbol>
   </defs>
 </svg>
 
@@ -847,6 +1057,31 @@
   <button class="modetab" id="tabMix" data-action="modeMix" aria-pressed="false"><svg class="ic"><use href="#i-sliders"/></svg>Crónica multipista<small>voz + cortes</small></button>
 </nav>
 </div>
+
+<!-- Barra clásica de iconos: aparece al girar el móvil a horizontal,
+     sin tener que abrir el cajón de herramientas -->
+<nav class="classicbar" id="classicBar" aria-label="Barra de herramientas">
+  <button class="cbtn" data-action="open" title="Abrir archivo" aria-label="Abrir archivo"><svg class="ic"><use href="#i-folder"/></svg><span>Abrir</span></button>
+  <span class="csep"></span>
+  <button class="cbtn" data-action="undo" title="Deshacer" aria-label="Deshacer"><svg class="ic"><use href="#i-undo"/></svg><span>Deshacer</span></button>
+  <button class="cbtn" data-action="redo" title="Rehacer" aria-label="Rehacer"><svg class="ic"><use href="#i-redo"/></svg><span>Rehacer</span></button>
+  <span class="csep"></span>
+  <button class="cbtn" data-action="cut" data-need="selection" title="Cortar la selección" aria-label="Cortar"><svg class="ic"><use href="#i-cut"/></svg><span>Cortar</span></button>
+  <button class="cbtn" data-action="copy" data-need="selection" title="Copiar la selección" aria-label="Copiar"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
+  <button class="cbtn" data-action="paste" title="Pegar en el cursor" aria-label="Pegar"><svg class="ic"><use href="#i-paste"/></svg><span>Pegar</span></button>
+  <button class="cbtn" data-action="delete" data-need="selection" title="Borrar la selección" aria-label="Borrar"><svg class="ic"><use href="#i-trash"/></svg><span>Borrar</span></button>
+  <button class="cbtn" data-action="trim" data-need="selection" title="Recortar a la selección" aria-label="Recortar"><svg class="ic"><use href="#i-trim"/></svg><span>Recortar</span></button>
+  <button class="cbtn" data-action="selectAll" data-need="buffer" title="Seleccionar todo" aria-label="Seleccionar todo"><svg class="ic"><use href="#i-selectall"/></svg><span>Todo</span></button>
+  <span class="csep"></span>
+  <button class="cbtn" data-action="zoomOut" title="Alejar" aria-label="Alejar"><svg class="ic"><use href="#i-zoomout"/></svg><span>Alejar</span></button>
+  <button class="cbtn" data-action="zoomIn" title="Acercar" aria-label="Acercar"><svg class="ic"><use href="#i-zoomin"/></svg><span>Acercar</span></button>
+  <button class="cbtn" data-action="zoomFit" title="Ver todo el audio" aria-label="Ver todo el audio"><svg class="ic"><use href="#i-fit"/></svg><span>Ajustar</span></button>
+  <span class="csep"></span>
+  <button class="cbtn" data-action="fx:fadeIn" data-need="buffer" title="Fundido de entrada" aria-label="Fundido de entrada"><svg class="ic"><use href="#i-fadein"/></svg><span>Fund. in</span></button>
+  <button class="cbtn" data-action="fx:fadeOut" data-need="buffer" title="Fundido de salida" aria-label="Fundido de salida"><svg class="ic"><use href="#i-fadeout"/></svg><span>Fund. out</span></button>
+  <button class="cbtn" data-action="fx:normalize" data-need="buffer" title="Normalizar" aria-label="Normalizar"><svg class="ic"><use href="#i-norm"/></svg><span>Normalizar</span></button>
+  <button class="cbtn" data-action="fx:gain" data-need="buffer" title="Ganancia / volumen" aria-label="Ganancia"><svg class="ic"><use href="#i-gain"/></svg><span>Ganancia</span></button>
+</nav>
 
 <!-- Transporte -->
 <section class="toolbar" aria-label="Transporte y herramientas">
@@ -1100,7 +1335,26 @@
     <header><svg class="ic"><use href="#i-download"/></svg><h3 id="expTitle">Exportar audio</h3>
       <button class="tbtn" id="expClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
-      <p id="expInfo"></p>
+      <p class="exp-step">1 · Qué exportar</p>
+      <div class="scope-grid" role="radiogroup" aria-label="Qué exportar">
+        <label class="scope-card" id="cardVoiceAll">
+          <input type="radio" name="expScope" value="voiceAll">
+          <span><b>Todo el audio</b><small id="subVoiceAll">La pista de voz completa</small></span>
+        </label>
+        <label class="scope-card" id="cardVoiceSel">
+          <input type="radio" name="expScope" value="voiceSel">
+          <span><b>Solo lo seleccionado</b><small id="subVoiceSel">Entre la entrada y la salida</small></span>
+        </label>
+        <label class="scope-card" id="cardMixAll">
+          <input type="radio" name="expScope" value="mixAll">
+          <span><b>Mezcla crónica completa</b><small id="subMixAll">Voz + cortes de la pista 2</small></span>
+        </label>
+        <label class="scope-card" id="cardMixSel">
+          <input type="radio" name="expScope" value="mixSel">
+          <span><b>Mezcla: solo lo seleccionado</b><small id="subMixSel">Voz + cortes entre entrada y salida</small></span>
+        </label>
+      </div>
+      <p class="exp-step">2 · Formato</p>
       <div class="radio-row" role="radiogroup" aria-label="Formato">
         <label><input type="radio" name="expFmt" value="wav"> WAV · sin pérdida</label>
         <label><input type="radio" name="expFmt" value="mp3"> MP3</label>
@@ -1114,19 +1368,49 @@
           <option value="256">256 kbps · alta</option>
           <option value="320">320 kbps · máxima</option>
         </select></div>
-      <div class="ctl"><label for="expScope">Qué exportar</label>
-        <select id="expScope">
-          <option value="voiceAll">Todo el audio (pista de voz)</option>
-          <option value="voiceSel">Solo la selección (pista de voz)</option>
-          <option value="mixAll">Mezcla crónica completa (voz + cortes)</option>
-          <option value="mixSel">Mezcla: solo la selección</option>
-        </select></div>
+      <p id="expInfo"></p>
       <div class="scope-note" id="expWhere"></div>
       <div class="exp-ready" id="expReady">
         <p id="expReadyText"></p>
         <div class="row">
           <button class="btn primary" id="expShareBtn"><svg class="ic"><use href="#i-folder"/></svg><span>Guardar en Archivos…</span></button>
           <a class="btn" id="expReadyLink" href="#" download><svg class="ic"><use href="#i-download"/></svg><span>Descargar</span></a>
+        </div>
+      </div>
+      <div class="send-box" id="sendBox">
+        <p class="exp-step">3 · Enviar el archivo</p>
+        <div class="send-grid">
+          <button class="send-btn wa" id="sendWhatsApp"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</button>
+          <button class="send-btn tg" id="sendTelegram"><svg class="ic"><use href="#i-plane"/></svg>Telegram</button>
+          <button class="send-btn mail" id="sendMail"><svg class="ic"><use href="#i-mail"/></svg>Correo</button>
+          <button class="send-btn ftp" id="sendFtp" aria-expanded="false"><svg class="ic"><use href="#i-server"/></svg>FTP</button>
+        </div>
+        <p class="send-note" id="sendNote"></p>
+        <div class="ftp-box" id="ftpBox">
+          <h4>Enviar por FTP</h4>
+          <p><b>La verdad:</b> ningún navegador puede subir archivos por FTP clásico (puertos 21/990): Safari y Chrome no tienen cliente FTP y las páginas web no pueden abrir esas conexiones. Lo que sí puede hacer esta página es subirlo por <b>HTTPS</b> si tu servidor ofrece una dirección de subida <b>WebDAV</b> (Nextcloud, ownCloud, muchos hostings) o un script de subida. Para FTP de verdad tienes abajo el <b>comando listo para copiar</b> y usarlo en el ordenador, o guarda el archivo y súbelo con tu app de FTP habitual.</p>
+          <div class="ftp-grid">
+            <div class="ctl"><label for="ftpHost">Servidor FTP</label>
+              <input type="text" id="ftpHost" placeholder="ftp.miservidor.es" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div class="ctl"><label for="ftpPort">Puerto</label>
+              <input type="number" id="ftpPort" value="21" min="1" max="65535" inputmode="numeric"></div>
+            <div class="ctl"><label for="ftpUser">Usuario</label>
+              <input type="text" id="ftpUser" placeholder="usuario" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+            <div class="ctl"><label for="ftpPass">Contraseña</label>
+              <input type="password" id="ftpPass" placeholder="••••••••" autocomplete="current-password"></div>
+            <div class="ctl wide"><label for="ftpDir">Carpeta en el servidor</label>
+              <input type="text" id="ftpDir" placeholder="/cronicas/" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div class="ctl wide"><label for="ftpUrl">Dirección de subida HTTPS / WebDAV (opcional, para subir desde aquí)</label>
+              <input type="url" id="ftpUrl" placeholder="https://miservidor.es/remote.php/dav/files/usuario/cronicas/" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+          </div>
+          <label class="ftp-check"><input type="checkbox" id="ftpRememberPass"> Recordar también la contraseña en este dispositivo</label>
+          <p style="margin:2px 0 12px">Servidor, usuario, carpeta y dirección HTTPS se guardan solo en este dispositivo para la próxima vez. La contraseña solo se guarda si marcas la casilla.</p>
+          <div class="ftp-actions">
+            <button class="btn primary" id="ftpUpload"><svg class="ic"><use href="#i-share"/></svg>Subir por HTTPS / WebDAV</button>
+            <button class="btn" id="ftpCurl">Copiar comando FTP</button>
+          </div>
+          <div class="ftp-cmd" id="ftpCmd"></div>
+          <div class="ftp-status" id="ftpStatus" role="status"></div>
         </div>
       </div>
     </div>
@@ -1143,10 +1427,11 @@
     <header><svg class="ic"><use href="#i-help"/></svg><h3 id="helpTitle">Ayuda y atajos de teclado</h3>
       <button class="tbtn" id="helpClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
-      <p><b>Interfaz mínima:</b> a la vista solo quedan la forma de onda, el botón <b>Play</b> grande, grabar, bucle y exportar. Todo lo demás —efectos, edición, zoom, selección fina y volumen— está en el botón <b>Herramientas</b> de arriba a la derecha, que abre un cajón lateral y se cierra tocando fuera. <b>Gira el móvil</b> a horizontal y el editor aprovecha todo el ancho y alto; con el botón de <b>pantalla completa</b> (arriba) se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
+      <p><b>Interfaz mínima:</b> a la vista solo quedan la forma de onda, el botón <b>Play</b> grande, grabar, bucle y exportar. Todo lo demás —efectos, edición, zoom, selección fina y volumen— está en el botón <b>Herramientas</b> de arriba a la derecha, que abre un cajón lateral y se cierra tocando fuera. <b>Gira el móvil</b> a horizontal y el editor aprovecha todo el ancho y alto, con la <b>barra clásica de iconos</b> arriba —deshacer, rehacer, cortar, copiar, pegar, borrar, recortar, zoom y fundidos— sin abrir el cajón; con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
       <p>Arrastra sobre la forma de onda para seleccionar un fragmento y toca o haz clic para colocar el cursor. La selección tiene dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>: arrástralas con el dedo para ajustar el corte al milímetro (con zoom y los botones −0,1/+0,1 para el ajuste fino), arrastra el centro para mover toda la selección y escúchala en bucle con el botón de repetición. Con la rueda del ratón haces zoom donde apunta el puntero; en el móvil, pellizca con dos dedos. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
       <p><b>Crónica multipista:</b> en la pestaña «Crónica multipista» la pista 1 es tu voz (grabada o cargada) y en la pista 2 añades cortes: arrástralos por la línea de tiempo, recórtalos por sus asas laterales y ajusta el volumen y los fundidos de cada corte en el panel inferior. Al exportar puedes guardar la mezcla completa o solo la selección, en WAV o MP3. Todo el procesamiento ocurre en tu dispositivo.</p>
-      <p><b>Guardar:</b> al exportar eliges dónde queda el archivo: en el ordenador se abre el selector de carpeta y nombre; en iPhone/iPad se abre la hoja de compartir para tocar «Guardar en Archivos» y elegir la carpeta. <b>Micrófono:</b> al tocar Grabar se pide el permiso en ese mismo toque; si el navegador lo tiene denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. El control «Ganancia mic» sube el nivel de entrada mientras grabas, y al detener la grabación se normaliza para que al reproducirla se escuche fuerte por el altavoz.</p>
+      <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
+      <p><b>Micrófono:</b> al tocar Grabar se pide el permiso en ese mismo toque y aparece el panel de grabación con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. Al detener, la grabación se normaliza para que al reproducirla se escuche fuerte por el altavoz.</p>
       <table class="keys" id="keysTable"></table>
     </div>
     <footer><button class="btn primary" id="helpOk">Entendido</button></footer>
@@ -1186,17 +1471,36 @@
   </div>
 </div>
 
-<!-- Barra de grabación -->
-<div class="recbar" id="recBar" role="alert">
-  <span class="dot"></span>
-  <span><b>Grabando</b><br><small style="color:var(--mut)" id="recHint">Habla cerca del micrófono</small></span>
-  <span class="rtime" id="recTime">00:00</span>
-  <label class="mic-gain" title="Ganancia de entrada: súbela si el nivel se queda bajo"><svg class="ic"><use href="#i-mic"/></svg>Ganancia
+<!-- Panel de grabación: ganancia del micrófono y vúmetro en directo.
+     Sale ya al pedir permiso, para ajustar la ganancia antes de hablar. -->
+<div class="recbar" id="recBar" role="alert" aria-label="Grabación: ganancia y nivel del micrófono">
+  <div class="rec-head">
+    <span class="dot"></span>
+    <span class="rec-title" id="recTitle">Grabando</span>
+    <span class="rec-hint" id="recHint">Habla cerca del micrófono</span>
+    <span class="rtime" id="recTime">00:00</span>
+  </div>
+  <div class="vu-wrap" id="vuWrap" title="Vúmetro del micrófono. Toca para apagar el aviso de saturación (CLIP).">
+    <div class="vu-top">
+      <span class="vu-lbl">NIVEL MIC</span>
+      <span class="vu-db" id="vuDb">−∞ dB</span>
+      <span class="vu-state" id="vuState">Esperando señal…</span>
+      <span class="vu-clip" id="vuClip"><i></i>CLIP</span>
+    </div>
+    <div class="vu-segs" id="vuSegs" aria-hidden="true"></div>
+    <div class="vu-scale" id="vuScale" aria-hidden="true"></div>
+  </div>
+  <div class="rec-gain">
+    <span class="g-lbl"><svg class="ic"><use href="#i-mic"/></svg>Ganancia mic</span>
+    <button class="g-step" id="gainDown" aria-label="Bajar la ganancia del micrófono 1 dB">−</button>
     <input class="mic-gain-input" type="range" min="0" max="30" step="1" value="12" aria-label="Ganancia de entrada del micrófono en decibelios">
+    <button class="g-step" id="gainUp" aria-label="Subir la ganancia del micrófono 1 dB">+</button>
     <output class="mic-gain-out">+12 dB</output>
-  </label>
-  <button class="btn primary" id="recStop"><svg class="ic"><use href="#i-stop"/></svg>Detener y usar</button>
-  <button class="btn danger" id="recCancel">Cancelar</button>
+  </div>
+  <div class="rec-btns">
+    <button class="btn primary" id="recStop"><svg class="ic"><use href="#i-stop"/></svg>Detener y usar</button>
+    <button class="btn danger" id="recCancel">Cancelar</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1602,6 +1906,10 @@ function refresh(){
   $("btnUndo").disabled=!S.undo.length;
   $("btnRedo").disabled=!S.redo.length;
   $("btnPaste").disabled=!S.clipboard;
+  /* Los mismos iconos en la barra clásica apaisada siguen el mismo estado */
+  document.querySelectorAll("[data-action='undo']").forEach(function(b){b.disabled=!S.undo.length;});
+  document.querySelectorAll("[data-action='redo']").forEach(function(b){b.disabled=!S.redo.length;});
+  document.querySelectorAll("[data-action='paste']").forEach(function(b){b.disabled=!S.clipboard;});
   document.querySelectorAll("#fxGrid .fx").forEach(function(b){b.disabled=!has;});
   document.querySelectorAll(".menu-panel button").forEach(function(b){
     var need=b.getAttribute("data-need");
@@ -1906,6 +2214,88 @@ function setMicGain(db){
 document.querySelectorAll(".mic-gain-input").forEach(function(inp){
   inp.addEventListener("input",function(){ setMicGain(parseFloat(inp.value)); });
 });
+$("gainUp").addEventListener("click",function(){ setMicGain(S.micGainDb+1); });
+$("gainDown").addEventListener("click",function(){ setMicGain(S.micGainDb-1); });
+
+/* ---------- Vúmetro grande de grabación ----------
+   Segmentos de −50 a 0 dB: teal/verde hasta −9, ámbar hasta −3 y rojo
+   por encima. Marca de pico que decae despacio y aviso CLIP que se
+   queda encendido si se satura (se apaga tocando el vúmetro). */
+var VU_SEGS=40, vuSegEls=[], vuLevel=-Infinity, vuPeak=-Infinity, vuClip=false;
+(function buildVu(){
+  var box=$("vuSegs"), i, el, db;
+  for(i=0;i<VU_SEGS;i++){
+    db=-50+(i+0.5)/VU_SEGS*50;
+    el=document.createElement("i");
+    el.className=db<=-18?"z1":db<=-9?"z2":db<=-3?"z3":"z4";
+    el.setAttribute("data-db",db);
+    box.appendChild(el); vuSegEls.push(el);
+  }
+  var scale=$("vuScale");
+  [-40,-30,-20,-12,-6,-3,0].forEach(function(v){
+    var s=document.createElement("span");
+    s.style.left=((v+50)/50*100)+"%";
+    s.textContent=v===0?"0":String(v).replace("-","−");
+    scale.appendChild(s);
+  });
+})();
+function drawVu(){
+  var peakSeg=-1;
+  if(isFinite(vuPeak)) peakSeg=clamp(Math.floor((vuPeak+50)/50*VU_SEGS),0,VU_SEGS-1);
+  for(var i=0;i<VU_SEGS;i++){
+    var db=parseFloat(vuSegEls[i].getAttribute("data-db"));
+    vuSegEls[i].classList.toggle("lit",db<=vuLevel);
+    vuSegEls[i].classList.toggle("peak",i===peakSeg&&vuPeak>vuLevel+0.5);
+  }
+  var dbEl=$("vuDb"), st=$("vuState");
+  dbEl.textContent=isFinite(vuPeak)
+    ? vuPeak.toFixed(1).replace(".",",").replace("-","−")+" dB" : "−∞ dB";
+  dbEl.className="vu-db"+(vuPeak>=-1?" clip":vuPeak>=-6?" hot":"");
+  $("vuClip").className="vu-clip"+(vuClip?" on":"");
+  if(!S.recording&&!S.recRequesting){
+    st.textContent="Esperando señal…"; st.className="vu-state";
+  } else if(!S.recording){
+    st.textContent="Ajusta la ganancia: el vúmetro se moverá al grabar";
+    st.className="vu-state";
+  } else if(vuPeak>=-1){
+    st.textContent="¡Saturando! Baja la ganancia"; st.className="vu-state high";
+  } else if(vuPeak>=-6){
+    st.textContent="Nivel alto: cuidado con los gritos"; st.className="vu-state low";
+  } else if(vuPeak>=-24){
+    st.textContent="Buen nivel"; st.className="vu-state good";
+  } else {
+    st.textContent="Nivel bajo: sube la ganancia o acércate"; st.className="vu-state low";
+  }
+}
+function vuReset(){ vuLevel=-Infinity; vuPeak=-Infinity; vuClip=false; drawVu(); }
+function vuUpdate(peak){
+  var db=peak>0?20*Math.log10(peak):-Infinity;
+  /* Subida instantánea, caída suave: se lee como un vúmetro de verdad */
+  vuLevel=db>vuLevel?db:Math.max(db,vuLevel-2.4);
+  vuPeak=Math.max(db,isFinite(vuPeak)?vuPeak-0.35:-Infinity);
+  if(db>=-0.5) vuClip=true;
+  drawVu();
+}
+$("vuWrap").addEventListener("click",function(){
+  vuClip=false; vuPeak=vuLevel; drawVu();
+});
+/* Panel de grabación: sale ya al pedir permiso (estado «asking»),
+   para poder subir la ganancia antes de empezar a hablar. */
+function showRecPanel(state){
+  var asking=state==="asking";
+  $("recBar").className="recbar show"+(asking?" asking":"");
+  $("recTitle").textContent=asking?"Preparando micrófono…":"Grabando";
+  $("recStop").disabled=asking;
+  if(asking){
+    $("recTime").textContent="00:00";
+    $("recHint").textContent="Si sale el aviso del navegador, toca «Permitir»";
+    vuReset();
+  }
+}
+function hideRecPanel(){
+  $("recBar").className="recbar";
+  vuReset();
+}
 /* ---------- Permiso de micrófono ----------
    Regla de oro en iPhone: el permiso se pide en el mismo toque que
    «Grabar», sin esperas previas (ni consultar el estado del permiso ni
@@ -1975,6 +2365,7 @@ function handleMicError(err,seq){
   if(seq!==undefined&&seq!==S.recRequestSeq)return;
   S.recRequesting=false;
   setRecAsking(false);
+  hideRecPanel();
   speakerSession("playback");
   showMicHelp(err);
 }
@@ -2021,7 +2412,8 @@ function beginRecording(stream,target,seq){
     try{ rec=new MediaRecorder(dest.stream); }
     catch(e){ rec=new MediaRecorder(stream); }
     S.recording={rec:rec,stream:stream,gainNode:gainNode,cancel:function(){cancelled=true;}};
-    $("recBar").className="recbar show";
+    showRecPanel("recording");
+    vuReset();
     $("btnRec").className="tbtn rec on";
     setRecAsking(false);
     $("recHint").textContent=target==="clip"
@@ -2034,6 +2426,7 @@ function beginRecording(stream,target,seq){
       var arr=new Float32Array(an.fftSize); an.getFloatTimeDomainData(arr);
       var peak=0; for(var i=0;i<arr.length;i++)peak=Math.max(peak,Math.abs(arr[i]));
       setMeter(peak>0?20*Math.log10(peak):-Infinity);
+      vuUpdate(peak);
       peakHold=Math.max(peak,peakHold*0.94);
       if(Date.now()-t0>1800){
         if(peakHold>0.97) $("recHint").textContent="Nivel muy alto: baja la ganancia";
@@ -2047,7 +2440,7 @@ function beginRecording(stream,target,seq){
     rec.onstop=function(){
       clearInterval(timer); setMeter(-Infinity);
       stream.getTracks().forEach(function(tr){tr.stop();});
-      $("recBar").className="recbar"; $("btnRec").className="tbtn rec";
+      hideRecPanel(); $("btnRec").className="tbtn rec";
       setRecAsking(false);
       S.recording=null;
       speakerSession("playback");
@@ -2082,7 +2475,7 @@ function beginRecording(stream,target,seq){
     if(timer)clearInterval(timer);
     try{ stream.getTracks().forEach(function(tr){tr.stop();}); }catch(e2){}
     S.recording=null;
-    $("recBar").className="recbar"; $("btnRec").className="tbtn rec";
+    $("btnRec").className="tbtn rec";
     handleMicError(e,seq);
   }
 }
@@ -2097,6 +2490,8 @@ function startRecording(target){
   S.recRequesting=true;
   setRecAsking(true);
   hideMicHelp();
+  /* El panel con ganancia y vúmetro sale ya, mientras se pide permiso */
+  showRecPanel("asking");
   /* Todo esto ocurre de forma síncrona, en el mismo toque que «Grabar»:
      sesión de grabación, contexto de audio creado/reanudado y petición
      de permiso inmediata. Nada de consultar antes el estado del permiso
@@ -2168,13 +2563,26 @@ function startRecording(target){
      y se dan los pasos; el botón «Reintentar» vuelve a pedirlo. */
   setTimeout(function(){
     if(seq===S.recRequestSeq&&S.recRequesting&&!S.recording){
+      hideRecPanel();
       showMicHelp({name:"Sin respuesta del navegador",
         message:"Han pasado unos segundos desde que tocaste Grabar y no ha aparecido el aviso de permiso ni ha empezado la grabación."});
     }
   },9000);
 }
 $("recStop").addEventListener("click",function(){ if(S.recording)S.recording.rec.stop(); });
-$("recCancel").addEventListener("click",function(){ if(S.recording){S.recording.cancel();S.recording.rec.stop();} });
+$("recCancel").addEventListener("click",function(){
+  if(S.recording){ S.recording.cancel(); S.recording.rec.stop(); return; }
+  if(S.recRequesting){
+    /* Cancelar mientras se pide permiso: la petición queda anulada y,
+       si el navegador llega a entregar el micrófono, se cierra solo. */
+    S.recRequestSeq++;
+    S.recRequesting=false;
+    setRecAsking(false);
+    hideRecPanel();
+    speakerSession("playback");
+    toast("Grabación cancelada: si sale el aviso de permiso, toca «No permitir»");
+  }
+});
 /* Reintentar pide el permiso otra vez en ese mismo toque, siempre. */
 $("micRetryBtn").addEventListener("click",function(){
   var t=S.recTarget||"voice";
@@ -3037,10 +3445,16 @@ function showExpReady(file,msg){
   $("expShareBtn").style.display=canShareExport(file.name.split(".").pop())?"":"none";
   $("expShareBtn").querySelector("span").textContent=isIOS()?"Guardar en Archivos…":"Compartir / guardar…";
   $("expReady").className="exp-ready show";
+  /* Con el archivo ya generado aparecen las opciones de envío */
+  $("sendBox").className="send-box show";
+  $("sendNote").innerHTML=canShareExport(file.name.split(".").pop())
+    ? "Toca <b>WhatsApp</b>, <b>Telegram</b> o <b>Correo</b> y se abrirá la hoja de compartir de tu móvil: elige ahí la app y el contacto. El navegador no puede enviarlo a una app concreta sin pasar por esa hoja."
+    : "Este navegador no puede adjuntar el archivo directamente a <b>WhatsApp</b>, <b>Telegram</b> o el <b>correo</b>: al tocarlos se descargará «"+escHtml(file.name)+"» y te diremos cómo adjuntarlo. Para <b>FTP</b>, toca el botón FTP.";
+  loadFtpSettings();
 }
 function shareExpFile(file){
   return navigator.share({files:[file],title:file.name}).then(function(){
-    closeExport();
+    showExpReady(file,"Listo: «"+file.name+"» quedó donde elegiste en la hoja de compartir. Si quieres enviarlo también a otro sitio, usa los botones de aquí abajo.");
     toast("Listo: «"+file.name+"» quedó donde elegiste en la hoja de compartir");
   });
 }
@@ -3077,6 +3491,162 @@ function saveBlobFallback(blob,filename,f){
     +". Si no lo ves ahí, toca el botón para descargarlo de nuevo.");
   toast("Descargado «"+filename+"» en la carpeta de Descargas");
 }
+/* ---- Enviar el archivo terminado: WhatsApp, Telegram, correo, FTP ----
+   En el móvil, la única vía que dan los navegadores es la hoja de
+   compartir del sistema: se abre con el archivo adjunto y ahí se elige
+   WhatsApp, Telegram o Mail y el contacto. Sin hoja de compartir, se
+   descarga el archivo y se explica cómo adjuntarlo a mano. */
+function sendViaShare(app){
+  if(!expReadyFile){ toast("Primero genera el archivo con el botón de exportar",true); return; }
+  var file=expReadyFile;
+  var canShare=false;
+  try{ canShare=typeof navigator.share==="function"&&typeof navigator.canShare==="function"
+    &&navigator.canShare({files:[file]}); }catch(e){}
+  if(canShare){
+    navigator.share({files:[file],title:file.name}).then(function(){
+      toast("Listo: enviado desde la hoja de compartir");
+    }).catch(function(err){
+      if(err&&err.name==="AbortError")
+        toast("Envío cancelado: tu archivo sigue listo aquí para intentarlo otra vez");
+      else
+        toast("No se pudo abrir la hoja de compartir; descarga el archivo y adjúntalo en "+app,true);
+    });
+    return;
+  }
+  download(file,file.name);
+  var how={
+    "WhatsApp":"abre WhatsApp (en el ordenador, WhatsApp Web), entra en el chat, toca el clip de adjuntar y elige el archivo en Descargas",
+    "Telegram":"abre Telegram (en el ordenador, Telegram Web), entra en el chat, toca el clip de adjuntar y elige el archivo en Descargas",
+    "el correo":"abre tu correo, crea un mensaje nuevo y adjunta el archivo desde Descargas"
+  }[app]||"adjúntalo desde Descargas";
+  $("sendNote").innerHTML="Este navegador no puede adjuntar directamente a <b>"+escHtml(app)+"</b>, así que «"
+    +escHtml(file.name)+"» se ha descargado: "+how+".";
+  toast("Descargado «"+file.name+"»: adjúntalo en "+app+" desde Descargas");
+  if(app==="el correo"){
+    var a=document.createElement("a");
+    a.href="mailto:?subject="+encodeURIComponent(file.name)
+      +"&body="+encodeURIComponent("Te envío el audio «"+file.name+"». Va adjunto a este correo (si no lo ves, adjúntalo desde Descargas).");
+    a.target="_blank"; a.rel="noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+$("sendWhatsApp").addEventListener("click",function(){ sendViaShare("WhatsApp"); });
+$("sendTelegram").addEventListener("click",function(){ sendViaShare("Telegram"); });
+$("sendMail").addEventListener("click",function(){ sendViaShare("el correo"); });
+$("sendFtp").addEventListener("click",function(){
+  var box=$("ftpBox"), open=box.className.indexOf("show")<0;
+  box.className="ftp-box"+(open?" show":"");
+  this.classList.toggle("on",open);
+  this.setAttribute("aria-expanded",open);
+  if(open){ loadFtpSettings(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+});
+
+/* FTP: el navegador no puede hablar FTP clásico. Se guardan los datos
+   en este dispositivo, se ofrece subir por HTTPS/WebDAV si el servidor
+   lo permite y se genera el comando FTP listo para el ordenador. */
+var FTP_KEY="ondastudio-ftp";
+function ftpFields(){
+  return {host:$("ftpHost"),port:$("ftpPort"),user:$("ftpUser"),
+          pass:$("ftpPass"),dir:$("ftpDir"),url:$("ftpUrl")};
+}
+function loadFtpSettings(){
+  var data=null;
+  try{ data=JSON.parse(localStorage.getItem(FTP_KEY)||"null"); }catch(e){}
+  if(!data)return;
+  var f=ftpFields();
+  if(data.host)f.host.value=data.host;
+  if(data.port)f.port.value=data.port;
+  if(data.user)f.user.value=data.user;
+  if(data.dir)f.dir.value=data.dir;
+  if(data.url)f.url.value=data.url;
+  if(data.pass){ f.pass.value=data.pass; $("ftpRememberPass").checked=true; }
+}
+function saveFtpSettings(){
+  var f=ftpFields();
+  var data={host:f.host.value.trim(),port:f.port.value.trim(),user:f.user.value.trim(),
+            dir:f.dir.value.trim(),url:f.url.value.trim()};
+  if($("ftpRememberPass").checked&&f.pass.value)data.pass=f.pass.value;
+  try{ localStorage.setItem(FTP_KEY,JSON.stringify(data)); }catch(e){}
+}
+["ftpHost","ftpPort","ftpUser","ftpPass","ftpDir","ftpUrl"].forEach(function(id){
+  $(id).addEventListener("input",saveFtpSettings);
+});
+$("ftpRememberPass").addEventListener("change",saveFtpSettings);
+function ftpStatus(msg,isErr){
+  var el=$("ftpStatus");
+  el.className="ftp-status show"+(isErr?" err":"");
+  el.textContent=msg;
+}
+$("ftpUpload").addEventListener("click",function(){
+  if(!expReadyFile){ toast("Primero genera el archivo con el botón de exportar",true); return; }
+  saveFtpSettings();
+  var f=ftpFields(), url=f.url.value.trim();
+  if(!url){
+    ftpStatus("Falta la dirección de subida HTTPS / WebDAV. Si tu servidor solo tiene FTP clásico (puerto 21), el navegador no puede subirlo: usa el botón «Copiar comando FTP» para hacerlo desde el ordenador, o guarda el archivo y súbelo con tu app de FTP.",true);
+    f.url.focus(); return;
+  }
+  if(!/^https:\/\//i.test(url)){
+    ftpStatus("La dirección debe empezar por https:// . Con http:// el navegador bloqueará la subida desde esta página segura.",true);
+    f.url.focus(); return;
+  }
+  var target=/\.(mp3|wav)$/i.test(url)?url
+    :url.replace(/\/?$/,"/")+encodeURIComponent(expReadyFile.name);
+  var headers={"Content-Type":expReadyFile.type||"application/octet-stream"};
+  if(f.user.value.trim())
+    headers["Authorization"]="Basic "+btoa(unescape(encodeURIComponent(
+      f.user.value.trim()+":"+f.pass.value)));
+  var btn=this, label=btn.innerHTML;
+  btn.disabled=true; btn.textContent="Subiendo «"+expReadyFile.name+"»…";
+  ftpStatus("Subiendo «"+expReadyFile.name+"» a "+target+" …",false);
+  fetch(target,{method:"PUT",headers:headers,body:expReadyFile}).then(function(res){
+    btn.disabled=false; btn.innerHTML=label;
+    if(res.ok||res.status===201||res.status===204){
+      ftpStatus("Subido: «"+expReadyFile.name+"» ya está en el servidor ("+target+").",false);
+      toast("Subido por HTTPS: «"+expReadyFile.name+"»");
+    } else if(res.status===401||res.status===403){
+      ftpStatus("El servidor ha rechazado el usuario o la contraseña (error "+res.status+"). Revisa los datos y que esa cuenta tenga permiso de escritura en la carpeta.",true);
+    } else if(res.status===405||res.status===501){
+      ftpStatus("Esa dirección no acepta subidas WebDAV (error "+res.status+"). Pide a tu servidor la dirección WebDAV correcta o usa el comando FTP desde el ordenador.",true);
+    } else {
+      ftpStatus("El servidor ha respondido con error "+res.status+". Revisa la dirección y la carpeta; si sigue fallando, usa el comando FTP desde el ordenador.",true);
+    }
+  }).catch(function(){
+    btn.disabled=false; btn.innerHTML=label;
+    ftpStatus("No se ha podido subir: el navegador ha bloqueado la conexión o el servidor no permite subidas desde páginas web (CORS). Es lo habitual si la dirección no es WebDAV de verdad. Alternativas: guarda el archivo y súbelo con tu app de FTP, o usa el comando FTP en el ordenador.",true);
+  });
+});
+$("ftpCurl").addEventListener("click",function(){
+  saveFtpSettings();
+  var f=ftpFields();
+  var host=f.host.value.trim().replace(/^ftps?:\/\//i,"").replace(/\/.*$/,"");
+  var user=f.user.value.trim(), pass=f.pass.value;
+  var port=parseInt(f.port.value,10)||21;
+  var dir=f.dir.value.trim();
+  if(dir&&dir.charAt(0)!=="/")dir="/"+dir;
+  if(dir&&dir.charAt(dir.length-1)!=="/")dir+="/";
+  if(!host||!user){
+    ftpStatus("Rellena al menos el servidor FTP y el usuario para generar el comando.",true);
+    (host?f.user:f.host).focus(); return;
+  }
+  var name=expReadyFile?expReadyFile.name:"audio.mp3";
+  var scheme=port===990?"ftps":"ftp";
+  var cmd="curl -T \""+name+"\" \""+scheme+"://"
+    +encodeURIComponent(user)+":"+(pass?encodeURIComponent(pass):"TU_CONTRASEÑA")
+    +"@"+host+":"+port+dir+"\"";
+  var cmdEl=$("ftpCmd");
+  cmdEl.textContent=cmd;
+  cmdEl.className="ftp-cmd show";
+  var done=function(){
+    ftpStatus("Comando copiado. En el ordenador: descarga primero «"+name+"», abre la terminal en la carpeta de Descargas y pega el comando. Subirá el archivo por FTP a "+host+(dir||"/")+"."+(pass?" Ojo: el comando lleva tu contraseña escrita; no lo compartas.":" Sustituye TU_CONTRASEÑA por tu contraseña."),false);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(cmd).then(done).catch(function(){
+      ftpStatus("No se pudo copiar automáticamente: copia el comando de aquí arriba a mano y pégalo en la terminal del ordenador, en la carpeta donde descargaste «"+name+"».",true);
+    });
+  } else {
+    ftpStatus("Copia el comando de aquí arriba a mano y pégalo en la terminal del ordenador, en la carpeta donde descargaste «"+name+"».",false);
+  }
+});
 var expNameTouched=false;
 $("expName").addEventListener("input",function(){ expNameTouched=true; });
 function expScopeDuration(scope){
@@ -3085,16 +3655,20 @@ function expScopeDuration(scope){
     return S.selection?S.selection.end-S.selection.start:0;
   return mixTotal();
 }
+function expScopeValue(){
+  var r=document.querySelector("input[name=expScope]:checked");
+  return r?r.value:"voiceAll";
+}
 function syncExportScope(){
-  var scope=$("expScope").value;
+  var scope=expScopeValue();
   var d=expScopeDuration(scope);
   var what={
     voiceAll:"Todo el audio de la pista de voz",
-    voiceSel:"Solo la selección de la voz ("+(S.selection?fmt(S.selection.start)+" → "+fmt(S.selection.end):"—")+")",
+    voiceSel:"Solo lo seleccionado de la voz ("+(S.selection?fmt(S.selection.start)+" → "+fmt(S.selection.end):"—")+")",
     mixAll:"La mezcla completa de la crónica: voz + "+S.clips.length+(S.clips.length===1?" corte":" cortes"),
     mixSel:"La mezcla de la crónica solo entre "+(S.selection?fmt(S.selection.start)+" y "+fmt(S.selection.end):"—")
   }[scope];
-  $("expInfo").textContent=what+" · "+fmt(d)+". El archivo se genera en tu dispositivo.";
+  $("expInfo").textContent=what+" · "+fmt(d)+". El archivo se genera en tu dispositivo; al terminar podrás guardarlo o enviarlo por WhatsApp, Telegram, correo o FTP.";
   if(!expNameTouched){
     var base=S.fileName||"cronica";
     $("expName").value=base+(scope==="mixAll"||scope==="mixSel"?"-cronica"
@@ -3105,21 +3679,45 @@ function openExport(fmtWanted,presetScope){
   if(!hasMix()){ toast("Primero graba o carga un audio",true); return; }
   document.querySelectorAll("input[name=expFmt]").forEach(function(r){ r.checked=r.value===fmtWanted; });
   expNameTouched=false;
-  var scopeEl=$("expScope");
-  scopeEl.querySelector("option[value=voiceAll]").disabled=!S.buffer;
-  scopeEl.querySelector("option[value=voiceSel]").disabled=!(S.buffer&&S.selection);
-  scopeEl.querySelector("option[value=mixAll]").disabled=!hasMix();
-  scopeEl.querySelector("option[value=mixSel]").disabled=!(hasMix()&&S.selection);
+  var avail={
+    voiceAll:!!S.buffer,
+    voiceSel:!!(S.buffer&&S.selection),
+    mixAll:hasMix(),
+    mixSel:!!(hasMix()&&S.selection)
+  };
+  var subs={
+    voiceAll:S.buffer?"La pista de voz completa · "+fmt(dur()):"Sin voz cargada todavía",
+    voiceSel:S.selection
+      ? "De "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
+      : "Marca antes la entrada y la salida con las asas",
+    mixAll:"Voz + "+S.clips.length+(S.clips.length===1?" corte":" cortes")+" · "+fmt(mixTotal()),
+    mixSel:S.selection
+      ? "Voz + cortes de "+fmt(S.selection.start)+" a "+fmt(S.selection.end)+" · "+fmt(S.selection.end-S.selection.start)
+      : "Marca antes la entrada y la salida con las asas"
+  };
+  var cards={voiceAll:"cardVoiceAll",voiceSel:"cardVoiceSel",mixAll:"cardMixAll",mixSel:"cardMixSel"};
+  var subEls={voiceAll:"subVoiceAll",voiceSel:"subVoiceSel",mixAll:"subMixAll",mixSel:"subMixSel"};
+  Object.keys(avail).forEach(function(k){
+    var input=document.querySelector("input[name=expScope][value="+k+"]");
+    input.disabled=!avail[k];
+    $(cards[k]).classList.toggle("off",!avail[k]);
+    $(subEls[k]).textContent=subs[k];
+  });
   var wanted=presetScope||(S.mode==="mix"?"mixAll":(S.selection?"voiceSel":"voiceAll"));
-  if(scopeEl.querySelector("option[value="+wanted+"]").disabled)
-    wanted=S.buffer?"voiceAll":"mixAll";
-  scopeEl.value=wanted;
+  if(!avail[wanted]) wanted=S.buffer?"voiceAll":"mixAll";
+  document.querySelector("input[name=expScope][value="+wanted+"]").checked=true;
   $("expReady").className="exp-ready";
+  $("sendBox").className="send-box";
+  $("ftpBox").className="ftp-box";
+  $("sendFtp").classList.remove("on");
+  $("sendFtp").setAttribute("aria-expanded","false");
   syncExportFmt();
   syncExportScope();
   $("expBackdrop").className="backdrop show";
 }
-$("expScope").addEventListener("change",syncExportScope);
+document.querySelectorAll("input[name=expScope]").forEach(function(r){
+  r.addEventListener("change",syncExportScope);
+});
 function syncExportFmt(){
   var f=document.querySelector("input[name=expFmt]:checked").value;
   $("expBitrateCtl").style.display=f==="mp3"?"":"none";
@@ -3135,7 +3733,7 @@ $("expGo").addEventListener("click",function(){
   var f=document.querySelector("input[name=expFmt]:checked").value;
   var name=($("expName").value.trim()||"audio-editado").replace(/[\\/:*?"<>|]/g,"-");
   var filename=name+"."+f;
-  var scope=$("expScope").value;
+  var scope=expScopeValue();
   var bufDur=expScopeDuration(scope);
   var makeBuf=function(){
     if(scope==="voiceSel"&&S.selection)
@@ -3147,6 +3745,7 @@ $("expGo").addEventListener("click",function(){
   };
   var btn=this;
   $("expReady").className="exp-ready";
+  $("sendBox").className="send-box";
   var encodeFailed=function(){
     setExpBusy(btn,false,expGoLabel(f));
     toast("No se pudo cargar el codificador MP3 (sin conexión). Exporta en WAV.",true);
@@ -3173,14 +3772,20 @@ $("expGo").addEventListener("click",function(){
     setExpBusy(btn,true,"Elige dónde guardar…");
     picker.then(function(handle){
       setExpBusy(btn,true,"Generando audio…");
+      var savedBlob=null;
       return makeBuf().then(function(buf){ return encodeForExport(buf,f,btn); })
       .then(function(blob){
+        savedBlob=blob;
         return handle.createWritable().then(function(w){
           return w.write(blob).then(function(){ return w.close(); });
         });
       }).then(function(){
         setExpBusy(btn,false,expGoLabel(f));
-        closeExport();
+        /* No se cierra: el archivo queda listo para enviarlo también */
+        var file;
+        try{ file=new File([savedBlob],handle.name,{type:exportMime(f)}); }
+        catch(e){ file=savedBlob; file.name=handle.name; }
+        showExpReady(file,"Guardado: «"+handle.name+"» en la carpeta que elegiste ("+fmt(bufDur)+"). Si quieres enviarlo también por WhatsApp, Telegram, correo o FTP, usa los botones de aquí abajo.");
         toast("Guardado: «"+handle.name+"» en la carpeta que elegiste ("+fmt(bufDur)+")");
       });
     }).catch(function(err){
@@ -3324,8 +3929,14 @@ function doAction(a){
     case "trim": doTrim(); break;
     case "selectAll": selectAll(); break;
     case "clearSel": clearSel(); break;
-    case "zoomIn": zoomBy(0.5); break;
-    case "zoomOut": zoomBy(2); break;
+    case "zoomIn":
+      if(S.mode==="mix"){ S.mixPps=clamp((S.tlPps||20)*1.6,2,240); renderMix(); }
+      else zoomBy(0.5);
+      break;
+    case "zoomOut":
+      if(S.mode==="mix"){ S.mixPps=clamp((S.tlPps||20)/1.6,2,240); renderMix(); }
+      else zoomBy(2);
+      break;
     case "zoomFit":
       if(S.mode==="mix"){ S.mixPps=null; renderMix(); }
       else if(requireBuffer())zoomFit();
