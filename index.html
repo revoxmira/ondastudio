@@ -1203,6 +1203,18 @@
     box-shadow:0 0 0 2px var(--cart),0 8px 22px rgba(0,0,0,.5);
   }
   .cart.cart-playing .cart-meta{color:var(--cart)}
+  /* Cuenta atrás de la cartuchera: los números se leen en grande y,
+     cuando quedan 5 segundos o menos, se ponen rojos y parpadean
+     para avisar de que el corte se acaba */
+  .cart-count{font-family:"JetBrains Mono",monospace;font-size:1.25em;font-weight:900;letter-spacing:.5px}
+  .cart.cart-ending .cart-count{
+    color:#ff3b30;text-shadow:0 0 10px rgba(255,59,48,.75);
+    animation:cartCountBlink .5s steps(2,start) infinite;
+  }
+  @keyframes cartCountBlink{50%{opacity:.12}}
+  @media (prefers-reduced-motion:reduce){
+    .cart.cart-ending .cart-count{animation:none}
+  }
   .cart-progress{height:6px;border-radius:3px;background:#1e293b;overflow:hidden;margin-top:auto}
   .cart-progress i{display:block;height:100%;width:0;background:var(--cart);border-radius:3px}
   .cart-actions{display:flex;gap:6px;grid-column:1/-1;grid-row:2}
@@ -1407,6 +1419,19 @@
   .fin-check{align-items:flex-start;margin:2px 0 16px}
   .fin-check input{margin-top:3px}
   .fin-check small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px;line-height:1.45}
+  /* Nivelación exacta: la opción profesional de Finalizar que deja
+     toda la crónica al mismo nivel de sonoridad */
+  .fin-exact{
+    display:flex;align-items:flex-start;gap:12px;cursor:pointer;
+    padding:14px 15px;margin:0 0 16px;border-radius:14px;
+    background:linear-gradient(180deg,#12352c,#0a211b);
+    border:2px solid #1d7a6e;color:#d9fff5;
+  }
+  .fin-exact input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:#2dd4bf}
+  .fin-exact b{display:block;font-size:16.5px;line-height:1.25}
+  .fin-exact small{display:block;color:#9fe8da;font-weight:600;font-size:13px;line-height:1.5;margin-top:4px}
+  .fin-exact:has(input:checked){border-color:#2dd4bf;box-shadow:0 0 0 2px rgba(45,212,191,.35)}
+  .fin-exact:not(:has(input:checked)){opacity:.72}
   /* ---------- Multipista: nivel de la pista 2 y ducking ---------- */
   .classicbar .cbtn.multipista{color:var(--warn);border-color:#8a6420;background:#2a2113}
   .classicbar .cbtn.multipista.on{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#3a2403;border-color:#b45309}
@@ -1840,7 +1865,7 @@
   <button class="cbtn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio en la pista de voz donde señalo (cursor o entrada de la selección): la pista se separa ahí, entra el audio y lo que había continúa después, juntado sin hueco" aria-label="Insertar un audio donde señalo"><svg class="ic"><use href="#i-insert"/></svg><span>Insertar</span></button>
   <button class="cbtn join" data-action="joinAll" data-need="mix" title="Juntar los audios: quita las marcas de división y cierra los huecos entre audios, dejándolo todo junto" aria-label="Juntar los audios"><svg class="ic"><use href="#i-check"/></svg><span>Juntar</span></button>
   <button class="cbtn" data-action="silences" data-need="mix" title="Reducir silencios: tú gradúas el umbral y el tiempo que se deja" aria-label="Reducir silencios"><svg class="ic"><use href="#i-silence"/></svg><span>Silencios</span></button>
-  <button class="cbtn finish" data-action="finalize" data-need="mix" title="Finalizar: equilibra los niveles de todas las partes y aplica compresor y limitador a toda la crónica, lista para guardar y exportar" aria-label="Finalizar la crónica"><svg class="ic"><use href="#i-finish"/></svg><span>Finalizar</span></button>
+  <button class="cbtn finish" data-action="finalize" data-need="mix" title="Finalizar: nivelación exacta de toda la crónica al mismo nivel, compresor y limitador, lista para guardar y exportar" aria-label="Finalizar la crónica"><svg class="ic"><use href="#i-finish"/></svg><span>Finalizar</span></button>
   <button class="cbtn multipista" id="btnMultipista" data-action="toggleMultipista" aria-pressed="false" title="Multipista: añade la pista 2 (música) con su nivel y ducking — baja cuando hablas y sube en los silencios" aria-label="Activar o desactivar la multipista"><svg class="ic"><use href="#i-sliders"/></svg><span>Multipista</span></button>
   <button class="cbtn secondary" data-action="trimBlanks" data-need="mix" title="Quitar los blancos del principio y del final" aria-label="Quitar blancos del principio y del final"><svg class="ic"><use href="#i-trim"/></svg><span>Blancos</span></button>
   <button class="cbtn secondary" data-action="selectAll" data-need="mix" title="Seleccionar todo" aria-label="Seleccionar todo"><svg class="ic"><use href="#i-selectall"/></svg><span>Todo</span></button>
@@ -2005,7 +2030,7 @@
     <button class="btn accent" data-action="insertAudio" data-need="mix" title="Insertar un audio en la pista de voz donde señalo: se separa la pista ahí y lo que había continúa después, juntado"><svg class="ic"><use href="#i-insert"/></svg>Insertar en voz</button>
     <button class="btn accent" data-action="split" data-need="mix"><svg class="ic"><use href="#i-split"/></svg>Dividir</button>
     <button class="btn secondary-mix" data-action="joinAll" data-need="mix" title="Juntar los audios cerrando los huecos entre ellos"><svg class="ic"><use href="#i-check"/></svg>Juntar audios</button>
-    <button class="btn finish" data-action="finalize" data-need="mix" title="Finalizar: equilibra los niveles de todas las partes y aplica compresor y limitador a toda la crónica"><svg class="ic"><use href="#i-finish"/></svg>Finalizar</button>
+    <button class="btn finish" data-action="finalize" data-need="mix" title="Finalizar: nivelación exacta de toda la crónica al mismo nivel, compresor y limitador"><svg class="ic"><use href="#i-finish"/></svg>Finalizar</button>
   </div>
   <div class="tl-scroll" id="tlScroll">
     <div class="tl-inner" id="tlInner">
@@ -2057,7 +2082,7 @@
   <div class="clip-panel" id="clipPanel"></div>
   <div class="mix-export">
     <button class="btn" data-action="playSel" data-need="selection"><svg class="ic"><use href="#i-play"/></svg>Escuchar selección</button>
-    <button class="btn finish" data-action="finalize" data-need="mix" title="Finalizar: niveles equilibrados, compresor y limitador para toda la crónica"><svg class="ic"><use href="#i-finish"/></svg>Finalizar</button>
+    <button class="btn finish" data-action="finalize" data-need="mix" title="Finalizar: nivelación exacta al mismo nivel, compresor y limitador para toda la crónica"><svg class="ic"><use href="#i-finish"/></svg>Finalizar</button>
     <button class="btn" data-action="exportMixWav" data-need="mix"><svg class="ic"><use href="#i-download"/></svg>Exportar mezcla WAV</button>
     <button class="btn primary" data-action="exportMixMp3" data-need="mix"><svg class="ic"><use href="#i-download"/></svg>Exportar mezcla MP3</button>
   </div>
@@ -2175,9 +2200,9 @@
         </label>
       </div>
       <label class="sil-check fin-check" for="expFinalize">
-        <input type="checkbox" id="expFinalize" aria-label="Finalizar al exportar: compresor, limitador y niveles equilibrados">
-        <span><b>Finalizar al exportar</b> — compresor, limitador y niveles equilibrados
-        <small id="expFinalizeNote">Equilibra las partes y aplica compresor y limitador (techo −1 dB) solo al archivo que sale; tu edición no cambia.</small></span>
+        <input type="checkbox" id="expFinalize" aria-label="Finalizar al exportar: nivelación exacta a un mismo nivel, compresor y limitador">
+        <span><b>Finalizar al exportar</b> — nivelación exacta, compresor y limitador
+        <small id="expFinalizeNote">Deja toda la crónica al mismo nivel de sonoridad (aunque un corte venga más bajo o más alto que la voz) y aplica compresor y limitador (techo −1 dB) solo al archivo que sale; tu edición no cambia.</small></span>
       </label>
       <p class="exp-step">2 · Formato</p>
       <div class="radio-row" role="radiogroup" aria-label="Formato">
@@ -2301,6 +2326,11 @@
     <div class="body">
       <div class="scope-note" id="finScopeNote"></div>
       <p>Equilibra el nivel de <b>todas las partes</b> de la voz —la floja sube y la fuerte baja—, respeta el nivel y el <b>duck</b> de la música, aplica un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b> para que no sature al guardarla y exportarla. El resultado queda como una sola pista con nivel de radio, lista para enviar. Puedes <b>escucharlo antes de aplicar</b> y <b>deshacer</b> después si no te gusta.</p>
+      <label class="fin-exact" for="finExact">
+        <input type="checkbox" id="finExact" checked aria-label="Nivelación exacta: toda la crónica al mismo nivel de sonoridad">
+        <span><b>Nivelación exacta · todo al mismo nivel</b>
+        <small>La opción profesional: mide la sonoridad de la crónica momento a momento —también dentro de una misma pista, donde un corte de cartuchera puede venir mucho más bajo o más alto que tu voz— y la deja <b>toda al mismo nivel</b>, con la dinámica controlada y sin saltos entre partes. No tienes que preocuparte de si una parte viene floja o pasada: sale uniforme, lista para reproducir y enviar. La música conserva su nivel y su duck.</small></span>
+      </label>
       <p class="exp-step">Intensidad</p>
       <div class="scope-grid fin-grid" role="radiogroup" aria-label="Intensidad de la finalización">
         <label class="scope-card">
@@ -2338,12 +2368,12 @@
       <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
       <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. El panel del duck <b>queda minimizado</b> en una fila al poner el multipista, para dejar todo el hueco posible a las pistas: toca <b>Ajustar</b> solo cuando quieras desplegarlo. La <b>voz de la pista 1 se arrastra</b> por su centro para moverla respecto a la música —por ejemplo, para que entre más tarde— y arriba tienes <b>+</b> para ver los audios más cerca y <b>−</b> para verlos más lejos (Ajustar enseña toda la crónica). Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
       <p><b>Recortar y fundir arrastrando:</b> en <b>Multipista</b>, tira de las asas laterales <b>‹ ›</b> de un audio y se <b>recorta hasta donde las lleves</b>, viendo la onda recortada y cuánto queda; hacia fuera recuperas audio. Si al <b>mover</b> un audio por el centro lo empujas contra otro de la misma pista, <b>se recorta hasta pegarse a él</b> —sin solaparse ni dejar hueco raro— y si sigues arrastrando más allá recupera su tamaño. Para los <b>fundidos</b>, arrastra hacia dentro las pestañas de arriba: <b>↗ al principio</b> crea el fundido de entrada y <b>↘ al final</b> el de salida; la <b>curva se ve sobre la forma de onda</b> mientras arrastras, con la duración en la burbuja y en el audio (↗ 1,5 s). En <b>Editar</b>, con una selección marcada, las mismas pestañas ↗ ↘ arriba de la selección hacen el fundido de entrada desde su principio y el de salida hasta su final. Todo suena en la escucha, se aplica al <b>exportar</b> y al <b>Finalizar</b>, y se puede <b>deshacer</b>.</p>
-      <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b>: equilibra el nivel de <b>todas las partes</b> (la voz floja sube, la fuerte baja; la música conserva su nivel y su duck), mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando el nivel medio en zona de radio y sin saturar al guardar y exportar. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese proceso se aplique solo al archivo que sale, sin tocar tu edición.</p>
+      <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b> (el botón de la banderita): con <b>«Nivelación exacta · todo al mismo nivel»</b> marcado —viene marcado— mide la sonoridad de la crónica momento a momento y la deja <b>toda al mismo nivel</b>, también dentro de una misma pista: si un corte de cartuchera viene mucho más bajo o más alto que tu voz, sube o baja lo que haga falta con la dinámica controlada y sin saltos, para que al reproducirla no tengas que preocuparte de las diferencias entre partes (la música conserva su nivel y su duck). Después mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando la sonoridad final exacta en zona de radio (−16 LUFS con la intensidad Radio) y sin saturar al guardar y exportar; la ventana te enseña la variación de nivel entre zonas antes y después. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese mismo proceso, con nivelación exacta, se aplique solo al archivo que sale, sin tocar tu edición.</p>
       <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos casos el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
       <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Multipista</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles de la pista de voz. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —entra <b>siempre en la misma pista del micrófono</b>, que se separa justo ahí, y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
       <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo la música a la vez. Todo se puede deshacer.</p>
       <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
-      <p><b>Cartucheras:</b> en la pantalla de grabación —a pantalla completa, sin la edición detrás—, debajo del botón REC, tienes <b>tres cartucheras</b>, como los cartuchos de una mesa de radio. Antes de grabar, toca una vacía y <b>enlázale un audio</b> (un total, una declaración, una sintonía): se ve su nombre y su duración, tocándola la escuchas para comprobarla, y con <b>Cambiar</b> o <b>Quitar</b> la dejas como quieras; quedan enlazadas mientras no cierres la página. Al grabar, <b>toca una cartuchera y su audio suena y queda montado en la crónica en ese mismo punto</b>, mezclado con tu voz: puedes hablar encima o callar y dejar que entre el total. Cada cartuchera tiene su <b>volumen independiente</b> con su <b>fader en vertical al lado del cartucho</b>, como en una mesa (VOL, de −24 a +6 dB, con la marca de color en 0 dB), ajustable también mientras suena, y su nivel se ve en el <b>vúmetro</b> sumado a tu voz: así ves la mezcla que quedará en la crónica. La que suena se ve encendida, con su barra de progreso y el tiempo que queda; <b>tocándola otra vez se para</b> y solo entra lo que sonó, y si detienes la grabación con una sonando, se corta ahí. Al parar, todo queda junto en la pista de voz: se escucha, se <b>Finaliza</b> y se <b>exporta</b> con la crónica, y con <b>Deshacer</b> retiras la toma entera si no te gusta. Si marcas <b>«Cortar micro al lanzar cartuchera»</b>, al tocar una el micrófono se corta —se ve el aviso <b>MICRO CORTADO</b>— y vuelve <b>medio segundo antes de que acabe</b>, así puedes lanzarlas <b>sin auriculares</b> sin que el altavoz se cuele en la crónica; si la paras antes, el micro vuelve al instante. Sin marcarla, usa auriculares: si suenan por el altavoz del móvil, el micrófono también las recogerá y se oirán dobles.</p>
+      <p><b>Cartucheras:</b> en la pantalla de grabación —a pantalla completa, sin la edición detrás—, debajo del botón REC, tienes <b>tres cartucheras</b>, como los cartuchos de una mesa de radio. Antes de grabar, toca una vacía y <b>enlázale un audio</b> (un total, una declaración, una sintonía): se ve su nombre y su duración, tocándola la escuchas para comprobarla, y con <b>Cambiar</b> o <b>Quitar</b> la dejas como quieras; quedan enlazadas mientras no cierres la página. Al grabar, <b>toca una cartuchera y su audio suena y queda montado en la crónica en ese mismo punto</b>, mezclado con tu voz: puedes hablar encima o callar y dejar que entre el total. Cada cartuchera tiene su <b>volumen independiente</b> con su <b>fader en vertical al lado del cartucho</b>, como en una mesa (VOL, de −24 a +6 dB, con la marca de color en 0 dB), ajustable también mientras suena, y su nivel se ve en el <b>vúmetro</b> sumado a tu voz: así ves la mezcla que quedará en la crónica. La que suena se ve encendida, con su barra de progreso y el tiempo que queda; <b>tocándola otra vez se para</b> y solo entra lo que sonó, y si detienes la grabación con una sonando, se corta ahí. Al parar, todo queda junto en la pista de voz: se escucha, se <b>Finaliza</b> y se <b>exporta</b> con la crónica, y con <b>Deshacer</b> retiras la toma entera si no te gusta. Si marcas <b>«Cortar micro al lanzar cartuchera»</b>, al tocar una el micrófono <b>tarda medio segundo en cortarse</b> —ese medio segundo de gracia te deja terminar la frase si le das al corte un poco antes, para que no se pisen— y después se corta (se ve el aviso <b>MICRO CORTADO</b>) y vuelve <b>medio segundo antes de que acabe</b>, así puedes lanzarlas <b>sin auriculares</b> sin que el altavoz se cuele en la crónica; si la paras antes, el micro vuelve al instante. Y cuando a la cartuchera que suena le queden <b>5 segundos</b>, los números de la cuenta atrás se ponen <b>rojos y parpadean</b> para avisarte de que se acaba. Sin marcarla, usa auriculares: si suenan por el altavoz del móvil, el micrófono también las recogerá y se oirán dobles.</p>
       <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre la pantalla de grabación a pantalla completa, sin barras de edición detrás: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener vuelves automáticamente a la pantalla de edición con la toma montada, siempre en la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
       <table class="keys" id="keysTable"></table>
     </div>
@@ -2430,9 +2460,9 @@
       <small id="cartHint">Enlaza un audio a cada una antes de grabar</small>
     </div>
     <label class="cart-miccut" for="cartMicCut">
-      <input type="checkbox" id="cartMicCut" aria-label="Cortar el micrófono al lanzar una cartuchera y reactivarlo medio segundo antes de que acabe">
+      <input type="checkbox" id="cartMicCut" aria-label="Cortar el micrófono medio segundo después de lanzar una cartuchera y reactivarlo medio segundo antes de que acabe">
       <span>Cortar micro al lanzar cartuchera
-      <small>El micro se corta al tocarla —no se cuela el altavoz— y vuelve medio segundo antes de que acabe: sin auriculares.</small></span>
+      <small>El micro tarda medio segundo en cortarse —termina tu frase sin que se pisen—, no se cuela el altavoz y vuelve medio segundo antes de que acabe: sin auriculares.</small></span>
     </label>
     <div class="cart-row" id="cartRow">
       <div class="cart c1 cart-empty" data-cart="0">
@@ -2487,7 +2517,7 @@
         </div>
       </div>
     </div>
-    <p class="cart-note">Grabando, toca una cartuchera y su audio <b>queda montado en ese punto de la crónica</b>; tócala otra vez para pararla. Cada una tiene su <b>fader vertical de volumen</b> al lado, ajustable también mientras suena, y su nivel se ve en el vúmetro junto a tu voz. Marca <b>«Cortar micro»</b> para lanzarlas sin auriculares: el micro se corta al tocarla y vuelve medio segundo antes de que acabe.</p>
+    <p class="cart-note">Grabando, toca una cartuchera y su audio <b>queda montado en ese punto de la crónica</b>; tócala otra vez para pararla. Cada una tiene su <b>fader vertical de volumen</b> al lado, ajustable también mientras suena, y su nivel se ve en el vúmetro junto a tu voz. Marca <b>«Cortar micro»</b> para lanzarlas sin auriculares: el micro tarda medio segundo en cortarse (para que no se pisen si le das antes de terminar de hablar) y vuelve medio segundo antes de que acabe. En los últimos 5 segundos, la cuenta atrás se pone roja y parpadea.</p>
   </div>
 </div>
 
@@ -3684,9 +3714,11 @@ var carts=[
 ];
 var cartPendingIndex=null, cartRaf=0;
 /* «Cortar micro al lanzar cartuchera»: con la opción marcada, al
-   lanzar una cartuchera grabando el micrófono se corta (no entra
-   en la toma ni se cuela el altavoz) y se reactiva medio segundo
-   antes de que la cartuchera acabe, para usarla sin auriculares. */
+   lanzar una cartuchera grabando el micrófono tarda medio segundo
+   en cortarse (para que no se pisen si le das antes de terminar
+   de hablar), después se corta —no entra en la toma ni se cuela
+   el altavoz— y se reactiva medio segundo antes de que la
+   cartuchera acabe, para usarla sin auriculares. */
 var micCutOn=false;
 function fmtClock(sec){
   sec=Math.max(0,Math.round(sec));
@@ -3701,12 +3733,17 @@ function cartEls(i){
     volOut:box.querySelector(".cart-vol-out"),
     change:box.querySelector(".cart-change"),remove:box.querySelector(".cart-remove")};
 }
-function cartMetaText(i){
+function cartRemain(cart){
+  return cart.buffer
+    ? cart.buffer.duration-(S.ctx?S.ctx.currentTime-cart.startedAt:0) : 0;
+}
+/* La cuenta atrás va en su propio elemento para poder poner los
+   números rojos y parpadeantes cuando quedan 5 segundos o menos */
+function cartMetaHTML(i){
   var cart=carts[i];
-  if(cart.playing&&cart.buffer){
-    var remain=cart.buffer.duration-(S.ctx?S.ctx.currentTime-cart.startedAt:0);
-    return "■ Parar · quedan "+fmtClock(remain);
-  }
+  if(cart.playing&&cart.buffer)
+    return "■ Parar · quedan <span class=\"cart-count\">"
+      +fmtClock(cartRemain(cart))+"</span>";
   if(!cart.buffer)
     return (S.recording||S.recRequesting)
       ? "Sin audio · enlázalo antes de grabar" : "Toca para enlazar un audio";
@@ -3727,9 +3764,11 @@ function syncCarts(){
   }
   carts.forEach(function(cart,i){
     var el=cartEls(i), locked=!!(S.recording||S.recRequesting);
-    el.box.className="cart c"+(i+1)+(cart.buffer?" cart-loaded":" cart-empty")+(cart.playing?" cart-playing":"");
+    el.box.className="cart c"+(i+1)+(cart.buffer?" cart-loaded":" cart-empty")
+      +(cart.playing?" cart-playing":"")
+      +(cart.playing&&cartRemain(cart)<=5?" cart-ending":"");
     el.name.textContent=cart.buffer?cart.name:"Sin audio";
-    el.meta.textContent=cartMetaText(i);
+    el.meta.innerHTML=cartMetaHTML(i);
     if(!cart.playing) el.bar.style.width="0%";
     el.main.disabled=S.recRequesting||(!cart.buffer&&S.recording);
     el.change.disabled=!cart.buffer||locked;
@@ -3778,44 +3817,74 @@ function setCartVolume(i,db){
   }
 }
 /* ---------- Corte de micro al lanzar cartuchera ----------
-   Con la opción marcada, mientras una cartuchera lanzada en la
-   grabación suena, el nodo de corte de la cadena del micrófono
-   (micMute) está cerrado: ni tu voz ni el altavoz entran en la
-   toma, así que se puede lanzar sin auriculares. El micro se
-   reactiva medio segundo antes de que acabe la cartuchera (en
-   cartucheras muy cortas, a mitad de camino), listo para que
-   entres hablando justo al terminar el total. Si paras la
-   cartuchera antes, o desmarcas la opción, el micro vuelve al
-   instante; si suenan dos, manda la que acabe más tarde. */
+   Con la opción marcada, el nodo de corte de la cadena del
+   micrófono (micMute) se cierra MEDIO SEGUNDO DESPUÉS de lanzar
+   la cartuchera: ese medio segundo de gracia te deja terminar la
+   frase si le das al corte un poco antes de tiempo, para que tu
+   voz y el total no se pisen ni se te coma el final. Después el
+   micro queda cortado —ni tu voz ni el altavoz entran en la
+   toma, así que se puede lanzar sin auriculares— y se reactiva
+   medio segundo antes de que acabe la cartuchera, listo para que
+   entres hablando justo al terminar el total. En cartucheras muy
+   cortas (un segundo o menos) los dos medios segundos se
+   reparten el corte a tercios. Si paras la cartuchera antes, o
+   desmarcas la opción, el micro vuelve al instante; si suenan
+   dos, el corte dura hasta que la última deja de mandar. */
+function micCutCloseAt(cart){
+  var d=cart.buffer.duration;
+  return cart.startedAt+Math.min(0.5,d/3);
+}
 function micCutReopenAt(cart){
   var d=cart.buffer.duration;
-  return cart.startedAt+d-Math.min(0.5,d/2);
+  return cart.startedAt+d-Math.min(0.5,d/3);
 }
 function isMicCutNow(){
   return !!(micCutOn&&S.recording&&S.ctx&&S.recording.micCutUntil
+    &&S.ctx.currentTime>=(S.recording.micCutFrom||0)
     &&S.ctx.currentTime<S.recording.micCutUntil);
 }
 function refreshMicCut(){
   var rec=S.recording;
   if(rec&&rec.micMute&&S.ctx){
-    var now=S.ctx.currentTime, g=rec.micMute.gain, until=0;
+    var now=S.ctx.currentTime, g=rec.micMute.gain;
+    var from=Infinity, until=0;
     if(micCutOn)carts.forEach(function(c){
       if(c.playing&&c.recEvent&&c.buffer){
         var r=micCutReopenAt(c);
-        if(r>now)until=Math.max(until,r);
+        if(r>now){ from=Math.min(from,micCutCloseAt(c)); until=Math.max(until,r); }
       }
     });
     g.cancelScheduledValues(now);
     if(until>now){
-      /* Cierre rápido y suave (sin clic): la cartuchera arranca
-         30 ms después del toque y para entonces el micro ya está
-         cortado. La reapertura empieza un poco antes para que el
-         micro esté abierto del todo medio segundo antes del fin. */
-      g.setTargetAtTime(0,now,0.01);
-      g.setTargetAtTime(1,Math.max(now+0.06,until-0.18),0.06);
+      if(from>now){
+        /* Medio segundo de gracia: el micro sigue abierto del todo
+           para que termines la frase y se cierra justo al
+           cumplirse, con un fundido de 50 ms centrado en ese
+           instante para que no haga clic ni se coma tu última
+           sílaba antes de tiempo */
+        g.setTargetAtTime(1,now,0.02);
+        if(from-now>0.08){
+          g.setValueAtTime(1,from-0.03);
+          g.linearRampToValueAtTime(0,from+0.02);
+        }else{
+          g.setTargetAtTime(0,now,0.015);
+        }
+      }else{
+        /* Ya pasó el medio segundo (o otra cartuchera ya mandaba):
+           cierre rápido y suave, sin clic */
+        g.setTargetAtTime(0,now,0.01);
+      }
+      /* La reapertura empieza un poco antes para que el micro esté
+         abierto del todo medio segundo antes del fin (en
+         cartucheras muy cortas, a mitad del tramo cortado) */
+      var reopenAt=until-0.18;
+      if(reopenAt<=from)reopenAt=(from+until)/2;
+      g.setTargetAtTime(1,Math.min(until,Math.max(now+0.03,reopenAt)),0.06);
+      rec.micCutFrom=from;
       rec.micCutUntil=until;
     }else{
       g.setTargetAtTime(1,now,0.02);
+      rec.micCutFrom=0;
       rec.micCutUntil=0;
     }
   }
@@ -3855,10 +3924,13 @@ function cartTick(){
     var elapsed=S.ctx.currentTime-cart.startedAt;
     var el=cartEls(i);
     el.bar.style.width=clamp(elapsed/cart.buffer.duration*100,0,100)+"%";
+    /* Últimos 5 segundos: los números de la cuenta atrás se ponen
+       rojos y parpadean para avisar de que el corte se acaba */
+    el.box.classList.toggle("cart-ending",cart.buffer.duration-elapsed<=5);
     var remain=Math.ceil(cart.buffer.duration-elapsed);
     if(remain!==cart.lastRemain){
       cart.lastRemain=remain;
-      el.meta.textContent=cartMetaText(i);
+      el.meta.innerHTML=cartMetaHTML(i);
     }
   });
   /* En escucha previa (sin grabar) el vúmetro sigue a la cartuchera */
@@ -3975,8 +4047,9 @@ function launchCart(i){
     toast("No se pudo lanzar la cartuchera "+(i+1),true);
     syncCarts(); return;
   }
-  /* Con «Cortar micro» marcado, el micro se corta ahora y vuelve
-     medio segundo antes de que acabe la cartuchera */
+  /* Con «Cortar micro» marcado, el micro se corta medio segundo
+     después del lanzamiento y vuelve medio segundo antes de que
+     acabe la cartuchera */
   refreshMicCut();
   syncCarts();
   startCartTick();
@@ -4031,7 +4104,7 @@ $("cartMicCut").addEventListener("change",function(){
   micCutOn=this.checked;
   refreshMicCut();
   toast(micCutOn
-    ? "Cortar micro activado: al lanzar una cartuchera el micro se corta y vuelve medio segundo antes de que acabe, para usarla sin auriculares"
+    ? "Cortar micro activado: al lanzar una cartuchera el micro tarda medio segundo en cortarse —para que no se pisen— y vuelve medio segundo antes de que acabe, para usarla sin auriculares"
     : "Cortar micro desactivado: el micrófono seguirá abierto mientras suenen las cartucheras (usa auriculares)");
 });
 $("cartInput").addEventListener("change",function(e){
@@ -4268,9 +4341,9 @@ function beginRecording(stream,target,seq){
     var src=S.ctx.createMediaStreamSource(stream);
     var gainNode=S.ctx.createGain(); gainNode.gain.value=dbToGain(S.micGainDb);
     /* Corte de micro para las cartucheras sin auriculares: con la
-       opción marcada, este nodo se cierra al lanzar una cartuchera
-       para que ni la voz ni el altavoz entren en la toma, y se
-       reabre medio segundo antes de que la cartuchera acabe. */
+       opción marcada, este nodo se cierra medio segundo después de
+       lanzar una cartuchera para que ni la voz ni el altavoz entren
+       en la toma, y se reabre medio segundo antes de que acabe. */
     var micMute=S.ctx.createGain(); micMute.gain.value=1;
     var comp=S.ctx.createDynamicsCompressor();
     comp.threshold.value=-12; comp.knee.value=6; comp.ratio.value=12;
@@ -4289,7 +4362,7 @@ function beginRecording(stream,target,seq){
     var rec;
     try{ rec=new MediaRecorder(dest.stream); }
     catch(e){ rec=new MediaRecorder(stream); }
-    S.recording={rec:rec,stream:stream,gainNode:gainNode,micMute:micMute,micCutUntil:0,
+    S.recording={rec:rec,stream:stream,gainNode:gainNode,micMute:micMute,micCutFrom:0,micCutUntil:0,
       analyser:an,cancel:function(){cancelled=true;},
       startedAtCtx:0,cartEvents:[],
       beforeSnapshot:makeSnapshot("grabación con cartucheras")};
@@ -7093,7 +7166,7 @@ function syncExportScope(){
     mixSel:"La mezcla de la crónica solo entre "+(S.selection?fmt(S.selection.start)+" y "+fmt(S.selection.end):"—")
   }[scope];
   $("expInfo").textContent=what+" · "+fmt(d)+". "
-    +($("expFinalize").checked?"Con Finalizar aplicado a este archivo: partes equilibradas, compresor y limitador (techo −1 dB). ":"")
+    +($("expFinalize").checked?"Con Finalizar aplicado a este archivo: nivelación exacta a un mismo nivel, compresor y limitador (techo −1 dB). ":"")
     +"El archivo se genera en tu dispositivo; al terminar podrás guardarlo o enviarlo por WhatsApp, Telegram, correo o FTP.";
   if(!expNameTouched){
     var base=S.fileName||"cronica";
@@ -7135,7 +7208,7 @@ function openExport(fmtWanted,presetScope){
   $("expFinalize").checked=false;
   $("expFinalizeNote").textContent=S.finalized
     ? "Esta crónica ya está finalizada: déjalo sin marcar para no procesarla dos veces."
-    : "Equilibra las partes y aplica compresor y limitador (techo −1 dB) solo al archivo que sale; tu edición no cambia.";
+    : "Deja toda la crónica al mismo nivel de sonoridad (aunque un corte venga más bajo o más alto que la voz) y aplica compresor y limitador (techo −1 dB) solo al archivo que sale; tu edición no cambia.";
   $("expReady").className="exp-ready";
   $("sendBox").className="send-box";
   $("ftpBox").className="ftp-box";
@@ -7272,9 +7345,9 @@ $("expGo").addEventListener("click",function(){
    un limitador de techo -1 dB para que no sature al guardar y
    exportar. Se puede escuchar antes de aplicar y deshacer. */
 var FIN_PRESETS={
-  suave:{label:"Suave",targetDb:-19,partDb:-21,maxAdj:6,thr:-16,ratio:2,knee:24,attack:0.012,release:0.30},
-  radio:{label:"Radio",targetDb:-16.5,partDb:-18.5,maxAdj:12,thr:-20,ratio:3.5,knee:18,attack:0.008,release:0.24},
-  fuerte:{label:"Fuerte",targetDb:-14.5,partDb:-16.5,maxAdj:16,thr:-26,ratio:5,knee:12,attack:0.004,release:0.18}
+  suave:{label:"Suave",targetDb:-19,lufsTarget:-19,partDb:-21,maxAdj:6,thr:-16,ratio:2,knee:24,attack:0.012,release:0.30},
+  radio:{label:"Radio",targetDb:-16.5,lufsTarget:-16,partDb:-18.5,maxAdj:12,thr:-20,ratio:3.5,knee:18,attack:0.008,release:0.24},
+  fuerte:{label:"Fuerte",targetDb:-14.5,lufsTarget:-14,partDb:-16.5,maxAdj:16,thr:-26,ratio:5,knee:12,attack:0.004,release:0.18}
 };
 function fmtDb(v){
   return isFinite(v)?((v>=0?"+":"−")+Math.abs(v).toFixed(1).replace(".",",")+" dB"):"−∞ dB";
@@ -7305,6 +7378,249 @@ function measureRegion(buf,start,end,gainLin){
           peakDb:peak>0?20*Math.log10(peak):-Infinity};
 }
 function measureLevel(buf){ return measureRegion(buf,0,buf.duration,1); }
+
+/* ============================================================
+   Nivelación exacta profesional (Finalizar)
+   Como los niveladores de broadcast (tipo Auphonic / vocal
+   rider): se mide la SONORIDAD percibida momento a momento con
+   ponderación K de la norma BS.1770 (la misma con la que se
+   miden los LUFS en radio y televisión), en ventanas de 400 ms
+   cada 50 ms, y se construye una curva de ganancia suave y con
+   anticipación (lookahead) que lleva cada zona —tu voz, un corte
+   de cartuchera flojo, una declaración pasada de nivel— al
+   mismo nivel exacto, también dentro de una misma pista, donde
+   equilibrar «por partes» no llega. Dos pasadas: la primera
+   iguala las zonas (hasta +30 dB a lo que venga muy bajo y
+   −24 dB a lo que venga muy alto) y la segunda afina el resto.
+   Las pausas no se disparan: una puerta adaptativa distingue la
+   voz del silencio y del ruido de sala, la ganancia se aguanta
+   durante las pausas y solo se mueve justo antes de que entre
+   la zona siguiente (o justo después de que acabe la anterior,
+   si baja), para que el ruido de fondo no se hinche. Después,
+   el compresor y el limitador de la cadena maestra cierran la
+   dinámica y la sonoridad integrada final se deja exacta en el
+   objetivo del preset (Radio: −16 LUFS, techo −1 dB).
+   ============================================================ */
+function percentileOf(values,p){
+  var v=[];
+  for(var i=0;i<values.length;i++)if(isFinite(values[i]))v.push(values[i]);
+  if(!v.length)return -Infinity;
+  v.sort(function(a,b){return a-b;});
+  var idx=clamp(p/100*(v.length-1),0,v.length-1);
+  var lo=Math.floor(idx), hi=Math.min(v.length-1,lo+1);
+  return v[lo]+(v[hi]-v[lo])*(idx-lo);
+}
+/* Sonoridad por ventanas con ponderación K (BS.1770): devuelve
+   los LUFS de cada ventana centrada en su instante. */
+function loudnessFrames(buf,winSec,hopSec){
+  var sr=buf.sampleRate, len=buf.length;
+  /* Coeficientes de los dos filtros K para cualquier frecuencia
+     de muestreo (formulación de De Man; a 48 kHz dan los valores
+     tabulados de la norma) */
+  var K1=Math.tan(Math.PI*1681.974450955533/sr);
+  var Vh=Math.pow(10,3.999843853973347/20), Vb=Math.pow(Vh,0.4996667741545416);
+  var Q1=0.7071752369554196, a01=1+K1/Q1+K1*K1;
+  var sb0=(Vh+Vb*K1/Q1+K1*K1)/a01, sb1=2*(K1*K1-Vh)/a01,
+      sb2=(Vh-Vb*K1/Q1+K1*K1)/a01,
+      sa1=2*(K1*K1-1)/a01, sa2=(1-K1/Q1+K1*K1)/a01;
+  var K2=Math.tan(Math.PI*38.13547087602444/sr), Q2=0.5003270373238773;
+  var a02=1+K2/Q2+K2*K2, ha1=2*(K2*K2-1)/a02, ha2=(1-K2/Q2+K2*K2)/a02;
+  var hop=Math.max(1,Math.round(hopSec*sr));
+  var win=Math.max(1,Math.round(winSec*sr));
+  var n=Math.max(1,Math.ceil(len/hop));
+  var starts=new Int32Array(n), ends=new Int32Array(n), pointSet={};
+  for(var f=0;f<n;f++){
+    var center=f*hop;
+    starts[f]=clamp(center-Math.floor(win/2),0,len);
+    ends[f]=clamp(center+Math.ceil(win/2),starts[f]+1,len);
+    pointSet[starts[f]]=1; pointSet[ends[f]]=1;
+  }
+  /* Solo se guarda la energía acumulada en los bordes de ventana
+     que hacen falta, no muestra a muestra: una crónica larga no
+     dispara la memoria al analizarla */
+  var points=Object.keys(pointSet).map(Number).sort(function(a,b){return a-b;});
+  var pointIndex={};
+  points.forEach(function(p,i){ pointIndex[p]=i; });
+  var cum=new Float64Array(points.length);
+  for(var c=0;c<buf.numberOfChannels;c++){
+    var d=buf.getChannelData(c);
+    var x1=0,x2=0,y1=0,y2=0,u1=0,u2=0,v1=0,v2=0,run=0,pIdx=0;
+    while(pIdx<points.length&&points[pIdx]===0)pIdx++;
+    for(var i=0;i<len;i++){
+      var x=d[i];
+      var y=sb0*x+sb1*x1+sb2*x2-sa1*y1-sa2*y2;
+      x2=x1;x1=x;y2=y1;y1=y;
+      var v=y-2*u1+u2-ha1*v1-ha2*v2;
+      u2=u1;u1=y;v2=v1;v1=v;
+      run+=v*v;
+      while(pIdx<points.length&&points[pIdx]===i+1){
+        cum[pIdx]+=run; pIdx++;
+      }
+    }
+  }
+  var lufs=new Float64Array(n);
+  for(var f2=0;f2<n;f2++){
+    var ms=(cum[pointIndex[ends[f2]]]-cum[pointIndex[starts[f2]]])
+      /(ends[f2]-starts[f2]);
+    lufs[f2]=ms>0?-0.691+10*Math.log10(ms):-Infinity;
+  }
+  return {lufs:lufs,hop:hopSec};
+}
+/* Sonoridad integrada BS.1770 con puerta absoluta y relativa:
+   la cifra LUFS con la que se entrega en broadcast y podcast. */
+function integratedLoudness(buf){
+  var fr=loudnessFrames(buf,0.4,0.1), lufs=fr.lufs;
+  function gatedAvg(thr){
+    var sum=0,n=0;
+    for(var i=0;i<lufs.length;i++)
+      if(lufs[i]>thr){ sum+=Math.pow(10,(lufs[i]+0.691)/10); n++; }
+    return n?sum/n:0;
+  }
+  var z=gatedAvg(-70);
+  if(!z)return -Infinity;
+  var first=-0.691+10*Math.log10(z);
+  z=gatedAvg(Math.max(-70,first-10));
+  return z?-0.691+10*Math.log10(z):-Infinity;
+}
+function medianFilterArr(a,radius){
+  var out=new Float64Array(a.length), tmp=[];
+  for(var i=0;i<a.length;i++){
+    tmp.length=0;
+    for(var j=Math.max(0,i-radius);j<=Math.min(a.length-1,i+radius);j++)
+      if(isFinite(a[j]))tmp.push(a[j]);
+    out[i]=tmp.length?percentileOf(tmp,50):a[i];
+  }
+  return out;
+}
+function gaussianSmoothArr(a,sigma){
+  var r=Math.max(1,Math.round(sigma*3)), kernel=[], sum=0, i, j;
+  for(i=-r;i<=r;i++){ var k=Math.exp(-0.5*(i/sigma)*(i/sigma)); kernel.push(k); sum+=k; }
+  var out=new Float64Array(a.length);
+  for(i=0;i<a.length;i++){
+    var acc=0;
+    for(j=-r;j<=r;j++)
+      acc+=a[clamp(i+j,0,a.length-1)]*kernel[j+r];
+    out[i]=acc/sum;
+  }
+  return out;
+}
+/* Qué ventanas son señal de verdad (voz, un total, música) y
+   cuáles silencio o ruido de sala. Puerta adaptativa sobre el
+   suelo de la grabación, con rescate de las zonas sostenidas
+   muy bajas: un corte que viene 30 dB por debajo de la voz dura
+   segundos y se mueve como la voz, así que cuenta como señal
+   aunque quede bajo la puerta; una pausa larga de ruido de sala
+   es plana y no se rescata, para no hincharla. */
+function levelActiveMask(lufs){
+  var gate=clamp(percentileOf(lufs,2)+12,-57,-42);
+  var active=new Uint8Array(lufs.length), i;
+  for(i=0;i<lufs.length;i++)active[i]=lufs[i]>gate?1:0;
+  var med=medianFilterArr(lufs,10); /* 1 s: rellena los huecos entre palabras */
+  i=0;
+  while(i<lufs.length){
+    if(med[i]>-58&&med[i]<=gate){
+      var j=i;
+      while(j<lufs.length&&med[j]>-58&&med[j]<=gate)j++;
+      if((j-i)*0.05>=2){
+        var zone=Array.prototype.slice.call(lufs,i,j);
+        var zoneMed=percentileOf(zone,50);
+        var variation=percentileOf(zone,85)-percentileOf(zone,15);
+        if((zoneMed>-54&&variation>3)||(zoneMed>-58&&variation>7))
+          for(var k=i;k<j;k++)if(lufs[k]>-58)active[k]=1;
+      }
+      i=j;
+    }else i++;
+  }
+  return {active:active,gate:gate};
+}
+/* Variación de nivel entre zonas: distancia entre los percentiles
+   10 y 90 de la sonoridad de las ventanas con señal. Es la cifra
+   que la nivelación exacta deja en unos pocos dB. */
+function loudnessSpread(buf){
+  var fr=loudnessFrames(buf,0.4,0.05);
+  var mask=levelActiveMask(fr.lufs), vals=[];
+  for(var i=0;i<fr.lufs.length;i++)if(mask.active[i])vals.push(fr.lufs[i]);
+  if(vals.length<4)return null;
+  return percentileOf(vals,90)-percentileOf(vals,10);
+}
+/* Una pasada del nivelador sobre el buffer (lo modifica): curva
+   de ganancia con anticipación hacia el nivel objetivo. */
+function exactLevelPass(buf,targetLufs,maxUpDb,maxDownDb,medRadius,sigma){
+  var fr=loudnessFrames(buf,0.4,0.05), lufs=fr.lufs;
+  var mask=levelActiveMask(lufs), active=mask.active;
+  var idx=[], i;
+  for(i=0;i<lufs.length;i++)if(active[i])idx.push(i);
+  if(!idx.length)return null;
+  var desired=new Float64Array(lufs.length);
+  idx.forEach(function(k){
+    desired[k]=clamp(targetLufs-lufs[k],-maxDownDb,maxUpDb);
+  });
+  /* En las pausas la ganancia se aguanta: si la zona siguiente
+     necesita más nivel, la subida se hace en el último medio
+     segundo antes de que entre; si necesita menos, la bajada se
+     hace en el primer medio segundo tras la zona anterior. Así
+     el ruido de la pausa no se hincha y el cambio queda tapado
+     por el propio corte entre zonas. */
+  var curve=new Float64Array(lufs.length);
+  for(i=0;i<=idx[0];i++)curve[i]=desired[idx[0]];
+  var prev=idx[0];
+  for(var n=1;n<idx.length;n++){
+    var nxt=idx[n];
+    if(nxt>prev+1){
+      var ga=desired[prev], gb=desired[nxt];
+      var ramp=Math.min(nxt-prev,10); /* 0,5 s */
+      var k,u;
+      if(gb>ga){
+        for(k=prev+1;k<nxt-ramp;k++)curve[k]=ga;
+        for(k=Math.max(prev+1,nxt-ramp);k<nxt;k++){
+          u=(k-(nxt-ramp))/ramp; curve[k]=ga+(gb-ga)*u*u*(3-2*u);
+        }
+      }else{
+        for(k=prev+1;k<Math.min(nxt,prev+ramp);k++){
+          u=(k-prev)/ramp; curve[k]=ga+(gb-ga)*u*u*(3-2*u);
+        }
+        for(k=Math.max(prev+1,prev+ramp);k<nxt;k++)curve[k]=gb;
+      }
+    }
+    curve[nxt]=desired[nxt];
+    prev=nxt;
+  }
+  for(i=idx[idx.length-1];i<lufs.length;i++)curve[i]=desired[idx[idx.length-1]];
+  /* Mediana (quita el bombeo entre sílabas) y suavizado gaussiano
+     centrado: la ganancia empieza a moverse antes del cambio de
+     zona (anticipación) y llega ya puesta cuando entra. */
+  curve=gaussianSmoothArr(medianFilterArr(curve,medRadius),sigma);
+  var minGain=Infinity,maxGain=-Infinity;
+  var lin=new Float64Array(curve.length);
+  for(i=0;i<curve.length;i++){
+    lin[i]=dbToGain(curve[i]);
+    if(curve[i]<minGain)minGain=curve[i];
+    if(curve[i]>maxGain)maxGain=curve[i];
+  }
+  var sr=buf.sampleRate, hopSamples=fr.hop*sr;
+  for(var c=0;c<buf.numberOfChannels;c++){
+    var d=buf.getChannelData(c);
+    for(var s=0;s<d.length;s++){
+      var pos=s/hopSamples, f0=Math.floor(pos);
+      var g=f0>=lin.length-1?lin[lin.length-1]
+        :lin[f0]+(lin[f0+1]-lin[f0])*(pos-f0);
+      d[s]*=g;
+    }
+  }
+  return {minGainDb:minGain,maxGainDb:maxGain};
+}
+/* Nivelación exacta completa: dos pasadas hacia el mismo nivel
+   de sonoridad corta (−20 LUFS, con margen de picos para el
+   compresor y el limitador que vienen después). */
+function exactLevelBuffer(buf){
+  var before=loudnessSpread(buf);
+  var p1=exactLevelPass(buf,-20,30,24,6,5);
+  var p2=p1?exactLevelPass(buf,-20,8,8,4,4):null;
+  var after=loudnessSpread(buf);
+  return {beforeSpread:before,afterSpread:after,
+    maxUpDb:Math.max(0,(p1?p1.maxGainDb:0))+Math.max(0,(p2?p2.maxGainDb:0)),
+    maxDownDb:Math.min(0,(p1?p1.minGainDb:0))+Math.min(0,(p2?p2.minGainDb:0))};
+}
 /* Las partes de la crónica en un tramo [a,b]: la voz (o sus partes
    si está dividida en Editar) y la música de la pista 2 si la
    multipista está puesta, con su volumen y fundidos. Los audios
@@ -7366,8 +7682,10 @@ function renderParts(parts,totalDur,ch,sr,useAdj){
 /* Cadena maestra: quita el retumbo grave, comprime la voz, sube el
    nivel medio al objetivo y limita con techo a -1 dB. El pico final
    se comprueba y, si el limitador deja pasar algo, se recorta el
-   conjunto a -1 dB exactos: nunca satura al exportar. */
-function masterChain(buf,preset){
+   conjunto a -1 dB exactos: nunca satura al exportar. Con la
+   nivelación exacta, el objetivo es la sonoridad integrada LUFS
+   del preset y se afina al final para dejarla exacta. */
+function masterChain(buf,preset,exact){
   var sr=buf.sampleRate, ch=buf.numberOfChannels;
   var oc=new OfflineAudioContext(ch,buf.length,sr);
   var src=oc.createBufferSource(); src.buffer=buf;
@@ -7380,8 +7698,14 @@ function masterChain(buf,preset){
   src.connect(hp); hp.connect(comp); comp.connect(oc.destination);
   src.start();
   return oc.startRendering().then(function(comped){
-    var m=measureLevel(comped);
-    var makeup=isFinite(m.rmsDb)?clamp(preset.targetDb-m.rmsDb,-6,18):0;
+    var makeup;
+    if(exact){
+      var lufs=integratedLoudness(comped);
+      makeup=isFinite(lufs)?clamp(preset.lufsTarget-lufs,-8,20):0;
+    }else{
+      var m=measureLevel(comped);
+      makeup=isFinite(m.rmsDb)?clamp(preset.targetDb-m.rmsDb,-6,18):0;
+    }
     var oc2=new OfflineAudioContext(ch,buf.length,sr);
     var s2=oc2.createBufferSource(); s2.buffer=comped;
     var g=oc2.createGain(); g.gain.value=dbToGain(makeup);
@@ -7398,6 +7722,27 @@ function masterChain(buf,preset){
           var d=limited.getChannelData(c);
           for(var i=0;i<d.length;i++)d[i]*=k;
         }
+        peak=ceil;
+      }
+      if(exact){
+        /* Afinado final: si el limitador ha dejado la sonoridad
+           integrada por debajo del objetivo y hay margen de pico,
+           se sube lo justo; si quedó por encima, se baja. La
+           crónica sale al LUFS exacto del preset, sin pasar el
+           techo de −1 dB. */
+        var lufs=integratedLoudness(limited);
+        if(isFinite(lufs)){
+          var diff=preset.lufsTarget-lufs;
+          var headroomDb=peak>0?20*Math.log10(ceil/peak):0;
+          var trimDb=diff>0?Math.min(diff,headroomDb):Math.max(diff,-3);
+          if(Math.abs(trimDb)>0.05){
+            var g2=dbToGain(trimDb);
+            for(var c2=0;c2<limited.numberOfChannels;c2++){
+              var d2=limited.getChannelData(c2);
+              for(var i2=0;i2<d2.length;i2++)d2[i2]*=g2;
+            }
+          }
+        }
       }
       return limited;
     });
@@ -7406,20 +7751,37 @@ function masterChain(buf,preset){
 /* Finaliza unas partes: equilibra cada parte de la voz hacia el
    nivel objetivo y pasa la mezcla por la cadena maestra. La música
    de la pista 2 no se equilibra: manda su nivel y su duck, tal
-   como los has dejado. Devuelve el audio y las cifras de
-   antes/después para enseñarlas. */
-function finalizeCore(parts,totalDur,presetKey){
+   como los has dejado. Con la nivelación exacta (opts.exact, por
+   defecto sí) además se nivela la sonoridad momento a momento
+   dentro de la pista de voz —un corte flojo o pasado dentro de la
+   misma pista queda al mismo nivel que tu voz— y la sonoridad
+   final se deja en el LUFS exacto del preset. Devuelve el audio
+   y las cifras de antes/después para enseñarlas. */
+function finalizeCore(parts,totalDur,presetKey,opts){
   var preset=FIN_PRESETS[presetKey]||FIN_PRESETS.radio;
+  var exact=!opts||opts.exact!==false;
   var ch=1, sr=44100;
   parts.forEach(function(p){
     ch=Math.max(ch,Math.min(2,p.buffer.numberOfChannels));
     sr=p.buffer.sampleRate;
   });
+  var voiceParts=parts.filter(function(p){ return p.track!==2; });
+  var musicParts=parts.filter(function(p){ return p.track===2; });
   var adjustments=[];
   parts.forEach(function(p){
     var m=measureRegion(p.buffer,p.trimStart,p.trimEnd,dbToGain(p.gainDb));
     var target=preset.partDb, adj=0;
-    if(p.track!==2&&isFinite(m.rmsDb)&&parts.length>1){
+    if(exact){
+      /* Entre audios de voz separados, corrección amplia: un corte
+         que venga muchísimo más bajo o más alto se acerca ya aquí
+         y el nivelador exacto termina de igualarlo. Con una sola
+         parte de voz no se toca su nivel frente a la música: de
+         eso se encarga el nivelador y la cadena maestra. */
+      if(p.track!==2&&isFinite(m.rmsDb)&&voiceParts.length>1){
+        adj=clamp(target-m.rmsDb,-28,28);
+        if(m.rmsDb<-60)adj=clamp(adj,-4,4); /* casi silencio: no disparar el ruido */
+      }
+    }else if(p.track!==2&&isFinite(m.rmsDb)&&parts.length>1){
       adj=clamp(target-m.rmsDb,-preset.maxAdj,preset.maxAdj);
       if(m.rmsDb<-45)adj=Math.min(adj,4); /* casi silencio: no disparar el ruido */
     }
@@ -7428,11 +7790,39 @@ function finalizeCore(parts,totalDur,presetKey){
   });
   return renderParts(parts,totalDur,ch,sr,false).then(function(plain){
     var before=measureLevel(plain);
-    var anyAdj=parts.some(function(p){ return Math.abs(p.adjDb)>0.05; });
-    var mixP=anyAdj?renderParts(parts,totalDur,ch,sr,true):Promise.resolve(plain);
+    var beforeLufs=integratedLoudness(plain);
+    var levelInfo=null;
+    var mixP;
+    if(exact&&voiceParts.length&&musicParts.length){
+      /* La voz se nivela exacta por separado y la música se suma
+         después con su nivel y su duck intactos: el nivelador no
+         bombea la música en las pausas ni deshace el duck. */
+      mixP=Promise.all([
+        renderParts(voiceParts,totalDur,ch,sr,true),
+        renderParts(musicParts,totalDur,ch,sr,true)
+      ]).then(function(renders){
+        var voice=renders[0], music=renders[1];
+        levelInfo=exactLevelBuffer(voice);
+        var len=Math.min(voice.length,music.length);
+        for(var c=0;c<voice.numberOfChannels;c++){
+          var dv=voice.getChannelData(c), dm=music.getChannelData(c);
+          for(var i=0;i<len;i++)dv[i]+=dm[i];
+        }
+        return voice;
+      });
+    }else{
+      var anyAdj=parts.some(function(p){ return Math.abs(p.adjDb)>0.05; });
+      mixP=(anyAdj?renderParts(parts,totalDur,ch,sr,true):Promise.resolve(plain))
+        .then(function(mixed){
+          if(exact)levelInfo=exactLevelBuffer(mixed);
+          return mixed;
+        });
+    }
     return mixP.then(function(mixed){
-      return masterChain(mixed,preset).then(function(out){
+      return masterChain(mixed,preset,exact).then(function(out){
         return {buffer:out,before:before,after:measureLevel(out),
+                beforeLufs:beforeLufs,afterLufs:integratedLoudness(out),
+                exact:exact,levelInfo:levelInfo,
                 adjustments:adjustments,preset:presetKey};
       });
     });
@@ -7490,6 +7880,13 @@ function finPreset(){
   var r=document.querySelector("input[name=finPreset]:checked");
   return r?r.value:"radio";
 }
+function finExactOn(){ return $("finExact").checked; }
+function fmtLufs(v){
+  return isFinite(v)?String(v.toFixed(1)).replace(".",",").replace("-","−")+" LUFS":"−∞ LUFS";
+}
+function fmtSpreadDb(v){
+  return v==null||!isFinite(v)?"—":"±"+String((v/2).toFixed(1)).replace(".",",")+" dB";
+}
 function openFinalize(){
   if(S.recording||S.recRequesting){
     toast("Estás grabando: detén la grabación antes de finalizar",true);
@@ -7507,7 +7904,9 @@ function openFinalize(){
     +(anySolo()?" · aunque tengas SOLO en una pista, entran las dos":"")
     +(clipsOn(2).length&&!S.multipista?" · multipista desactivada: la música no entra":"")
     +(clipsOn(2).length&&S.multipista?" · la música conserva su nivel y su duck":"");
-  $("finInfo").innerHTML="Toca <b>Escuchar resultado</b> para oír cómo quedará antes de aplicar nada.";
+  $("finInfo").innerHTML=finExactOn()
+    ? "Con la <b>nivelación exacta</b> marcada, toda la crónica quedará <b>al mismo nivel</b> aunque un corte venga mucho más bajo o más alto que tu voz. Toca <b>Escuchar resultado</b> para oírlo antes de aplicar nada."
+    : "Toca <b>Escuchar resultado</b> para oír cómo quedará antes de aplicar nada.";
   $("finApply").hidden=false;
   $("finUndo").hidden=true;
   $("finExport").hidden=true;
@@ -7520,9 +7919,10 @@ function closeFinalize(){
   $("finBackdrop").className="backdrop";
 }
 function finRender(){
-  var preset=finPreset();
-  if(finCache&&finCache.preset===preset)return Promise.resolve(finCache);
-  return finalizeCore(collectParts(0,mixTotal(),null),mixTotal(),preset)
+  var preset=finPreset(), exact=finExactOn();
+  if(finCache&&finCache.preset===preset&&finCache.exact===exact)
+    return Promise.resolve(finCache);
+  return finalizeCore(collectParts(0,mixTotal(),null),mixTotal(),preset,{exact:exact})
     .then(function(r){ finCache=r; return r; });
 }
 function finShowInfo(r,applied){
@@ -7530,10 +7930,22 @@ function finShowInfo(r,applied){
   var adjTxt=adj.length
     ? adj.map(function(a){ return escHtml(a.name)+" "+fmtDb(a.adjDb); }).join(" · ")
     : "las partes ya estaban equilibradas";
-  $("finInfo").innerHTML=(applied?"<b>Crónica finalizada.</b> ":"<b>Así quedará:</b> ")
-    +"nivel medio "+fmtDb(r.before.rmsDb)+" → <b>"+fmtDb(r.after.rmsDb)+"</b>"
-    +" · pico "+fmtDb(r.before.peakDb)+" → <b>"+fmtDb(r.after.peakDb)+"</b> (techo −1 dB)."
-    +"<br>Equilibrio de partes: "+adjTxt+".";
+  var html=(applied?"<b>Crónica finalizada.</b> ":"<b>Así quedará:</b> ")
+    +"sonoridad "+fmtLufs(r.beforeLufs)+" → <b>"+fmtLufs(r.afterLufs)+"</b>"
+    +" · pico "+fmtDb(r.before.peakDb)+" → <b>"+fmtDb(r.after.peakDb)+"</b> (techo −1 dB).";
+  if(r.exact&&r.levelInfo){
+    var li=r.levelInfo;
+    html+="<br><b>Nivelación exacta:</b> variación de nivel entre zonas "
+      +fmtSpreadDb(li.beforeSpread)+" → <b>"+fmtSpreadDb(li.afterSpread)+"</b>"
+      +(li.maxUpDb>0.5||li.maxDownDb<-0.5
+        ? " · corrección máxima "+fmtDb(li.maxUpDb)+" / "+fmtDb(li.maxDownDb)
+        : "")
+      +". Toda la crónica al mismo nivel, sin saltos entre la voz y los cortes.";
+    if(adj.length)html+="<br>Equilibrio de partes: "+adjTxt+".";
+  }else{
+    html+="<br>Equilibrio de partes: "+adjTxt+".";
+  }
+  $("finInfo").innerHTML=html;
 }
 function setFinBusy(busy){
   $("finApply").disabled=busy;
@@ -7548,16 +7960,20 @@ function syncFinPreviewBtn(){
 setInterval(function(){
   if($("finBackdrop").className.indexOf("show")>=0)syncFinPreviewBtn();
 },400);
+function finOptionChanged(){
+  finCache=null;
+  if(S.playing&&S.preview)stopSource();
+  if(!finApplied)
+    $("finInfo").innerHTML=(finExactOn()
+        ? "<b>Nivelación exacta</b> e intensidad <b>"+FIN_PRESETS[finPreset()].label+"</b>"
+        : "Intensidad <b>"+FIN_PRESETS[finPreset()].label+"</b>")
+      +": toca <b>Escuchar resultado</b> para oír cómo quedará.";
+  syncFinPreviewBtn();
+}
 document.querySelectorAll("input[name=finPreset]").forEach(function(r){
-  r.addEventListener("change",function(){
-    finCache=null;
-    if(S.playing&&S.preview)stopSource();
-    if(!finApplied)
-      $("finInfo").innerHTML="Intensidad <b>"+FIN_PRESETS[finPreset()].label
-        +"</b>: toca <b>Escuchar resultado</b> para oír cómo quedará.";
-    syncFinPreviewBtn();
-  });
+  r.addEventListener("change",finOptionChanged);
 });
+$("finExact").addEventListener("change",finOptionChanged);
 $("finPreview").addEventListener("click",function(){
   if(S.playing&&S.preview){ stopSource(); syncFinPreviewBtn(); return; }
   if(finBusy)return;
@@ -7591,7 +8007,9 @@ $("finApply").addEventListener("click",function(){
     $("finUndo").hidden=false;
     $("finExport").hidden=false;
     $("finCancel").textContent="Cerrar";
-    toast("Crónica finalizada: niveles equilibrados, compresor y limitador aplicados · lista para exportar");
+    toast(r.exact
+      ? "Crónica finalizada con nivelación exacta: todo al mismo nivel ("+fmtLufs(r.afterLufs)+"), compresor y limitador aplicados · lista para exportar"
+      : "Crónica finalizada: niveles equilibrados, compresor y limitador aplicados · lista para exportar");
   }).catch(function(){
     finBusy=false; setFinBusy(false);
     toast("No se pudo finalizar la crónica",true);
