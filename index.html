@@ -1547,6 +1547,118 @@
     .mix-zoom .btn{min-height:48px;padding:0 10px}
   }
   @media (prefers-reduced-motion:reduce){ .lane{transition:none} }
+
+  /* ============================================================
+     Grabación a pantalla completa: al abrir REC desaparece toda
+     la edición y solo queda lo de grabar, en grande — vúmetro,
+     ganancia, blancos, REC/detener y, debajo del REC, las tres
+     cartucheras con su volumen independiente cada una. Al
+     detener se vuelve automáticamente a la pantalla de edición.
+     ============================================================ */
+  body.rec-open{overflow:hidden}
+  .recbar.show{
+    position:fixed;inset:0;left:0;right:0;top:0;bottom:0;transform:none;
+    width:auto;max-width:none;height:100dvh;max-height:none;
+    display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;
+    gap:12px;overflow-y:auto;border:0;border-radius:0;z-index:180;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 16px
+      calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:radial-gradient(120% 60% at 50% 0%,#2a161c 0%,#160e13 55%,#0d0a10 100%);
+  }
+  .recbar.show>*{width:min(800px,100%);margin-left:auto;margin-right:auto;flex:none}
+  .recbar.show .rec-head .dot{width:16px;height:16px}
+  .recbar.show .rec-head .rec-title{font-size:21px}
+  .recbar.show .rec-head .rec-hint{font-size:13px}
+  .recbar.show .rec-head .rtime{font-size:36px}
+  .recbar.show .vu-wrap{padding:14px 16px 10px;border-radius:16px}
+  .recbar.show .vu-segs{height:clamp(46px,8.5dvh,78px)}
+  .recbar.show .vu-db{font-size:24px}
+  .recbar.show .vu-lbl{font-size:12px}
+  .recbar.show .vu-state{font-size:13.5px}
+  .recbar.show .rec-gain{gap:12px}
+  .recbar.show .g-step{width:56px;height:56px}
+  .recbar.show .rec-gain input[type=range]{min-height:56px;height:56px}
+  .recbar.show .rec-gain output{font-size:19px;min-width:76px}
+  .recbar.show .rec-trim{min-height:56px;font-size:14.5px;padding:11px 14px}
+  .recbar.show .rec-btns{gap:10px}
+  .recbar.show .rec-btns .btn{min-height:68px;font-size:17px;border-radius:15px}
+  .recbar.show .rec-btns .rec-start{font-size:16.5px}
+  .recbar.show .rec-btns .btn.danger{flex:0 1 30%}
+  /* Cartucheras debajo del REC, pegadas a la parte baja si sobra alto */
+  .recbar.show .cart-box{margin-top:auto;padding-top:12px}
+  .recbar.show .cart-head b{font-size:17px}
+  .recbar.show .cart-head small{font-size:12.5px}
+  .recbar.show .cart-row{gap:10px}
+  .recbar.show .cart-main{min-height:clamp(118px,17dvh,176px);border-radius:15px;padding:10px}
+  .recbar.show .cart-name{font-size:15px;min-height:36px}
+  .recbar.show .cart-meta{font-size:12px}
+  .recbar.show .cart-actions button{min-height:40px;font-size:13px}
+  .recbar.show .cart-note{font-size:12.5px}
+  /* Volumen independiente de cada cartuchera, bajo su cartucho */
+  .cart-vol{
+    display:flex;align-items:center;gap:5px;margin-top:7px;padding:4px 7px;
+    background:#0c1219;border:1px solid var(--line2);border-radius:10px;
+  }
+  .cart.cart-empty .cart-vol{display:none}
+  .cart-vol .vol-lbl{font-size:9.5px;font-weight:900;letter-spacing:.6px;color:var(--cart)}
+  .cart-vol input[type=range]{
+    flex:1;min-width:0;accent-color:var(--cart);min-height:38px;height:38px;margin:0;
+  }
+  .cart-vol output{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;
+    color:var(--txt);min-width:46px;text-align:right;white-space:nowrap;
+  }
+  /* Los avisos se leen arriba, sin tapar las cartucheras */
+  body.rec-open .toast{
+    top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;
+    transform:translate(-50%,-16px);
+  }
+  body.rec-open .toast.show{transform:translate(-50%,0)}
+  /* En el móvil, la fila de ganancia deja el hueco al deslizador:
+     queda el icono del micrófono y el valor en dB */
+  @media (max-width:520px){
+    .recbar.show .rec-gain{gap:9px}
+    .recbar.show .rec-gain .g-lbl{font-size:0;gap:0}
+    .recbar.show .rec-gain .g-lbl .ic{width:24px;height:24px}
+    .recbar.show .g-step{width:50px;height:54px}
+    .recbar.show .rec-gain output{min-width:62px;font-size:17px}
+  }
+  /* Pantallas bajas en vertical: todo a la vista sin desplazar */
+  @media (orientation:portrait) and (max-height:720px){
+    .recbar.show{gap:9px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+    .recbar.show .rec-head .rtime{font-size:30px}
+    .recbar.show .vu-segs{height:38px}
+    .recbar.show .g-step{width:48px;height:48px}
+    .recbar.show .rec-gain input[type=range]{min-height:48px;height:48px}
+    .recbar.show .rec-trim small{display:none}
+    .recbar.show .rec-btns .btn{min-height:58px}
+    .recbar.show .cart-main{min-height:100px}
+    .recbar.show .cart-note{display:none}
+  }
+  /* Horizontal: vúmetro y REC a la izquierda, cartucheras a la derecha */
+  @media (orientation:landscape) and (max-height:560px){
+    .recbar.show{
+      display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+      grid-template-areas:"head head" "vu cart" "gain cart" "trim cart" "btns cart";
+      align-content:start;gap:8px 16px;
+      padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .recbar.show>*{width:auto;margin-left:0;margin-right:0}
+    .recbar.show .rec-head{grid-area:head}
+    .recbar.show .vu-wrap{grid-area:vu}
+    .recbar.show .rec-gain{grid-area:gain}
+    .recbar.show .rec-trim{grid-area:trim}
+    .recbar.show .rec-btns{grid-area:btns}
+    .recbar.show .cart-box{grid-area:cart;margin-top:0;padding-top:2px;border-top:0}
+    .recbar.show .rec-head .rtime{font-size:28px}
+    .recbar.show .vu-segs{height:40px}
+    .recbar.show .g-step{width:46px;height:46px}
+    .recbar.show .rec-gain input[type=range]{min-height:46px;height:46px}
+    .recbar.show .rec-trim small,.recbar.show .cart-note{display:none}
+    .recbar.show .rec-btns .btn{min-height:54px}
+    .recbar.show .cart-main{min-height:104px}
+    .cart-vol input[type=range]{min-height:32px;height:32px}
+  }
 </style>
 </head>
 <body>
@@ -2149,8 +2261,8 @@
       <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Multipista</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles de la pista de voz. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —entra <b>siempre en la misma pista del micrófono</b>, que se separa justo ahí, y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
       <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo la música a la vez. Todo se puede deshacer.</p>
       <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
-      <p><b>Cartucheras:</b> abajo del panel de grabación tienes <b>tres cartucheras</b>, como los cartuchos de una mesa de radio. Antes de grabar, toca una vacía y <b>enlázale un audio</b> (un total, una declaración, una sintonía): se ve su nombre y su duración, tocándola la escuchas para comprobarla, y con <b>Cambiar</b> o <b>Quitar</b> la dejas como quieras; quedan enlazadas mientras no cierres la página. Al grabar, <b>toca una cartuchera y su audio suena y queda montado en la crónica en ese mismo punto</b>, mezclado con tu voz: puedes hablar encima o callar y dejar que entre el total. La que suena se ve encendida, con su barra de progreso y el tiempo que queda; <b>tocándola otra vez se para</b> y solo entra lo que sonó, y si detienes la grabación con una sonando, se corta ahí. Al parar, todo queda junto en la pista de voz: se escucha, se <b>Finaliza</b> y se <b>exporta</b> con la crónica, y con <b>Deshacer</b> retiras la toma entera si no te gusta. Ojo: <b>usa auriculares</b> al lanzarlas, porque si suenan por el altavoz del móvil el micrófono también las recogerá y se oirán dobles.</p>
-      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre el panel de grabación: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener va siempre a la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
+      <p><b>Cartucheras:</b> en la pantalla de grabación —a pantalla completa, sin la edición detrás—, debajo del botón REC, tienes <b>tres cartucheras</b>, como los cartuchos de una mesa de radio. Antes de grabar, toca una vacía y <b>enlázale un audio</b> (un total, una declaración, una sintonía): se ve su nombre y su duración, tocándola la escuchas para comprobarla, y con <b>Cambiar</b> o <b>Quitar</b> la dejas como quieras; quedan enlazadas mientras no cierres la página. Al grabar, <b>toca una cartuchera y su audio suena y queda montado en la crónica en ese mismo punto</b>, mezclado con tu voz: puedes hablar encima o callar y dejar que entre el total. Cada cartuchera tiene su <b>volumen independiente</b> (VOL, de −24 a +6 dB) debajo de su cartucho, ajustable también mientras suena, y su nivel se ve en el <b>vúmetro</b> sumado a tu voz: así ves la mezcla que quedará en la crónica. La que suena se ve encendida, con su barra de progreso y el tiempo que queda; <b>tocándola otra vez se para</b> y solo entra lo que sonó, y si detienes la grabación con una sonando, se corta ahí. Al parar, todo queda junto en la pista de voz: se escucha, se <b>Finaliza</b> y se <b>exporta</b> con la crónica, y con <b>Deshacer</b> retiras la toma entera si no te gusta. Ojo: <b>usa auriculares</b> al lanzarlas, porque si suenan por el altavoz del móvil el micrófono también las recogerá y se oirán dobles.</p>
+      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre la pantalla de grabación a pantalla completa, sin barras de edición detrás: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener vuelves automáticamente a la pantalla de edición con la toma montada, siempre en la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
       <table class="keys" id="keysTable"></table>
     </div>
     <footer><button class="btn primary" id="helpOk">Entendido</button></footer>
@@ -2199,9 +2311,9 @@
     <span class="rec-hint" id="recHint">Habla cerca del micrófono</span>
     <span class="rtime" id="recTime">00:00</span>
   </div>
-  <div class="vu-wrap" id="vuWrap" title="Vúmetro del micrófono. Toca para apagar el aviso de saturación (CLIP).">
+  <div class="vu-wrap" id="vuWrap" title="Vúmetro de la mezcla: tu voz y las cartucheras que lances. Toca para apagar el aviso de saturación (CLIP).">
     <div class="vu-top">
-      <span class="vu-lbl">NIVEL MIC</span>
+      <span class="vu-lbl" id="vuLbl">NIVEL MIC</span>
       <span class="vu-db" id="vuDb">−∞ dB</span>
       <span class="vu-state" id="vuState">Esperando señal…</span>
       <span class="vu-clip" id="vuClip"><i></i>CLIP</span>
@@ -2246,6 +2358,11 @@
           <button class="cart-change" type="button">Cambiar</button>
           <button class="cart-remove" type="button">Quitar</button>
         </div>
+        <div class="cart-vol">
+          <span class="vol-lbl">VOL</span>
+          <input class="cart-vol-input" type="range" min="-24" max="6" step="1" value="0" aria-label="Volumen de la cartuchera 1 en decibelios">
+          <output class="cart-vol-out">0 dB</output>
+        </div>
       </div>
       <div class="cart c2 cart-empty" data-cart="1">
         <button class="cart-main" type="button" aria-label="Cartuchera 2: enlazar un audio">
@@ -2257,6 +2374,11 @@
         <div class="cart-actions">
           <button class="cart-change" type="button">Cambiar</button>
           <button class="cart-remove" type="button">Quitar</button>
+        </div>
+        <div class="cart-vol">
+          <span class="vol-lbl">VOL</span>
+          <input class="cart-vol-input" type="range" min="-24" max="6" step="1" value="0" aria-label="Volumen de la cartuchera 2 en decibelios">
+          <output class="cart-vol-out">0 dB</output>
         </div>
       </div>
       <div class="cart c3 cart-empty" data-cart="2">
@@ -2270,9 +2392,14 @@
           <button class="cart-change" type="button">Cambiar</button>
           <button class="cart-remove" type="button">Quitar</button>
         </div>
+        <div class="cart-vol">
+          <span class="vol-lbl">VOL</span>
+          <input class="cart-vol-input" type="range" min="-24" max="6" step="1" value="0" aria-label="Volumen de la cartuchera 3 en decibelios">
+          <output class="cart-vol-out">0 dB</output>
+        </div>
       </div>
     </div>
-    <p class="cart-note">Grabando, toca una cartuchera y su audio <b>queda montado en ese punto de la crónica</b>; tócala otra vez para pararla. <b>Usa auriculares</b>: si suena por el altavoz, el micrófono también lo recogerá.</p>
+    <p class="cart-note">Grabando, toca una cartuchera y su audio <b>queda montado en ese punto de la crónica</b>; tócala otra vez para pararla. Su nivel se ve en el vúmetro junto a tu voz y cada una tiene su propio volumen (<b>VOL</b>), ajustable también mientras suena. <b>Usa auriculares</b>: si suena por el altavoz, el micrófono también lo recogerá.</p>
   </div>
 </div>
 
@@ -3417,17 +3544,22 @@ function drawVu(){
     ? vuPeak.toFixed(1).replace(".",",").replace("-","−")+" dB" : "−∞ dB";
   dbEl.className="vu-db"+(vuPeak>=-1?" clip":vuPeak>=-6?" hot":"");
   $("vuClip").className="vu-clip"+(vuClip?" on":"");
-  if(!S.recording&&!S.recRequesting){
+  var cartOn=(typeof carts!=="undefined")&&carts.some(function(c){return c.playing;});
+  if(!S.recording&&!S.recRequesting&&cartOn){
+    st.textContent="Cartuchera sonando: ese nivel entrará en la crónica"; st.className="vu-state good";
+  } else if(!S.recording&&!S.recRequesting){
     st.textContent="Esperando señal…"; st.className="vu-state";
   } else if(!S.recording){
     st.textContent="Ajusta la ganancia: el vúmetro se moverá al grabar";
     st.className="vu-state";
   } else if(vuPeak>=-1){
-    st.textContent="¡Saturando! Baja la ganancia"; st.className="vu-state high";
+    st.textContent=cartOn?"¡Saturando! Baja la ganancia o el VOL de la cartuchera":"¡Saturando! Baja la ganancia";
+    st.className="vu-state high";
   } else if(vuPeak>=-6){
     st.textContent="Nivel alto: cuidado con los gritos"; st.className="vu-state low";
   } else if(vuPeak>=-24){
-    st.textContent="Buen nivel"; st.className="vu-state good";
+    st.textContent=cartOn?"Buen nivel · voz + cartuchera en la crónica":"Buen nivel";
+    st.className="vu-state good";
   } else {
     st.textContent="Nivel bajo: sube la ganancia o acércate"; st.className="vu-state low";
   }
@@ -3455,9 +3587,9 @@ $("vuWrap").addEventListener("click",function(){
    Al detener la grabación, lo lanzado ya forma parte de la crónica:
    se escucha, se finaliza y se exporta junto con la voz. */
 var carts=[
-  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1},
-  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1},
-  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1}
+  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1,volDb:0},
+  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1,volDb:0},
+  {name:"",buffer:null,source:null,gain:null,playing:false,preview:false,startedAt:0,recEvent:null,lastRemain:-1,volDb:0}
 ];
 var cartPendingIndex=null, cartRaf=0;
 function fmtClock(sec){
@@ -3469,6 +3601,7 @@ function cartEls(i){
   return {box:box,main:box.querySelector(".cart-main"),
     name:box.querySelector(".cart-name"),meta:box.querySelector(".cart-meta"),
     bar:box.querySelector(".cart-progress i"),
+    vol:box.querySelector(".cart-vol-input"),volOut:box.querySelector(".cart-vol-out"),
     change:box.querySelector(".cart-change"),remove:box.querySelector(".cart-remove")};
 }
 function cartMetaText(i){
@@ -3512,7 +3645,46 @@ function syncCarts(){
         : "Cartuchera "+(i+1)+": enlazar un audio");
     el.change.setAttribute("aria-label","Cambiar el audio de la cartuchera "+(i+1));
     el.remove.setAttribute("aria-label","Quitar el audio de la cartuchera "+(i+1));
+    if(document.activeElement!==el.vol) el.vol.value=cart.volDb;
+    el.volOut.textContent=fmtVolDb(cart.volDb);
   });
+  /* La etiqueta del vúmetro dice qué mezcla estás viendo */
+  var anyCart=carts.some(function(c){return c.playing;});
+  $("vuLbl").textContent=S.recording
+    ? (anyCart?"NIVEL MIC + CARTUCHERA":"NIVEL MIC")
+    : (anyCart?"NIVEL CARTUCHERA":"NIVEL MIC");
+}
+function fmtVolDb(db){
+  return (db>0?"+":"")+String(db).replace("-","−")+" dB";
+}
+/* Volumen independiente de cada cartuchera: actúa en directo sobre
+   lo que suena (escucha previa o lanzamiento) y, si está lanzada en
+   la grabación, el movimiento queda apuntado en el evento para que
+   la mezcla montada en la crónica suene igual que lo que oíste. */
+function setCartVolume(i,db){
+  var cart=carts[i];
+  cart.volDb=clamp(Math.round(db)||0,-24,6);
+  var el=cartEls(i);
+  el.volOut.textContent=fmtVolDb(cart.volDb);
+  if(cart.gain&&S.ctx)
+    cart.gain.gain.setTargetAtTime(dbToGain(cart.volDb),S.ctx.currentTime,0.03);
+  if(cart.recEvent&&S.ctx){
+    var t=Math.max(0,S.ctx.currentTime-cart.startedAt);
+    var pts=cart.recEvent.gainPoints, last=pts[pts.length-1];
+    if(last&&t-last.t<0.05) last.db=cart.volDb;
+    else pts.push({t:t,db:cart.volDb});
+  }
+}
+/* Analizador propio de las cartucheras para la escucha previa:
+   durante la grabación se conectan además al analizador del
+   micrófono, y el vúmetro enseña la mezcla voz + cartucheras. */
+var cartAn=null, lastCartVu=0;
+function ensureCartAnalyser(){
+  if(!S.ctx)return null;
+  if(!cartAn||cartAn.context!==S.ctx){
+    cartAn=S.ctx.createAnalyser(); cartAn.fftSize=1024;
+  }
+  return cartAn;
 }
 function cartTick(){
   var any=false;
@@ -3528,6 +3700,18 @@ function cartTick(){
       el.meta.textContent=cartMetaText(i);
     }
   });
+  /* En escucha previa (sin grabar) el vúmetro sigue a la cartuchera */
+  if(any&&!S.recording&&cartAn){
+    var nowMs=performance.now();
+    if(nowMs-lastCartVu>90){
+      lastCartVu=nowMs;
+      var arr=new Float32Array(cartAn.fftSize);
+      cartAn.getFloatTimeDomainData(arr);
+      var peak=0;
+      for(var k=0;k<arr.length;k++)peak=Math.max(peak,Math.abs(arr[k]));
+      vuUpdate(peak);
+    }
+  }
   cartRaf=any?requestAnimationFrame(cartTick):0;
 }
 function startCartTick(){ if(!cartRaf)cartRaf=requestAnimationFrame(cartTick); }
@@ -3557,6 +3741,7 @@ function finishCart(i,natural){
     }catch(e){ try{src.stop();}catch(e2){} }
   }
   syncCarts();
+  if(!S.recording&&!carts.some(function(c){return c.playing;})) vuReset();
 }
 function stopAllCarts(){
   for(var i=0;i<carts.length;i++)finishCart(i,false);
@@ -3590,19 +3775,26 @@ function launchCart(i){
     stopAllCarts();
   }
   var src=S.ctx.createBufferSource(); src.buffer=cart.buffer;
-  var gain=S.ctx.createGain(); gain.gain.value=1;
+  var gain=S.ctx.createGain(); gain.gain.value=dbToGain(cart.volDb);
   src.connect(gain);
   /* Nivel real del archivo, sin la subida de «altavoz fuerte»: lo
      que oyes al lanzarla es lo que quedará montado. Solo pasa por
      el limitador de escucha para que no sature el altavoz. */
   gain.connect(S.limiter||S.ctx.destination);
+  /* Al vúmetro: en escucha previa a su analizador; grabando, también
+     al del micrófono, para ver la mezcla voz + cartuchera tal como
+     quedará montada en la crónica. */
+  var anCart=ensureCartAnalyser();
+  if(anCart)gain.connect(anCart);
+  if(S.recording&&S.recording.analyser)gain.connect(S.recording.analyser);
   var startAt=S.ctx.currentTime+0.03;
   cart.source=src;cart.gain=gain;cart.playing=true;
   cart.preview=!S.recording;cart.startedAt=startAt;cart.lastRemain=-1;
   if(S.recording){
     var ev={index:i,name:cart.name,buffer:cart.buffer,
       offset:Math.max(0,startAt-(S.recording.startedAtCtx||startAt)),
-      duration:cart.buffer.duration,stoppedEarly:false};
+      duration:cart.buffer.duration,stoppedEarly:false,
+      volDb:cart.volDb,gainPoints:[{t:0,db:cart.volDb}]};
     S.recording.cartEvents.push(ev);
     cart.recEvent=ev;
   }
@@ -3622,6 +3814,7 @@ function launchCart(i){
 carts.forEach(function(cart,i){
   var el=cartEls(i);
   el.main.addEventListener("click",function(){ launchCart(i); });
+  el.vol.addEventListener("input",function(){ setCartVolume(i,parseFloat(el.vol.value)); });
   el.change.addEventListener("click",function(){ assignCart(i); });
   el.remove.addEventListener("click",function(){
     if(S.recording||S.recRequesting)return;
@@ -3669,14 +3862,25 @@ function mixCartsIntoRecording(buf,events){
     var fadeIn=Math.min(Math.round(0.003*sr),len);
     var fadeOut=ev.stoppedEarly||start+len>=buf.length
       ? Math.min(Math.round(0.04*sr),len) : Math.min(Math.round(0.003*sr),len);
+    /* Ganancia por muestra: el volumen de la cartuchera y cualquier
+       ajuste hecho mientras sonaba, interpolado entre puntos. */
+    var pts=(ev.gainPoints&&ev.gainPoints.length)
+      ? ev.gainPoints : [{t:0,db:ev.volDb||0}];
+    var gainArr=new Float32Array(len), pi=0;
+    for(var j=0;j<len;j++){
+      var t=j/sr;
+      while(pi<pts.length-1&&pts[pi+1].t<=t)pi++;
+      var db=pts[pi].db;
+      if(pi<pts.length-1&&pts[pi+1].t>pts[pi].t)
+        db+=(pts[pi+1].db-db)*clamp((t-pts[pi].t)/(pts[pi+1].t-pts[pi].t),0,1);
+      var g=dbToGain(db);
+      if(j<fadeIn)g*=j/fadeIn;
+      if(j>=len-fadeOut)g*=Math.min(1,(len-j)/fadeOut);
+      gainArr[j]=g;
+    }
     for(var c=0;c<2;c++){
       var dst=buf.getChannelData(c), srcD=cartBuf.getChannelData(c);
-      for(var j=0;j<len;j++){
-        var g=1;
-        if(j<fadeIn)g=j/fadeIn;
-        if(j>=len-fadeOut)g=Math.min(g,(len-j)/fadeOut);
-        dst[start+j]+=srcD[j]*g;
-      }
+      for(var j2=0;j2<len;j2++) dst[start+j2]+=srcD[j2]*gainArr[j2];
     }
     parts.push("«"+ev.name+"» en "+fmt(ev.offset));
   });
@@ -3695,6 +3899,7 @@ syncCarts();
    La grabación solo empieza al pulsar el botón REC del panel. */
 function showRecPanel(state){
   var asking=state==="asking", ready=state==="ready";
+  document.body.classList.add("rec-open");
   $("recBar").className="recbar show"+(asking?" asking":ready?" ready":"");
   $("recTitle").textContent=ready?"Listo para grabar":asking?"Preparando micrófono…":"Grabando";
   $("recStart").hidden=!ready;
@@ -3719,6 +3924,7 @@ function hideRecPanel(){
      detener o cancelar la grabación. */
   stopAllCarts();
   $("recBar").className="recbar";
+  document.body.classList.remove("rec-open");
   S.recArmed=false;
   var b=$("btnRec"); if(b)b.classList.remove("armed");
   vuReset();
@@ -3868,7 +4074,7 @@ function beginRecording(stream,target,seq){
     var rec;
     try{ rec=new MediaRecorder(dest.stream); }
     catch(e){ rec=new MediaRecorder(stream); }
-    S.recording={rec:rec,stream:stream,gainNode:gainNode,cancel:function(){cancelled=true;},
+    S.recording={rec:rec,stream:stream,gainNode:gainNode,analyser:an,cancel:function(){cancelled=true;},
       startedAtCtx:0,cartEvents:[],
       beforeSnapshot:makeSnapshot("grabación con cartucheras")};
     showRecPanel("recording");
@@ -3888,7 +4094,9 @@ function beginRecording(stream,target,seq){
       vuUpdate(peak);
       peakHold=Math.max(peak,peakHold*0.94);
       if(Date.now()-t0>1800){
-        if(peakHold>0.97) $("recHint").textContent="Nivel muy alto: baja la ganancia";
+        if(peakHold>0.97) $("recHint").textContent=carts.some(function(c){return c.playing;})
+          ? "Nivel muy alto: baja la ganancia o el VOL de la cartuchera"
+          : "Nivel muy alto: baja la ganancia";
         else if(peakHold<0.08) $("recHint").textContent="Nivel bajo: acércate o sube la ganancia";
         else $("recHint").textContent=S.buffer
           ? "Buen nivel · se insertará en la pista de voz"
@@ -4088,12 +4296,19 @@ $("recStart").addEventListener("click",function(){
 $("recStop").addEventListener("click",function(){
   if(!S.recording)return;
   /* Las cartucheras se cortan en el mismo toque de detener: entra
-     en la crónica solo lo que sonó hasta aquí. */
+     en la crónica solo lo que sonó hasta aquí. Y se vuelve ya a la
+     pantalla de edición; la toma se monta en cuanto se procesa. */
   stopAllCarts();
-  S.recording.rec.stop();
+  var rec=S.recording.rec;
+  hideRecPanel();
+  toast("Detenido: montando la toma en la edición…");
+  rec.stop();
 });
 $("recCancel").addEventListener("click",function(){
-  if(S.recording){ stopAllCarts(); S.recording.cancel(); S.recording.rec.stop(); return; }
+  if(S.recording){
+    stopAllCarts(); S.recording.cancel();
+    var rec=S.recording.rec; hideRecPanel(); rec.stop(); return;
+  }
   if(S.recArmed&&!S.recRequesting){
     hideRecPanel();
     toast("Panel cerrado: no se ha grabado nada");
