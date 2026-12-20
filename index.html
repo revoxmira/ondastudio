@@ -1766,6 +1766,83 @@
     .recbar.show .rec-btns .btn{min-height:54px}
     .recbar.show .cart-main{min-height:104px}
   }
+  /* Entrada elegida (micro del iPhone, USB o interfaz) y aviso
+     honesto de notificaciones: compactos, sin tapar REC ni las
+     cartucheras, que siguen debajo del REC. */
+  .rec-input,.rec-quiet{
+    border:1.5px solid #263b4d;background:rgba(10,18,27,.72);
+    border-radius:14px;padding:10px 12px;min-width:0;
+  }
+  .rec-input label{display:block;font-size:13px;font-weight:900;letter-spacing:.2px;margin-bottom:7px}
+  .rec-input label span{color:var(--acc)}
+  .rec-input-row{display:flex;gap:8px;min-width:0}
+  .rec-input select{
+    flex:1;min-width:0;min-height:52px;border-radius:12px;padding:0 12px;
+    background:#0d1621;border:1.5px solid var(--line2);color:var(--txt);
+    font-size:16px;font-weight:700;font-family:inherit;
+  }
+  .rec-input select:disabled{opacity:.55}
+  .rec-input button{
+    flex:none;min-height:52px;padding:0 15px;border-radius:12px;
+    background:#123a36;border:1.5px solid #1d7a6e;color:#a7f3ea;
+    font-size:14.5px;font-weight:900;font-family:inherit;cursor:pointer;
+  }
+  .rec-input button:disabled{opacity:.45}
+  .rec-input-note,.rec-quiet p{margin:7px 0 0;color:var(--mut);font-size:12.5px;line-height:1.45;font-weight:650}
+  .rec-input-note b,.rec-quiet b{color:#ffd9ae}
+  .rec-quiet{border-color:#8a6420;background:rgba(42,33,19,.62)}
+  .rec-quiet p{margin:0;color:#e8dcc4}
+  .rec-quiet .wake-state{color:#a7f3ea;font-weight:850}
+  @media (max-width:520px){
+    .rec-input,.rec-quiet{padding:9px 10px}
+    .rec-input button{padding:0 11px}
+    .rec-input-note,.rec-quiet p{font-size:12px}
+  }
+  /* Con selector USB y aviso, en vertical todo sigue a la vista
+     en un iPhone: se compacta lo accesorio, no REC ni cartucheras */
+  @media (max-height:940px){
+    .recbar.show{gap:7px;padding-top:calc(10px + env(safe-area-inset-top,0px));
+      padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .recbar.show .rec-head .rtime{font-size:30px}
+    .recbar.show .vu-wrap{padding:10px 12px 7px}
+    .recbar.show .vu-segs{height:34px}
+    .rec-input,.rec-quiet{padding:8px 10px}
+    .rec-input label{margin-bottom:5px;font-size:12.5px}
+    .rec-input select,.rec-input button{min-height:46px}
+    .recbar.show .g-step{width:48px;height:48px}
+    .recbar.show .rec-gain input[type=range]{min-height:48px;height:48px}
+    .recbar.show .rec-trim{min-height:48px;padding:8px 11px;font-size:13.5px}
+    .recbar.show .rec-btns .btn{min-height:58px}
+    .recbar.show .rec-trim small,.recbar.show .cart-note,
+    .recbar.show .cart-miccut small{display:none}
+    .recbar.show .cart-box{padding-top:8px}
+    .recbar.show .cart-head{margin-bottom:5px}
+    .recbar.show .cart-miccut{min-height:42px;padding:7px 10px;margin-bottom:7px}
+    .recbar.show .cart-head small{font-size:11px}
+    .recbar.show .cart-main{min-height:92px;padding:7px 6px 8px;gap:4px}
+    .recbar.show .cart-name{min-height:0;font-size:12.5px}
+    .recbar.show .cart-meta{min-height:0;font-size:10.5px}
+    .recbar.show .cart-progress{margin-top:3px}
+    .recbar.show .fader-rail{min-height:48px}
+    .recbar.show .cart-actions button{min-height:34px}
+    .rec-input-note,.rec-quiet p{font-size:11.5px;line-height:1.32}
+  }
+  @media (orientation:portrait) and (max-height:760px){
+    .recbar.show .vu-segs{height:34px}
+    .recbar.show .cart-main{min-height:92px}
+    .recbar.show .rec-btns .btn{min-height:56px}
+    .rec-input select,.rec-input button{min-height:46px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    .recbar.show{
+      grid-template-areas:"head head" "vu cart" "input cart" "gain cart" "trim cart" "quiet cart" "btns cart";
+    }
+    .recbar.show .rec-input{grid-area:input}
+    .recbar.show .rec-quiet{grid-area:quiet}
+    .rec-input select,.rec-input button{min-height:44px}
+    .rec-input-note{display:none}
+    .rec-quiet p{font-size:11.5px;line-height:1.35}
+  }
 </style>
 </head>
 <body>
@@ -2372,9 +2449,9 @@
       <p><b>Cortar entre dos puntos:</b> marca la entrada y la salida con las asas y <b>mantén el dedo pulsado sobre el área seleccionada</b> (en la forma de onda o en la línea de tiempo de la crónica). Se abre un menú con <b>«Cortar y reducir»</b> —elimina ese fragmento y junta el audio cerrando el hueco, acortando la crónica— y <b>«Cortar»</b> —extrae el fragmento y deja silencio en su hueco, sin acortar—, además de escuchar, copiar, exportar o recortar a la selección. En los dos casos el fragmento queda copiado por si quieres pegarlo en otro sitio, y siempre puedes deshacer.</p>
       <p><b>Dividir sin salir de Editar:</b> coloca el cursor donde quieras partir (o marca la entrada con la selección) y toca <b>Dividir</b>: queda una <b>marca ✂ en la onda grande</b> señalando dónde empieza cada parte y <b>sigues en Editar, con el mismo espacio de trabajo</b> —la multipista ya no se pone sola—. Puedes dividir varias veces y <b>Unir</b> quita las marcas sin tocar el audio. Solo cuando tú entras en <b>Multipista</b> (o tocas «Mover / insertar» en la pastilla de la onda) las partes se convierten en audios movibles de la pista de voz. Y con <b>Insertar</b>, en la barra, no hace falta hueco ni división: señala el punto con el cursor o con la entrada de la selección, toca <b>Insertar</b> y elige el audio —entra <b>siempre en la misma pista del micrófono</b>, que se separa justo ahí, y <b>lo que había continúa después, juntado sin dejar silencio ni solaparse</b>, dure lo que dure el insertado, también al principio o al final—. Con <b>Juntar</b> se quitan las marcas de división y se cierran los huecos entre audios, dejándolo todo pegado. En el panel de un audio tienes además «Mover a la otra pista» y «Juntar con el anterior» por si el arrastre se te resiste.</p>
       <p><b>Blancos y silencios:</b> en el panel de grabación, la opción <b>«Quitar los blancos del principio y del final al detener»</b> viene marcada: al parar se borra de verdad el silencio de antes de hablar y el de después —también si tocaste el móvil al pulsar REC, porque se busca la voz sostenida y el umbral se adapta al ruido de la habitación— y te dice cuánto ha quitado de cada lado y la duración <b>antes → después</b> (desmárcala si quieres la toma tal cual). Con el audio ya cargado, <b>Blancos</b> hace lo mismo en cualquier momento y también te enseña el antes y el después. Y con <b>Silencios / Reducir silencios</b> gradúas tú el <b>umbral</b> (qué cuenta como silencio), la <b>pausa mínima</b> que se reduce y el <b>tiempo a dejar</b> en cada pausa: te dice cuánto se quitará antes de aplicar, borra esos silencios y <b>junta la grabación</b> sin ellos, moviendo la música a la vez. Todo se puede deshacer.</p>
-      <p><b>Exportar y enviar:</b> al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
+      <p><b>Exportar y enviar:</b> el archivo sale <b>en estéreo, por izquierdo y derecho</b> —si la voz era mono, va duplicada en los dos canales— y, si viene de una grabación, el nombre por defecto es <b>cronica-día-hora</b> con el día y la hora en que empezó a grabarse. Al exportar eliges primero <b>qué</b> sale —todo el audio, solo lo seleccionado entre la entrada y la salida, o la mezcla de la crónica completa o seleccionada— y después el formato. Al terminar, el archivo queda listo para guardarlo (selector de carpeta en el ordenador; «Guardar en Archivos» en iPhone) o <b>enviarlo por WhatsApp, Telegram o correo</b>: en el móvil se abre la hoja de compartir y ahí eliges la app y el contacto. Para <b>FTP</b> ten en cuenta que ningún navegador puede subir por FTP clásico: el editor guarda tus datos de servidor en este dispositivo, puede subir por <b>HTTPS/WebDAV</b> si tu servidor lo ofrece y te genera el <b>comando FTP listo para copiar</b> y usarlo en el ordenador.</p>
       <p><b>Cartucheras:</b> en la pantalla de grabación —a pantalla completa, sin la edición detrás—, debajo del botón REC, tienes <b>tres cartucheras</b>, como los cartuchos de una mesa de radio. Antes de grabar, toca una vacía y <b>enlázale un audio</b> (un total, una declaración, una sintonía): se ve su nombre y su duración, tocándola la escuchas para comprobarla, y con <b>Cambiar</b> o <b>Quitar</b> la dejas como quieras; quedan enlazadas mientras no cierres la página. Al grabar, <b>toca una cartuchera y su audio suena y queda montado en la crónica en ese mismo punto</b>, mezclado con tu voz: puedes hablar encima o callar y dejar que entre el total. Cada cartuchera tiene su <b>volumen independiente</b> con su <b>fader en vertical al lado del cartucho</b>, como en una mesa (VOL, de −24 a +6 dB, con la marca de color en 0 dB), ajustable también mientras suena, y su nivel se ve en el <b>vúmetro</b> sumado a tu voz: así ves la mezcla que quedará en la crónica. La que suena se ve encendida, con su barra de progreso y el tiempo que queda; <b>tocándola otra vez se para</b> y solo entra lo que sonó, y si detienes la grabación con una sonando, se corta ahí. Al parar, todo queda junto en la pista de voz: se escucha, se <b>Finaliza</b> y se <b>exporta</b> con la crónica, y con <b>Deshacer</b> retiras la toma entera si no te gusta. Si marcas <b>«Cortar micro al lanzar cartuchera»</b>, al tocar una el micrófono <b>tarda medio segundo en cortarse</b> —ese medio segundo de gracia te deja terminar la frase si le das al corte un poco antes, para que no se pisen— y después se corta (se ve el aviso <b>MICRO CORTADO</b>) y vuelve <b>medio segundo antes de que acabe</b>, así puedes lanzarlas <b>sin auriculares</b> sin que el altavoz se cuele en la crónica; si la paras antes, el micro vuelve al instante. Y cuando a la cartuchera que suena le queden <b>5 segundos</b>, los números de la cuenta atrás se ponen <b>rojos y parpadean</b> para avisarte de que se acaba. Sin marcarla, usa auriculares: si suenan por el altavoz del móvil, el micrófono también las recogerá y se oirán dobles.</p>
-      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre la pantalla de grabación a pantalla completa, sin barras de edición detrás: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>en estéreo, por los dos canales</b>: si tu micrófono o interfaz entrega dos canales se conservan, y si entrega uno se duplica a izquierdo y derecho. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener vuelves automáticamente a la pantalla de edición con la toma montada, siempre en la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
+      <p><b>Micrófono:</b> tocar <b>REC</b> abajo o «Grabar voz» solo abre la pantalla de grabación a pantalla completa, sin barras de edición detrás: <b>no se graba nada ni se pide permiso</b> hasta que pulsas el botón rojo <b>«REC · Empezar a grabar»</b> del panel. Solo en ese toque se pide el permiso y empieza la grabación, con la <b>ganancia del micrófono</b> y un <b>vúmetro grande</b> en directo: sube la ganancia hasta que tu voz llegue a la zona verde sin tocar el rojo (si se enciende CLIP, baja un poco). Si cierras el panel sin pulsar REC, no queda grabado nada. Si el navegador tiene el permiso denegado y no muestra ningún aviso, el editor te enseña el error concreto y los pasos para permitirlo en Safari y en los ajustes del iPhone, con botón para reintentarlo al momento. La grabación es <b>siempre por los dos canales</b>: si tu micrófono o interfaz entrega estéreo se conserva; si es mono se duplica a izquierdo y derecho; y si una interfaz USB entrega la voz solo por una entrada (por ejemplo solo izquierdo), ese canal se duplica al otro para que nunca salga por un solo lado. En la pantalla de grabación tienes el selector <b>«Entrada de micrófono»</b>: conecta el micrófono USB o la interfaz antes de REC, toca <b>Buscar</b> y elígelo si aparece; se pedirá esa entrada al grabar. Si Safari/iOS no lo expone en la lista —puede ocultar los nombres hasta dar permiso una vez o no mostrar el USB por separado—, deja <b>Automática</b>: iOS puede estar usándolo como entrada del sistema, y tras la primera grabación puedes volver a tocar Buscar. Al guardar o exportar, el nombre por defecto lleva el <b>día y la hora en que empezó la grabación</b>, por ejemplo <b>cronica-2026-12-20-12-30</b>. Sobre las notificaciones: <b>una web no puede activar el modo avión ni silenciar el iPhone</b>; antes de REC abre el Centro de control y activa <b>No molestar / Concentración</b> y, si quieres, el <b>modo avión</b>. Mientras grabas, la app intenta mantener la pantalla despierta si el navegador lo permite. En pantalla la voz se ve como <b>una única pista</b>, sin dividir derecho e izquierdo, para tener más espacio a la hora de editar; el sonido sigue saliendo por los dos canales. Al detener vuelves automáticamente a la pantalla de edición con la toma montada, siempre en la <b>pista de voz</b> —insertada donde señala el cursor si ya había voz— y se normaliza para que al reproducirla se escuche fuerte por el altavoz. Y <b>Insertar</b> también mete el audio elegido siempre en la misma pista del micrófono, separándola donde señales para que lo de después continúe juntado; la música solo entra por «Añadir música» a la pista 2.</p>
       <table class="keys" id="keysTable"></table>
     </div>
     <footer><button class="btn primary" id="helpOk">Entendido</button></footer>
@@ -2434,6 +2511,16 @@
     <div class="vu-segs" id="vuSegs" aria-hidden="true"></div>
     <div class="vu-scale" id="vuScale" aria-hidden="true"></div>
   </div>
+  <div class="rec-input">
+    <label for="micInputSelect">Entrada de micrófono <span>· USB e interfaz incluidos</span></label>
+    <div class="rec-input-row">
+      <select id="micInputSelect" aria-label="Entrada de micrófono: automática, micrófono del teléfono, USB o interfaz de audio">
+        <option value="">Automática (del teléfono)</option>
+      </select>
+      <button type="button" id="micRefreshBtn" title="Buscar micrófonos USB e interfaces conectados">Buscar</button>
+    </div>
+    <p class="rec-input-note" id="micInputNote" role="status">Conecta el micrófono USB o la interfaz antes de pulsar REC y toca <b>Buscar</b>. Si es mono, se duplicará a izquierdo y derecho.</p>
+  </div>
   <div class="rec-gain">
     <span class="g-lbl"><svg class="ic"><use href="#i-mic"/></svg>Ganancia</span>
     <button class="g-step" id="gainDown" aria-label="Bajar la ganancia del micrófono 1 dB">−</button>
@@ -2446,6 +2533,9 @@
     <span>Quitar los blancos del principio y del final al detener
     <small>La crónica queda lista, sin el silencio de antes de hablar ni el de después. Desmárcalo si quieres la toma tal cual.</small></span>
   </label>
+  <div class="rec-quiet" role="note">
+    <p><b>Sin notificaciones:</b> la web no puede activar el modo avión ni silenciar el iPhone. Antes de REC: <b>Centro de control → No molestar</b> y, si quieres, <b>modo avión</b>. <span class="wake-state" id="wakeLockState">Pantalla despierta al grabar si Safari lo permite.</span> Nombre: <b>cronica-fecha-hora</b>.</p>
+  </div>
   <div class="rec-btns">
     <button class="btn rec-start" id="recStart"><svg class="ic"><use href="#i-rec"/></svg>REC · Empezar a grabar</button>
     <button class="btn primary" id="recStop" hidden><svg class="ic"><use href="#i-stop"/></svg>Detener y usar</button>
@@ -2557,6 +2647,8 @@ var S = {
   undo:[], redo:[],
   playing:false, playSource:null, playStartedAt:0, playOffset:0, playEnd:0, playRate:1, preview:false,
   raf:0, recording:null, micGainDb:12,
+  micDeviceId:"", micDeviceLabel:"", wakeLock:null, wakeLockWanted:false,
+  recordingStamp:"", recordingName:"",
   recRequesting:false, recRequestSeq:0, recTarget:"voice", recArmed:false,
   soloVoice:false, soloTrack2:false, suppressTlTapUntil:0,
   multipista:false, /* opción Multipista: pista 2 (música) activa */
@@ -2691,6 +2783,10 @@ function ensureCtx(mode){
     S.limiter = S.ctx.createDynamicsCompressor();
     S.limiter.threshold.value=-1; S.limiter.knee.value=0; S.limiter.ratio.value=20;
     S.limiter.attack.value=0.002; S.limiter.release.value=0.25;
+    [S.bus,S.boost,S.master,S.limiter].forEach(function(node){
+      try{ node.channelCount=2; node.channelCountMode="explicit";
+        node.channelInterpretation="speakers"; }catch(e){}
+    });
     S.bus.connect(S.boost); S.boost.connect(S.master);
     S.master.connect(S.analyser); S.analyser.connect(S.limiter);
     S.limiter.connect(S.ctx.destination);
@@ -2978,6 +3074,7 @@ function makeSnapshot(label){
   return {buffer:S.buffer,selection:S.selection?{start:S.selection.start,end:S.selection.end}:null,
     cursor:S.cursor,label:label,clips:snapshotClips(),selectedClipId:S.selectedClipId,
     splits:S.splits.slice(),multipista:S.multipista,
+    fileName:S.fileName,recordingStamp:S.recordingStamp,recordingName:S.recordingName,
     track2LevelDb:S.track2LevelDb,
     duck:{on:S.duck.on,amountDb:S.duck.amountDb,thresholdDb:S.duck.thresholdDb,
       attack:S.duck.attack,release:S.duck.release}};
@@ -3003,6 +3100,8 @@ function restore(h){
   S.finalized=false;
   var spanBefore=S.viewEnd-S.viewStart;
   S.buffer=h.buffer; S.selection=h.selection;
+  if(h.fileName!==undefined)S.fileName=h.fileName;
+  S.recordingStamp=h.recordingStamp||""; S.recordingName=h.recordingName||"";
   S.splits=h.splits?h.splits.slice():[];
   if(h.duck){ S.duck=h.duck; S.track2LevelDb=h.track2LevelDb; S.multipista=!!h.multipista; }
   if(!S.multipista&&S.mode==="mix"){
@@ -3398,6 +3497,7 @@ function setBuffer(buf,name,opts){
     if(!selectedClip())S.selectedClipId=S.clips.length?S.clips[S.clips.length-1].id:null;
   }
   S.buffer=buf; S.fileName=name||"audio"; S.splits=[]; S.finalized=false;
+  if(!opts.keepRecordingStamp){ S.recordingStamp=""; S.recordingName=""; }
   if(!opts.keepHistory){ S.undo.length=0; S.redo.length=0; }
   S.selection=opts.selection||null;
   S.cursor=clamp(opts.cursor||0,0,buf.duration);
@@ -3603,6 +3703,197 @@ function ensureStereo(buf){
   out.copyToChannel(buf.getChannelData(0),0);
   out.copyToChannel(buf.getChannelData(buf.numberOfChannels>1?1:0),1);
   return out;
+}
+/* Una interfaz USB puede entregar estéreo con el micrófono solo en
+   la entrada 1 (izquierdo) y el derecho en silencio, o incluso más
+   de dos canales con la voz en otro. La toma queda siempre por los
+   dos canales: mono duplicado, un solo canal activo duplicado y,
+   si hay estéreo de verdad, izquierdo y derecho tal cual. */
+function channelStats(buf){
+  var stride=Math.max(1,Math.floor(buf.length/250000)), out=[];
+  for(var c=0;c<buf.numberOfChannels;c++){
+    var d=buf.getChannelData(c), peak=0, sum=0, n=0;
+    for(var i=0;i<d.length;i+=stride){
+      var v=d[i], av=Math.abs(v);
+      if(av>peak)peak=av;
+      sum+=v*v; n++;
+    }
+    out.push({peak:peak,rms:n?Math.sqrt(sum/n):0});
+  }
+  return out;
+}
+function ensureMicStereo(buf){
+  if(buf.numberOfChannels===1)
+    return {buffer:ensureStereo(buf),note:" · micrófono mono duplicado a izquierdo y derecho"};
+  var stats=channelStats(buf), loudest=0, i;
+  for(i=1;i<stats.length;i++) if(stats[i].rms>stats[loudest].rms)loudest=i;
+  if(stats[loudest].rms<0.0005)
+    return {buffer:ensureStereo(buf),note:" · dos canales"};
+  var firstMax=Math.max(stats[0].rms,stats[1].rms);
+  if(loudest>1&&firstMax<stats[loudest].rms*0.06){
+    var fromOther=makeBuffer(2,buf.length,buf.sampleRate);
+    fromOther.copyToChannel(buf.getChannelData(loudest),0);
+    fromOther.copyToChannel(buf.getChannelData(loudest),1);
+    return {buffer:fromOther,
+      note:" · voz detectada en el canal "+(loudest+1)+" de la interfaz y duplicada a izquierdo y derecho"};
+  }
+  var strong=stats[0].rms>=stats[1].rms?0:1, weak=1-strong;
+  if(stats[weak].rms<stats[strong].rms*0.06&&
+     stats[weak].peak<Math.max(0.02,stats[strong].peak*0.12)){
+    var out=ensureStereo(buf);
+    out.getChannelData(weak).set(out.getChannelData(strong));
+    return {buffer:out,
+      note:" · micrófono en un solo canal duplicado a izquierdo y derecho"};
+  }
+  return {buffer:ensureStereo(buf),note:" · estéreo, dos canales"};
+}
+/* Nombre con el día y la hora en que empezó la grabación, en la
+   hora local del teléfono: cronica-2026-12-20-12-30 */
+function recordingStampFor(date){
+  var pad=function(n){ return String(n).padStart(2,"0"); };
+  return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())
+    +"-"+pad(date.getHours())+"-"+pad(date.getMinutes());
+}
+function recordingBaseFor(date){ return "cronica-"+recordingStampFor(date); }
+/* Pantalla despierta mientras se graba, si el navegador lo permite.
+   Esto no silencia notificaciones ni activa el modo avión: eso
+   solo puede hacerlo el usuario desde el Centro de control. */
+function setWakeLockState(text){
+  var el=$("wakeLockState"); if(el)el.textContent=text;
+}
+function requestWakeLock(){
+  S.wakeLockWanted=true;
+  if(!navigator.wakeLock||typeof navigator.wakeLock.request!=="function"){
+    setWakeLockState("Este navegador no permite mantener la pantalla despierta desde la web.");
+    return;
+  }
+  if(S.wakeLock)return;
+  setWakeLockState("Manteniendo la pantalla despierta mientras grabas…");
+  var wakeReq;
+  try{ wakeReq=navigator.wakeLock.request("screen"); }
+  catch(e){
+    setWakeLockState("No se ha podido mantener la pantalla despierta en este navegador.");
+    return;
+  }
+  wakeReq.then(function(lock){
+    if(!S.wakeLockWanted){ try{lock.release();}catch(e){} return; }
+    S.wakeLock=lock;
+    setWakeLockState("Pantalla despierta mientras grabas.");
+    lock.addEventListener("release",function(){
+      if(S.wakeLock===lock)S.wakeLock=null;
+      if(S.wakeLockWanted)
+        setWakeLockState("La pantalla se ha liberado; se volverá a pedir al volver a esta página.");
+    });
+  }).catch(function(){
+    S.wakeLock=null;
+    setWakeLockState("No se ha podido mantener la pantalla despierta en este navegador.");
+  });
+}
+function releaseWakeLock(){
+  S.wakeLockWanted=false;
+  if(S.wakeLock){
+    var lock=S.wakeLock; S.wakeLock=null;
+    try{ lock.release(); }catch(e){}
+  }
+  setWakeLockState("Pantalla despierta al grabar si Safari lo permite.");
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"&&S.wakeLockWanted&&(S.recording||S.recRequesting))
+    requestWakeLock();
+});
+/* Selector de entrada: micrófono del teléfono, USB o interfaz.
+   Enumerar no abre el micrófono ni pide permiso; en iOS/Safari los
+   nombres pueden venir ocultos hasta dar permiso una vez, y a veces
+   el USB no se expone como entrada separada aunque iOS lo esté
+   usando como entrada automática. Se dice tal cual en la nota. */
+var micRefreshSeq=0;
+function syncMicInputUI(){
+  var busy=!!(S.recording||S.recRequesting);
+  var sel=$("micInputSelect"), btn=$("micRefreshBtn");
+  if(sel)sel.disabled=busy;
+  if(btn)btn.disabled=busy;
+}
+function setMicInputNote(html){ var el=$("micInputNote"); if(el)el.innerHTML=html; }
+function refreshMicInputs(){
+  var sel=$("micInputSelect");
+  if(!sel)return Promise.resolve();
+  syncMicInputUI();
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.enumerateDevices!=="function"){
+    setMicInputNote("Este navegador <b>no expone la lista de entradas</b>: deja <b>Automática</b>. Conecta el USB antes de REC; si iOS lo reconoce, lo usará como entrada del sistema. Si es mono, se duplicará a izquierdo y derecho.");
+    return Promise.resolve();
+  }
+  var seq=++micRefreshSeq;
+  var enumReq;
+  try{ enumReq=navigator.mediaDevices.enumerateDevices(); }
+  catch(e){
+    setMicInputNote("No se ha podido leer la lista de entradas en este navegador: deja <b>Automática</b> y conecta el USB antes de REC; si iOS lo reconoce, lo usará como entrada del sistema.");
+    return Promise.resolve();
+  }
+  return enumReq.then(function(devices){
+    if(seq!==micRefreshSeq)return;
+    var inputs=[], seen={};
+    (devices||[]).forEach(function(d){
+      if(!d||d.kind!=="audioinput"||!d.deviceId||seen[d.deviceId])return;
+      seen[d.deviceId]=true; inputs.push(d);
+    });
+    var selected=S.micDeviceId||"";
+    sel.innerHTML="";
+    var auto=document.createElement("option");
+    auto.value=""; auto.textContent="Automática (del teléfono)";
+    sel.appendChild(auto);
+    var named=0, foundSelected=!selected;
+    inputs.forEach(function(d,i){
+      var opt=document.createElement("option");
+      opt.value=d.deviceId;
+      if(d.label){ named++; opt.textContent=d.label; }
+      else opt.textContent="Entrada "+(i+1)+" · nombre oculto hasta dar permiso";
+      if(d.deviceId===selected)foundSelected=true;
+      sel.appendChild(opt);
+    });
+    if(selected&&!foundSelected){
+      var missing=document.createElement("option");
+      missing.value=selected;
+      missing.textContent=(S.micDeviceLabel||"Entrada elegida")+" · no aparece ahora";
+      sel.appendChild(missing);
+    }
+    sel.value=selected;
+    syncMicInputUI();
+    if(S.recording){
+      setMicInputNote("Grabando con <b>"+escHtml(S.micDeviceLabel||"la entrada automática")+"</b>. La voz saldrá por <b>izquierdo y derecho</b> aunque la entrada sea mono o venga por un solo canal de la interfaz.");
+    }else if(selected&&!foundSelected){
+      setMicInputNote("La entrada elegida <b>no aparece ahora</b>: comprueba que el USB/interfaz sigue conectado y toca <b>Buscar</b>, o deja <b>Automática</b>.");
+    }else if(inputs.length>1&&named){
+      setMicInputNote("Elige tu <b>micrófono USB o interfaz</b> y se usará al pulsar REC. Si es mono o entra por un solo canal, se duplicará a izquierdo y derecho.");
+    }else if(inputs.length===1&&named){
+      setMicInputNote("Solo se ve una entrada: <b>"+escHtml(inputs[0].label)+"</b>. Si conectas un USB y no aparece, toca <b>Buscar</b>; iOS/Safari puede no exponerlo por separado y usarlo como <b>Automática</b>.");
+    }else if(inputs.length){
+      setMicInputNote("Safari/iOS <b>oculta los nombres</b> hasta dar permiso. Conecta el USB antes de REC y deja <b>Automática</b>; tras grabar una vez, toca <b>Buscar</b> para elegirlo.");
+    }else{
+      setMicInputNote("No se expone ninguna entrada: deja <b>Automática</b>. Conecta el USB antes de REC; si iOS lo reconoce, grabará por él.");
+    }
+  }).catch(function(){
+    if(seq!==micRefreshSeq)return;
+    setMicInputNote("No se ha podido leer la lista de entradas en este navegador: deja <b>Automática</b> y conecta el USB antes de REC; si iOS lo reconoce, lo usará como entrada del sistema.");
+  });
+}
+$("micInputSelect").addEventListener("change",function(){
+  S.micDeviceId=this.value||"";
+  var opt=this.options[this.selectedIndex];
+  S.micDeviceLabel=S.micDeviceId&&opt?opt.textContent:"";
+  refreshMicInputs();
+  toast(S.micDeviceId
+    ? "Entrada elegida: "+S.micDeviceLabel+" · se usará al pulsar REC, por los dos canales"
+    : "Entrada automática: el teléfono elegirá el micrófono (USB incluido si iOS lo reconoce)");
+});
+$("micRefreshBtn").addEventListener("click",function(){
+  refreshMicInputs().then(function(){
+    toast("Entradas buscadas: elige el USB/interfaz si aparece; si no, deja Automática");
+  });
+});
+if(navigator.mediaDevices&&typeof navigator.mediaDevices.addEventListener==="function"){
+  navigator.mediaDevices.addEventListener("devicechange",function(){
+    if(document.body.classList.contains("rec-open"))refreshMicInputs();
+  });
 }
 function normalizeRecording(buf){
   var peak=0,c,i,d;
@@ -4025,7 +4316,11 @@ function launchCart(i){
      quedará montada en la crónica. */
   var anCart=ensureCartAnalyser();
   if(anCart)gain.connect(anCart);
-  if(S.recording&&S.recording.analyser)gain.connect(S.recording.analyser);
+  try{ gain.channelCount=2; gain.channelCountMode="explicit";
+    gain.channelInterpretation="speakers"; }catch(e){}
+  if(S.recording&&S.recording.analysers)
+    S.recording.analysers.forEach(function(an){ gain.connect(an); });
+  else if(S.recording&&S.recording.analyser)gain.connect(S.recording.analyser);
   var startAt=S.ctx.currentTime+0.03;
   cart.source=src;cart.gain=gain;cart.playing=true;
   cart.preview=!S.recording;cart.startedAt=startAt;cart.lastRemain=-1;
@@ -4198,6 +4493,8 @@ function showRecPanel(state){
       : "Tu voz se grabará en estéreo (dos canales) en la pista 1";
   }
   if(asking) $("recHint").textContent="Si sale el aviso del navegador, toca «Permitir»";
+  syncMicInputUI();
+  if(ready)refreshMicInputs();
   syncCarts();
 }
 function hideRecPanel(){
@@ -4210,6 +4507,7 @@ function hideRecPanel(){
   S.recArmed=false;
   var b=$("btnRec"); if(b)b.classList.remove("armed");
   vuReset();
+  syncMicInputUI();
   syncCarts();
 }
 /* Abrir/preparar el panel: no pide permiso, no abre el micrófono y
@@ -4269,7 +4567,7 @@ function micErrorInfo(err){
     lead="Otra app o una llamada está usando el micrófono y el navegador no puede abrirlo. Cierra esa llamada o app, vuelve aquí y toca «Reintentar: pedir permiso».";
   }else if(name==="OverconstrainedError"||name==="ConstraintNotSatisfiedError"){
     title="El micrófono no acepta esos ajustes";
-    lead="El micrófono no admite la configuración pedida, ni siquiera en su forma más simple. Desconecta micrófonos externos, deja el del iPhone y toca «Reintentar: pedir permiso».";
+    lead="La entrada elegida no está disponible o no admite la configuración pedida. Si elegiste un micrófono USB o una interfaz, comprueba que sigue conectado, vuelve al panel, toca «Buscar» y elígelo otra vez; si Safari/iOS no lo expone, deja «Automática» —iOS puede estar usándolo como entrada del sistema— y toca «Reintentar: pedir permiso».";
   }else if(name==="AbortError"){
     title="La petición se ha interrumpido";
     lead="El navegador ha interrumpido la petición de micrófono antes de completarla. Toca «Reintentar: pedir permiso» y, si sale el aviso, toca «Permitir».";
@@ -4297,6 +4595,7 @@ function showMicHelp(err){
 function hideMicHelp(){ $("micHelpBackdrop").className="backdrop"; }
 function handleMicError(err,seq){
   if(seq!==undefined&&seq!==S.recRequestSeq)return;
+  releaseWakeLock();
   S.recRequesting=false;
   setRecAsking(false);
   hideRecPanel();
@@ -4330,6 +4629,11 @@ function beginRecording(stream,target,seq){
     S.recRequesting=false;
     setRecAsking(false);
     hideMicHelp();
+    requestWakeLock();
+    var track=stream.getAudioTracks()[0];
+    var settings=(track&&typeof track.getSettings==="function")?track.getSettings():{};
+    var inputLabel=(track&&track.label)||S.micDeviceLabel||"Entrada automática";
+    S.micDeviceLabel=inputLabel;
     var chunks=[], t0=Date.now(), cancelled=false;
     /* Cadena de entrada en estéreo: micrófono (2 canales) → ganancia
        ajustable → compresor/limitador → grabadora. Cada nodo se fija
@@ -4356,17 +4660,25 @@ function beginRecording(stream,target,seq){
         node.channelInterpretation="speakers";
       }catch(e){}
     });
-    var an=S.ctx.createAnalyser(); an.fftSize=1024;
+    /* Vúmetro por canal: si la interfaz entrega la voz solo por
+       izquierdo o solo por derecho, el nivel se lee entero y no
+       a la mitad por mezclarlo con el canal en silencio. */
+    var splitter=S.ctx.createChannelSplitter(2);
+    var anL=S.ctx.createAnalyser(); anL.fftSize=1024;
+    var anR=S.ctx.createAnalyser(); anR.fftSize=1024;
     src.connect(gainNode); gainNode.connect(micMute); micMute.connect(comp);
-    comp.connect(dest); comp.connect(an);
+    comp.connect(dest); comp.connect(splitter);
+    splitter.connect(anL,0); splitter.connect(anR,1);
     var rec;
     try{ rec=new MediaRecorder(dest.stream); }
     catch(e){ rec=new MediaRecorder(stream); }
     S.recording={rec:rec,stream:stream,gainNode:gainNode,micMute:micMute,micCutFrom:0,micCutUntil:0,
-      analyser:an,cancel:function(){cancelled=true;},
-      startedAtCtx:0,cartEvents:[],
+      analyser:anL,analysers:[anL,anR],cancel:function(){cancelled=true;},
+      startedAtCtx:0,startedAtDate:null,stamp:"",baseName:"",inputLabel:inputLabel,
+      inputChannels:settings.channelCount||0,cartEvents:[],
       beforeSnapshot:makeSnapshot("grabación con cartucheras")};
     showRecPanel("recording");
+    refreshMicInputs();
     vuReset();
     $("btnRec").className="tbtn rec on";
     setRecAsking(false);
@@ -4377,8 +4689,11 @@ function beginRecording(stream,target,seq){
     timer=setInterval(function(){
       var s=Math.floor((Date.now()-t0)/1000);
       $("recTime").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-      var arr=new Float32Array(an.fftSize); an.getFloatTimeDomainData(arr);
-      var peak=0; for(var i=0;i<arr.length;i++)peak=Math.max(peak,Math.abs(arr[i]));
+      var peak=0;
+      [anL,anR].forEach(function(an){
+        var arr=new Float32Array(an.fftSize); an.getFloatTimeDomainData(arr);
+        for(var i=0;i<arr.length;i++)peak=Math.max(peak,Math.abs(arr[i]));
+      });
       setMeter(peak>0?20*Math.log10(peak):-Infinity);
       vuUpdate(peak);
       peakHold=Math.max(peak,peakHold*0.94);
@@ -4400,17 +4715,22 @@ function beginRecording(stream,target,seq){
          sonando: solo entra en la crónica hasta este punto. */
       var cartEvents=(S.recording&&S.recording.cartEvents)||[];
       var beforeSnapshot=S.recording?S.recording.beforeSnapshot:null;
+      var recStamp=S.recording?S.recording.stamp:"";
+      var recBase=S.recording?S.recording.baseName:"";
+      var recInput=S.recording?S.recording.inputLabel:"";
+      releaseWakeLock();
       stopAllCarts();
       stream.getTracks().forEach(function(tr){tr.stop();});
       hideRecPanel(); $("btnRec").className="tbtn rec";
       setRecAsking(false);
       S.recording=null;
+      syncMicInputUI();
       syncCarts();
       speakerSession("playback");
       if(cancelled){ toast("Grabación cancelada"); return; }
       var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
       blobToArrayBuffer(blob).then(function(ab){ return S.ctx.decodeAudioData(ab); }).then(function(decoded){
-        var raw=ensureStereo(decoded);
+        var stereo=ensureMicStereo(decoded), raw=stereo.buffer;
         /* Las cartucheras lanzadas se mezclan en la toma en el punto
            en que se lanzaron, antes de quitar blancos y normalizar. */
         var cartMix=mixCartsIntoRecording(raw,cartEvents);
@@ -4430,7 +4750,9 @@ function beginRecording(stream,target,seq){
           }
         }
         var norm=normalizeRecording(raw), buf=norm.buffer;
-        var note=" · estéreo, dos canales"+(norm.gainDb>=1
+        if(recStamp){ S.recordingStamp=recStamp; S.recordingName=recBase; }
+        var note=stereo.note+(recInput?" · entrada: "+recInput:"")
+          +(recBase?" · al guardar: «"+recBase+"»":"")+(norm.gainDb>=1
           ? " · normalizada (+"+norm.gainDb.toFixed(0)+" dB) para escucharse fuerte por el altavoz"
           : " · ya entraba con buen nivel")+blankNote+cartMix.note
           +(cartMix.count?" · deshacer si la toma no te gusta":"");
@@ -4438,12 +4760,13 @@ function beginRecording(stream,target,seq){
            si ya hay voz, se inserta donde señala el cursor y lo de
            después continúa; la música se desplaza con ella. */
         if(!S.buffer&&hasMix()){
-          insertAudioBuffer(buf,"Grabación",
+          if(!S.fileName&&recBase)S.fileName=recBase;
+          insertAudioBuffer(buf,recBase||"Grabación",
             {at:clamp(S.selection?S.selection.start:S.cursor,0,mixTotal()),mode:"mix"});
           toast("Grabación en la pista de voz: "+fmt(buf.duration)+note);
         }
         else if(!S.buffer){
-          setBuffer(buf,"grabacion");
+          setBuffer(buf,recBase||"grabacion",{keepRecordingStamp:true});
           /* Con cartucheras lanzadas, la toma se puede deshacer
              aunque el editor estuviera vacío: se vuelve a antes
              de grabar. */
@@ -4472,7 +4795,10 @@ function beginRecording(stream,target,seq){
        crónica cae cada cartuchera que se lance. */
     S.recording.startedAtCtx=S.ctx.currentTime;
     rec.start();
-    toast("Grabando… pulsa «Detener y usar» cuando termines");
+    S.recording.startedAtDate=new Date();
+    S.recording.stamp=recordingStampFor(S.recording.startedAtDate);
+    S.recording.baseName=recordingBaseFor(S.recording.startedAtDate);
+    toast("Grabando con "+inputLabel+" · por los dos canales · al guardar: «"+S.recording.baseName+"»");
   }catch(e){
     if(timer)clearInterval(timer);
     try{ stream.getTracks().forEach(function(tr){tr.stop();}); }catch(e2){}
@@ -4498,6 +4824,8 @@ function startRecording(target){
   S.recArmed=false;
   var seq=++S.recRequestSeq;
   S.recRequesting=true;
+  requestWakeLock();
+  syncMicInputUI();
   setRecAsking(true);
   hideMicHelp();
   /* Has pulsado REC: ahora sí se pide el permiso y, al darlo, se graba */
@@ -4534,23 +4862,50 @@ function startRecording(target){
     return;
   }
   toast("Pidiendo permiso de micrófono: si sale el aviso del navegador, toca «Permitir»");
-  function onErr(e,isFallback){
+  /* La entrada elegida se pide exacta (USB/interfaz incluido).
+     Solo si el navegador rechaza ese identificador se reintenta
+     como preferida; nunca se cambia en silencio a otro micrófono
+     distinto del elegido. Sin elección, automática del sistema. */
+  function micConstraints(mode){
+    if(mode==="plain")return {audio:true};
+    var audio={
+      channelCount:{ideal:2},
+      echoCancellation:{ideal:false},
+      noiseSuppression:{ideal:false},
+      autoGainControl:{ideal:true}
+    };
+    if(S.micDeviceId&&mode==="exact")audio.deviceId={exact:S.micDeviceId};
+    if(S.micDeviceId&&mode==="ideal")audio.deviceId={ideal:S.micDeviceId};
+    return {audio:audio};
+  }
+  function onErr(e,mode){
     if(seq!==S.recRequestSeq)return;
     var n=e&&e.name;
-    if(!isFallback&&(n==="OverconstrainedError"||n==="ConstraintNotSatisfiedError"||n==="TypeError")){
-      /* Reintento inmediato con la petición más simple posible. */
-      attempt({audio:true},true);
+    var retryable=(n==="OverconstrainedError"||n==="ConstraintNotSatisfiedError"||
+      n==="TypeError"||n==="NotFoundError"||n==="DevicesNotFoundError");
+    if(retryable&&mode==="exact"){
+      toast("El navegador no acepta la entrada elegida como exacta: probando como preferida, sin cambiar a otro micrófono");
+      attempt("ideal");
+      return;
+    }
+    if(retryable&&mode==="ideal"){
+      handleMicError({name:"OverconstrainedError",
+        message:"La entrada elegida («"+(S.micDeviceLabel||"USB/interfaz")+"») no está disponible ahora. Comprueba la conexión, toca «Buscar» en el panel o deja «Automática»."},seq);
+      return;
+    }
+    if(retryable&&mode==="auto"){
+      attempt("plain");
       return;
     }
     handleMicError(e,seq);
   }
-  function attempt(constraints,isFallback){
+  function attempt(mode){
     var req;
-    try{ req=navigator.mediaDevices.getUserMedia(constraints); }
-    catch(e){ onErr(e,isFallback); return; }
+    try{ req=navigator.mediaDevices.getUserMedia(micConstraints(mode)); }
+    catch(e){ onErr(e,mode); return; }
     if(!req||typeof req.then!=="function"){
       onErr({name:"NotSupportedError",
-        message:"getUserMedia no devolvió una promesa en este navegador."},isFallback);
+        message:"getUserMedia no devolvió una promesa en este navegador."},mode);
       return;
     }
     req.then(function(stream){
@@ -4560,20 +4915,14 @@ function startRecording(target){
         return;
       }
       beginRecording(stream,target,seq);
-    },function(e){ onErr(e,isFallback); });
+    },function(e){ onErr(e,mode); });
   }
-  /* Ajustes como «ideal», nunca obligatorios, para que ningún iPhone
-     rechace la petición por no cumplirlos. */
-  attempt({audio:{
-    channelCount:{ideal:2},
-    echoCancellation:{ideal:false},
-    noiseSuppression:{ideal:false},
-    autoGainControl:{ideal:true}
-  }},false);
+  attempt(S.micDeviceId?"exact":"auto");
   /* Si el navegador ni enseña el aviso ni empieza a grabar, se explica
      y se dan los pasos; el botón «Reintentar» vuelve a pedirlo. */
   setTimeout(function(){
     if(seq===S.recRequestSeq&&S.recRequesting&&!S.recording){
+      releaseWakeLock();
       hideRecPanel();
       showMicHelp({name:"Sin respuesta del navegador",
         message:"Han pasado unos segundos desde que pulsaste REC y no ha aparecido el aviso de permiso ni ha empezado la grabación."});
@@ -4609,6 +4958,8 @@ $("recCancel").addEventListener("click",function(){
        si el navegador llega a entregar el micrófono, se cierra solo. */
     S.recRequestSeq++;
     S.recRequesting=false;
+    releaseWakeLock();
+    syncMicInputUI();
     setRecAsking(false);
     hideRecPanel();
     speakerSession("playback");
@@ -6841,7 +7192,8 @@ function tlPointerUp(e){
 
 /* ================= Exportación ================= */
 function encodeWav(buf){
-  var ch=buf.numberOfChannels,sr=buf.sampleRate,len=buf.length;
+  buf=ensureStereo(buf); /* el archivo sale siempre por izquierdo y derecho */
+  var ch=2,sr=buf.sampleRate,len=buf.length;
   var bytes=44+len*ch*2, ab=new ArrayBuffer(bytes), v=new DataView(ab);
   var wstr=function(off,s){ for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i)); };
   wstr(0,"RIFF"); v.setUint32(4,bytes-8,true); wstr(8,"WAVEfmt ");
@@ -6865,16 +7217,17 @@ function floatTo16(d){
 function encodeMp3(buf,bitrate,onProgress){
   return new Promise(function(resolve,reject){
     if(!window.lamejs||!window.lamejs.Mp3Encoder){ reject(new Error("lame")); return; }
-    var ch=Math.min(2,buf.numberOfChannels);
+    buf=ensureStereo(buf); /* MP3 siempre estéreo: mono duplicado a L+R */
+    var ch=2;
     var enc=new window.lamejs.Mp3Encoder(ch,buf.sampleRate,bitrate);
     var L=floatTo16(buf.getChannelData(0));
-    var R=ch>1?floatTo16(buf.getChannelData(1)):null;
+    var R=floatTo16(buf.getChannelData(1));
     var parts=[], block=1152, i=0;
     (function step(){
       var end=Math.min(buf.length,i+block*40);
       for(;i<end;i+=block){
-        var l=L.subarray(i,i+block), r=R?R.subarray(i,i+block):null;
-        var data=ch>1?enc.encodeBuffer(l,r):enc.encodeBuffer(l);
+        var l=L.subarray(i,i+block), r=R.subarray(i,i+block);
+        var data=enc.encodeBuffer(l,r);
         if(data.length)parts.push(new Uint8Array(data));
       }
       if(onProgress)onProgress(i/buf.length);
@@ -7167,11 +7520,18 @@ function syncExportScope(){
   }[scope];
   $("expInfo").textContent=what+" · "+fmt(d)+". "
     +($("expFinalize").checked?"Con Finalizar aplicado a este archivo: nivelación exacta a un mismo nivel, compresor y limitador (techo −1 dB). ":"")
-    +"El archivo se genera en tu dispositivo; al terminar podrás guardarlo o enviarlo por WhatsApp, Telegram, correo o FTP.";
+    +(S.recordingName?"Nombre con el día y la hora de la grabación: «"+S.recordingName+"». ":"")
+    +"Sale en estéreo, por izquierdo y derecho. El archivo se genera en tu dispositivo; al terminar podrás guardarlo o enviarlo por WhatsApp, Telegram, correo o FTP.";
   if(!expNameTouched){
-    var base=S.fileName||"cronica";
-    $("expName").value=base+(scope==="mixAll"||scope==="mixSel"?"-cronica"
-      :scope==="voiceSel"?"-seleccion":"-editado");
+    if(S.recordingName){
+      /* Día y hora en que empezó la grabación, sin sufijos que lo tapen */
+      $("expName").value=S.recordingName+
+        (scope==="voiceSel"||scope==="mixSel"?"-seleccion":"");
+    }else{
+      var base=S.fileName||"cronica";
+      $("expName").value=base+(scope==="mixAll"||scope==="mixSel"?"-cronica"
+        :scope==="voiceSel"?"-seleccion":"-editado");
+    }
   }
 }
 function openExport(fmtWanted,presetScope){
@@ -7686,7 +8046,8 @@ function renderParts(parts,totalDur,ch,sr,useAdj){
    nivelación exacta, el objetivo es la sonoridad integrada LUFS
    del preset y se afina al final para dejarla exacta. */
 function masterChain(buf,preset,exact){
-  var sr=buf.sampleRate, ch=buf.numberOfChannels;
+  buf=ensureStereo(buf);
+  var sr=buf.sampleRate, ch=2;
   var oc=new OfflineAudioContext(ch,buf.length,sr);
   var src=oc.createBufferSource(); src.buffer=buf;
   var hp=oc.createBiquadFilter();
@@ -7760,7 +8121,7 @@ function masterChain(buf,preset,exact){
 function finalizeCore(parts,totalDur,presetKey,opts){
   var preset=FIN_PRESETS[presetKey]||FIN_PRESETS.radio;
   var exact=!opts||opts.exact!==false;
-  var ch=1, sr=44100;
+  var ch=2, sr=44100; /* la crónica finalizada sale por los dos canales */
   parts.forEach(function(p){
     ch=Math.max(ch,Math.min(2,p.buffer.numberOfChannels));
     sr=p.buffer.sampleRate;
@@ -7835,6 +8196,7 @@ function resetEditor(){
   hideRecPanel();
   S.buffer=null; S.clips=[]; S.selectedClipId=null; S.splits=[];
   S.selection=null; S.cursor=0; S.clipboard=null; S.fileName="";
+  S.recordingStamp=""; S.recordingName="";
   S.undo.length=0; S.redo.length=0;
   S.soloVoice=false; S.soloTrack2=false;
   S.viewStart=0; S.viewEnd=0; S.mixPps=null; S.finalized=false;
@@ -7998,7 +8360,7 @@ $("finApply").addEventListener("click",function(){
     S.buffer=r.buffer; S.clips=[]; S.selectedClipId=null; S.splits=[];
     S.selection=null; S.cursor=0;
     S.viewStart=0; S.viewEnd=r.buffer.duration;
-    if(!S.fileName)S.fileName="Crónica";
+    if(!S.fileName)S.fileName=S.recordingName||"Crónica";
     S.mode="edit"; $("editMode").hidden=false; $("mixMode").hidden=true;
     S.finalized=true; finApplied=true;
     refresh();
