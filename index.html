@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Editor de audio</title><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="OndaStudio"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="OndaStudio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Editor de audio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -2083,6 +2088,180 @@
   @media (prefers-reduced-motion:reduce){
     .rec-countdown .num{text-shadow:none}
   }
+
+  /* ============================================================
+     Horizontal (móvil girado): el área de trabajo CRECE.
+     En vertical sobra alto y falta ancho; al girar es al revés,
+     así que las barras dejan de apilarse arriba y abajo —donde
+     se comían el poco alto que hay— y pasan a los lados, donde
+     sobra ancho: la barra clásica en columna a la izquierda
+     (dos columnas de iconos con su nombre, sin los secundarios,
+     que siguen en Herramientas como en vertical) y el transporte
+     en columna a la derecha, con el Play grande. Arriba queda
+     solo una cabecera fina y la forma de onda se queda con casi
+     todo el alto de la pantalla (en un iPhone girado pasa de
+     unos 200 px a más de 320 px de alto). En vertical, intacto.
+     ============================================================ */
+  @media (orientation:landscape) and (max-height:560px){
+    body{
+      display:grid;height:100vh;height:100dvh;overflow:hidden;
+      grid-template-columns:108px minmax(0,1fr) 96px;
+      grid-template-rows:38px auto minmax(0,1fr);
+      grid-template-areas:
+        "classic top transport"
+        "classic marker transport"
+        "classic work transport";
+      padding-top:0;padding-bottom:0;
+      padding-left:env(safe-area-inset-left,0px);
+      padding-right:env(safe-area-inset-right,0px);
+    }
+    .sticky-top{grid-area:top;min-width:0}
+    .markerbar{grid-area:marker;min-width:0;min-height:34px;padding:2px 8px}
+    .markerbar .mk-btn,.markerbar .mk-text,.markerbar .mk-nav{min-height:30px}
+    .marker-chip{min-height:29px}
+    #editMode,.mixwrap{grid-area:work;min-width:0;min-height:0}
+    body>.toolbar,body>.selbar{grid-area:work} /* antes de que el JS los guarde en Herramientas */
+    .statusbar{display:none}
+
+    /* Cabecera fina: modo a la izquierda, acciones a la derecha */
+    .menubar{height:38px;padding:0 8px;gap:6px}
+    .brand{display:none}
+    .menubar .file-name{display:none}
+    .menubar .modetabs{padding:3px}
+    .menubar .modetab{min-height:30px;padding:0 12px;font-size:13px}
+    .menubar .modetab .ic{width:16px;height:16px}
+    .head-actions{gap:5px}
+    .head-btn{min-height:33px;padding:0 9px;font-size:12.5px}
+    .head-btn .lbl-full{display:none} /* Altavoz y pantalla completa, solo icono */
+
+    /* Barra clásica en columna a la izquierda: 14 botones en
+       7 filas de dos, repartiéndose todo el alto disponible */
+    .classicbar{
+      grid-area:classic;display:grid;min-height:0;overflow:hidden;
+      grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,minmax(0,1fr));
+      gap:2px;padding:4px;border-bottom:0;border-right:1px solid var(--line2);
+    }
+    .classicbar .cbtn,.classicbar .cbtn.secondary{
+      min-width:0;min-height:0;width:auto;height:auto;
+      padding:2px 1px;font-size:8px;letter-spacing:-.2px;
+    }
+    .classicbar .cbtn .ic{width:19px;height:19px}
+    .classicbar .cbtn.secondary,.classicbar .csep{display:none}
+    /* El zoom junto: Multipista/Ajustar y Alejar/Acercar */
+    .classicbar .cbtn[data-action="zoomFit"]{order:12}
+    .classicbar .cbtn[data-action="zoomOut"]{order:13}
+    .classicbar .cbtn[data-action="zoomIn"]{order:14}
+
+    /* Transporte en columna a la derecha: tiempo, Inicio, REC,
+       PLAY grande, Bucle y Exportar abajo del todo */
+    .transport{
+      grid-area:transport;display:flex;flex-direction:column;align-items:stretch;
+      gap:8px;min-height:0;overflow-y:auto;scrollbar-width:none;
+      padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:linear-gradient(90deg,#0d151f,#0a1017);
+      border-top:0;border-left:1px solid var(--line2);
+    }
+    .transport::-webkit-scrollbar{display:none}
+    #tcSlot{text-align:center}
+    .transport .timecode .now{font-size:15px;letter-spacing:0;white-space:nowrap}
+    .transport .timecode .sub{justify-content:center;font-size:9.5px;gap:7px;white-space:nowrap}
+    .transport .timecode #tcTotal{display:none}
+    .transport-center{flex-direction:column;gap:8px;align-items:center}
+    #btnPlay{width:68px;height:68px;min-width:68px}
+    #btnPlay .ic{width:32px;height:32px}
+    #btnRec,#btnLoop,#btnFromStart{width:56px;height:48px;min-width:56px;border-radius:15px}
+    .transport-right{margin-top:auto;justify-content:stretch}
+    .transport .export-main{width:100%;min-height:48px;padding:0 6px;font-size:13.5px;border-radius:15px}
+    .transport .export-main .ic{display:none}
+
+    /* La onda, protagonista: márgenes mínimos y vista general fina */
+    .stage{min-height:0}
+    .wave-wrap{margin:4px 6px 0;border-radius:10px;min-height:0}
+    .overview-wrap{margin:3px 6px 4px;border-radius:7px}
+    #overview{height:16px}
+    .empty{padding:8px 14px;gap:4px}
+    .empty h1{font-size:20px}
+    .empty p{font-size:13px;line-height:1.45}
+    .empty .actions{margin-top:7px}
+    .empty .actions .btn{min-height:42px;padding:0 16px;font-size:14px}
+
+    /* Multipista también crece: cabecera, acciones y duck finos,
+       y los carriles se quedan con el resto del alto */
+    .mix-head{padding:4px 8px 0;gap:7px;flex-wrap:nowrap}
+    .mix-head h2{display:none}
+    .mix-head .sub{display:none}
+    .audible-box{flex-wrap:nowrap;gap:5px}
+    .audible-status{font-size:11.5px;padding:4px 9px}
+    #btnBothTracks{min-height:34px;padding:0 10px}
+    .mix-zoom{gap:4px}
+    .mix-zoom .zoom-cap{display:none}
+    .mix-zoom .zoom-btn{min-width:42px;min-height:38px;font-size:27px;border-radius:11px}
+    .mix-zoom .btn{min-height:38px;padding:0 10px}
+    .mix-actions{padding:4px 8px;gap:5px;flex-wrap:nowrap}
+    .mix-actions .btn{
+      flex:1 1 0;min-width:0;min-height:36px;padding:0 6px;font-size:12px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .mix-actions .btn.secondary-mix{display:none}
+    .tl-scroll{margin:0 6px;min-height:0}
+    .lane-voice{min-height:44px}
+    .lane-cuts{min-height:56px}
+    .lane-label{min-height:27px;margin-top:4px;font-size:11px}
+    .duck-panel{margin:5px 6px 0;padding:4px 8px}
+    .duck-head{min-height:36px;gap:7px}
+    .duck-head b{font-size:13.5px}
+    .duck-summary{display:none}
+    .duck-status{font-size:11px;padding:4px 8px;overflow:hidden;text-overflow:ellipsis}
+    .duck-adjust{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
+    .clip-panel{margin:5px 6px 0;padding:8px 10px;max-height:24dvh}
+
+    /* Avisos abajo, ya sin barra inferior que esquivar */
+    .toast{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .selmenu{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  /* Horizontal estrecho (móviles pequeños girados): carriles más
+     finos para que el centro siga siendo ancho */
+  @media (orientation:landscape) and (max-height:560px) and (max-width:720px){
+    body{grid-template-columns:96px minmax(0,1fr) 84px}
+    .classicbar .cbtn{font-size:7.5px}
+    .classicbar .cbtn .ic{width:17px;height:17px}
+    .menubar .modetab{padding:0 9px;font-size:12.5px}
+    .menubar .modetab .ic{display:none}
+    #btnPlay{width:60px;height:60px;min-width:60px}
+    #btnRec,#btnLoop,#btnFromStart{width:52px}
+    .transport .timecode .now{font-size:13.5px}
+  }
+  @media (orientation:landscape) and (max-height:560px) and (max-width:620px){
+    .head-btn.tools .lbl-tools{display:none} /* Herramientas, solo icono */
+    .head-btn{padding:0 8px}
+  }
+  /* Horizontal muy bajo (con la barra del navegador a la vista):
+     todo un punto más compacto, la onda sigue mandando */
+  @media (orientation:landscape) and (max-height:380px){
+    body{grid-template-rows:34px auto minmax(0,1fr)}
+    .menubar{height:34px}
+    .menubar .modetab{min-height:27px}
+    .head-btn{min-height:30px}
+    .classicbar .cbtn .ic{width:16px;height:16px}
+    .transport{gap:6px;padding-top:6px}
+    .transport-center{gap:6px}
+    #btnPlay{width:56px;height:56px;min-width:56px}
+    #btnPlay .ic{width:27px;height:27px}
+    #btnRec,#btnLoop,#btnFromStart{height:42px}
+    .transport .export-main{min-height:42px}
+    .mix-actions .btn{min-height:32px}
+    .duck-head{min-height:32px}
+    .duck-adjust{min-height:32px}
+  }
+  /* Horizontal ancho (tableta tumbada o ventana baja de escritorio):
+     carriles algo más generosos, sin perder alto de onda */
+  @media (orientation:landscape) and (max-height:560px) and (min-width:1100px){
+    body{grid-template-columns:132px minmax(0,1fr) 112px}
+    .classicbar .cbtn{font-size:9px}
+    .classicbar .cbtn .ic{width:21px;height:21px}
+    #btnPlay{width:76px;height:76px;min-width:76px}
+    #btnRec,#btnLoop,#btnFromStart{width:62px}
+  }
 </style>
 </head>
 <body>
@@ -2729,7 +2908,7 @@
     <header><svg class="ic"><use href="#i-help"/></svg><h3 id="helpTitle">Ayuda y atajos de teclado</h3>
       <button class="tbtn" id="helpClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
-      <p><b>Interfaz:</b> el área de edición manda. En vertical la barra de iconos va en <b>dos filas compactas</b> con lo esencial —abrir, <b>Nuevo</b>, deshacer, cortar, recortar, <b>Dividir</b>, <b>Insertar</b>, <b>Juntar</b>, <b>Silencios</b>, <b>Finalizar</b> y zoom— para que la forma de onda sea lo más grande posible; el resto —copiar, pegar, fundidos, normalizar, ganancia, efectos y selección fina— está en <b>Herramientas</b>, arriba a la derecha. En horizontal y en pantalla ancha la barra clásica se ve completa. Abajo quedan el tiempo, <b>Inicio</b> (reproduce desde el segundo cero), <b>REC</b>, el botón <b>Play</b> grande, bucle y exportar. La app arranca vacía, lista para abrir un archivo o grabar. <b>Gira el móvil</b> a horizontal y el editor aprovecha todo el ancho y alto; con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
+      <p><b>Interfaz:</b> el área de edición manda. En vertical la barra de iconos va en <b>dos filas compactas</b> con lo esencial —abrir, <b>Nuevo</b>, deshacer, cortar, recortar, <b>Dividir</b>, <b>Insertar</b>, <b>Juntar</b>, <b>Silencios</b>, <b>Finalizar</b> y zoom— para que la forma de onda sea lo más grande posible; el resto —copiar, pegar, fundidos, normalizar, ganancia, efectos y selección fina— está en <b>Herramientas</b>, arriba a la derecha. Al <b>girar el móvil a horizontal</b> el área de trabajo crece: la barra de iconos pasa a una <b>columna a la izquierda</b> y el transporte —tiempo, <b>Inicio</b> (reproduce desde el segundo cero), <b>REC</b>, el botón <b>Play</b> grande, bucle y exportar— a una <b>columna a la derecha</b>, así la forma de onda se queda con casi todo el alto de la pantalla. En pantalla ancha la barra clásica se ve completa, y en vertical el transporte queda abajo. La app arranca vacía, lista para abrir un archivo o grabar. Con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
       <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
       <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. El panel del duck <b>queda minimizado</b> en una fila al poner el multipista, para dejar todo el hueco posible a las pistas: toca <b>Ajustar</b> solo cuando quieras desplegarlo. La <b>voz de la pista 1 se arrastra</b> por su centro para moverla respecto a la música —por ejemplo, para que entre más tarde— y arriba tienes <b>+</b> para ver los audios más cerca y <b>−</b> para verlos más lejos (Ajustar enseña toda la crónica). Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
       <p><b>Recortar y fundir arrastrando:</b> en <b>Multipista</b>, tira de las asas laterales <b>‹ ›</b> de un audio y se <b>recorta hasta donde las lleves</b>, viendo la onda recortada y cuánto queda; hacia fuera recuperas audio. Si al <b>mover</b> un audio por el centro lo empujas contra otro de la misma pista, <b>se recorta hasta pegarse a él</b> —sin solaparse ni dejar hueco raro— y si sigues arrastrando más allá recupera su tamaño. Para los <b>fundidos</b>, arrastra hacia dentro las pestañas de arriba: <b>↗ al principio</b> crea el fundido de entrada y <b>↘ al final</b> el de salida; la <b>curva se ve sobre la forma de onda</b> mientras arrastras, con la duración en la burbuja y en el audio (↗ 1,5 s). En <b>Editar</b>, con una selección marcada, las mismas pestañas ↗ ↘ arriba de la selección hacen el fundido de entrada desde su principio y el de salida hasta su final. Todo suena en la escucha, se aplica al <b>exportar</b> y al <b>Finalizar</b>, y se puede <b>deshacer</b>.</p>
