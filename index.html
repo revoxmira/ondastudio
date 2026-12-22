@@ -2262,6 +2262,63 @@
     #btnPlay{width:76px;height:76px;min-width:76px}
     #btnRec,#btnLoop,#btnFromStart{width:62px}
   }
+
+  /* ============================================================
+     Cursor arrastrable con el dedo: la línea blanca con su
+     triángulo se agarra por una franja ancha (56 px) a toda la
+     altura de la onda, también en pausa, y la regla de tiempos
+     de arriba sirve para arrastrarlo desde cualquier punto.
+     Las asas ENTRADA/SALIDA y las pestañas de fundido quedan
+     por encima: si el dedo empieza en un asa, manda el asa.
+     ============================================================ */
+  .playhead-grab{
+    position:absolute;top:0;bottom:0;width:56px;margin-left:-28px;z-index:5;
+    touch-action:none;cursor:ew-resize;display:none;
+    -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+  }
+  .playhead-grab.show{display:block}
+  .playhead-grab::before{ /* triángulo grande, bien visible y agarrable */
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    border:11px solid transparent;border-top:15px solid #e6eef5;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));
+  }
+  .playhead-grab.playing::before{border-top-color:var(--warn)}
+  .playhead-grab.dragging::before{border-top-color:var(--warn);transform:translateX(-50%) scale(1.25)}
+  .playhead-grab .bubble{
+    position:absolute;top:34px;left:50%;transform:translateX(-50%);
+    background:#05080b;border:1px solid #e6eef5;color:#e6eef5;
+    font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;
+    padding:5px 10px;border-radius:8px;white-space:nowrap;display:none;pointer-events:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.55);
+  }
+  .playhead-grab.dragging .bubble{display:block}
+  /* En multipista, el cabezal también se agarra: franja ancha con
+     la línea y el triángulo dibujados en el centro. La selección
+     (con sus asas) va por encima para que el asa mande. */
+  .tl-sel{z-index:9}
+  .lane-label{z-index:10}
+  .tl-playhead{
+    width:56px;margin-left:-28px;background:transparent;pointer-events:auto;
+    touch-action:none;cursor:ew-resize;
+    -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+  }
+  .tl-playhead::after{
+    content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+    background:#e6eef5;pointer-events:none;
+  }
+  .tl-playhead::before{border-width:11px;border-top-width:15px;z-index:1}
+  .tl-playhead.playing{background:transparent}
+  .tl-playhead.playing::after{background:var(--warn)}
+  .tl-playhead.dragging::before{border-top-color:var(--warn);transform:translateX(-50%) scale(1.25)}
+  .tl-playhead.dragging::after{background:var(--warn);width:3px;margin-left:-1.5px}
+  .tl-playhead .bubble{
+    position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:2;
+    background:#05080b;border:1px solid #e6eef5;color:#e6eef5;
+    font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;
+    padding:5px 10px;border-radius:8px;white-space:nowrap;display:none;pointer-events:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.55);
+  }
+  .tl-playhead.dragging .bubble{display:block}
 </style>
 </head>
 <body>
@@ -2487,7 +2544,8 @@
 <div id="editMode">
 <main class="stage">
   <div class="wave-wrap" id="waveWrap">
-    <canvas id="wave" aria-label="Forma de onda. Arrastra para seleccionar un fragmento; mueve las asas de entrada y salida con el dedo; toca para colocar el cursor."></canvas>
+    <canvas id="wave" aria-label="Forma de onda. Arrastra para seleccionar un fragmento; mueve las asas de entrada y salida con el dedo; arrastra el cursor blanco por su triángulo o por la regla de tiempos para colocarlo donde quieras, también en pausa."></canvas>
+    <div class="playhead-grab" id="playheadGrab" role="slider" aria-label="Cursor: arrástralo con el dedo para colocarlo donde quieras, también en pausa"><span class="bubble"></span></div>
     <div class="sel-handle" id="handleStart" data-side="start" role="slider" aria-label="Asa de entrada de la selección"><span class="tag">ENTRADA</span><span class="grip">‹›</span><span class="bubble"></span></div>
     <div class="sel-handle" id="handleEnd" data-side="end" role="slider" aria-label="Asa de salida de la selección"><span class="tag">SALIDA</span><span class="grip">‹›</span><span class="bubble"></span></div>
     <div class="sel-fade" id="selFadeIn" data-side="in" role="slider" aria-label="Fundido de entrada de la selección: arrastra hacia dentro desde arriba del principio" title="Arrastra hacia dentro para crear el fundido de entrada"><span>↗ fundido</span></div>
@@ -2548,7 +2606,7 @@
   </div>
   <div class="tl-scroll" id="tlScroll">
     <div class="tl-inner" id="tlInner">
-      <div class="tl-ruler" id="tlRuler" aria-label="Regla de tiempo: toca para colocar el cursor, arrastra para seleccionar"><canvas id="tlRulerCv"></canvas></div>
+      <div class="tl-ruler" id="tlRuler" aria-label="Regla de tiempo: toca o arrastra para mover el cursor, también en pausa"><canvas id="tlRulerCv"></canvas></div>
       <div class="lane lane-voice" id="laneVoice">
         <canvas class="wave-cv" id="voiceCv"></canvas>
         <button type="button" class="lane-label" id="soloVoiceBtn" aria-pressed="false" title="Escuchar solo la pista 1 (voz). Tócalo otra vez para volver a las dos.">1 · Voz <span class="solo-chip">SOLO</span></button>
@@ -2563,7 +2621,7 @@
         <div class="sel-handle" id="tlHandleStart" data-side="start" aria-label="Asa de entrada de la selección"><span class="tag">ENTRADA</span><span class="grip">‹›</span><span class="bubble"></span></div>
         <div class="sel-handle" id="tlHandleEnd" data-side="end" aria-label="Asa de salida de la selección"><span class="tag">SALIDA</span><span class="grip">‹›</span><span class="bubble"></span></div>
       </div>
-      <div class="tl-playhead" id="tlPlayhead"></div>
+      <div class="tl-playhead" id="tlPlayhead" role="slider" aria-label="Cursor: arrástralo con el dedo para colocarlo donde quieras, también en pausa"><span class="bubble"></span></div>
       <div class="tl-bubble" id="tlBubble"></div>
     </div>
   </div>
@@ -2909,7 +2967,7 @@
       <button class="tbtn" id="helpClose" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></header>
     <div class="body">
       <p><b>Interfaz:</b> el área de edición manda. En vertical la barra de iconos va en <b>dos filas compactas</b> con lo esencial —abrir, <b>Nuevo</b>, deshacer, cortar, recortar, <b>Dividir</b>, <b>Insertar</b>, <b>Juntar</b>, <b>Silencios</b>, <b>Finalizar</b> y zoom— para que la forma de onda sea lo más grande posible; el resto —copiar, pegar, fundidos, normalizar, ganancia, efectos y selección fina— está en <b>Herramientas</b>, arriba a la derecha. Al <b>girar el móvil a horizontal</b> el área de trabajo crece: la barra de iconos pasa a una <b>columna a la izquierda</b> y el transporte —tiempo, <b>Inicio</b> (reproduce desde el segundo cero), <b>REC</b>, el botón <b>Play</b> grande, bucle y exportar— a una <b>columna a la derecha</b>, así la forma de onda se queda con casi todo el alto de la pantalla. En pantalla ancha la barra clásica se ve completa, y en vertical el transporte queda abajo. La app arranca vacía, lista para abrir un archivo o grabar. Con el botón de <b>pantalla completa</b> se ocultan además las barras del navegador donde este lo permite. <b>Altavoz fuerte</b> (arriba) sube la escucha de la edición para oírla bien por los altavoces del iPhone sin saturar; no cambia el archivo exportado.</p>
-      <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
+      <p><b>Una sola selección cada vez:</b> arrastra sobre la forma de onda y nace una única selección desde donde pones el dedo —la anterior desaparece, sin restos— con lo de fuera oscurecido y sus tiempos (entrada → salida · duración) escritos sobre la onda. <b>El cursor blanco se arrastra con el dedo</b> agarrándolo por su triángulo o su línea, o arrastrando sobre la regla de tiempos de arriba: sigue al dedo también en pausa, sin tocar la selección, y al soltar queda ahí listo para dar Play desde ese punto; si estaba sonando, sigue sonando desde el punto nuevo. <b>Tocar fuera</b> de la selección la limpia y coloca el cursor; <b>tocar dentro</b> la conserva, <b>arrastrar dentro</b> la mueve entera a donde la pongas con exactamente la misma duración, y <b>mantener el dedo dentro</b> abre el menú de cortar. Solo un dedo manda cada vez: un segundo dedo no crea otra selección ni mueve la otra asa. Las dos asas grandes, <b>ENTRADA</b> y <b>SALIDA</b>, se arrastran con el dedo para ajustar el corte al milímetro, con zoom (<b>Acercar/Alejar/Ajustar</b>, pellizco con dos dedos o rueda del ratón) y los botones −0,1/+0,1 de Herramientas para el ajuste fino. Escúchala en bucle con el botón de repetición. Los efectos se aplican a la selección, o a todo el audio si no hay selección, y siempre puedes deshacer.</p>
       <p><b>Multipista y duck:</b> toca <b>Multipista</b> en la barra (o su pestaña) para poner la <b>pista 2</b>: la pista 1 es tu voz y en la 2 añades <b>música</b> con «Añadir música». En el panel bajo la línea de tiempo controlas el <b>nivel de la pista 2</b> y el <b>duck</b>: el editor detecta dónde hay voz y dónde hay silencios, baja la música lo que marques (<b>cuánto baja</b>) mientras hablas y la sube a su nivel en los silencios, con <b>umbral de voz</b>, <b>ataque</b> (lo rápido que baja) y <b>liberación</b> (lo rápido que sube) ajustables. La <b>línea ámbar</b> sobre la pista 2 enseña el nivel de la música en cada momento y la pastilla te dice si detecta voz o silencio. El panel del duck <b>queda minimizado</b> en una fila al poner el multipista, para dejar todo el hueco posible a las pistas: toca <b>Ajustar</b> solo cuando quieras desplegarlo. La <b>voz de la pista 1 se arrastra</b> por su centro para moverla respecto a la música —por ejemplo, para que entre más tarde— y arriba tienes <b>+</b> para ver los audios más cerca y <b>−</b> para verlos más lejos (Ajustar enseña toda la crónica). Se oye en la escucha y se aplica igual al <b>exportar</b> y al <b>Finalizar</b>, y cada ajuste se puede <b>deshacer</b>. Si quitas la multipista, la música queda guardada pero no suena ni se exporta. Para <b>escuchar una sola pista</b>, toca <b>SOLO</b> en su etiqueta («1 · Voz» o «2 · Música»); en las dos, o en ninguna, o con <b>Ambas</b>, se escuchan las dos. El SOLO es solo de escucha: al exportar entran las dos pistas.</p>
       <p><b>Recortar y fundir arrastrando:</b> en <b>Multipista</b>, tira de las asas laterales <b>‹ ›</b> de un audio y se <b>recorta hasta donde las lleves</b>, viendo la onda recortada y cuánto queda; hacia fuera recuperas audio. Si al <b>mover</b> un audio por el centro lo empujas contra otro de la misma pista, <b>se recorta hasta pegarse a él</b> —sin solaparse ni dejar hueco raro— y si sigues arrastrando más allá recupera su tamaño. Para los <b>fundidos</b>, arrastra hacia dentro las pestañas de arriba: <b>↗ al principio</b> crea el fundido de entrada y <b>↘ al final</b> el de salida; la <b>curva se ve sobre la forma de onda</b> mientras arrastras, con la duración en la burbuja y en el audio (↗ 1,5 s). En <b>Editar</b>, con una selección marcada, las mismas pestañas ↗ ↘ arriba de la selección hacen el fundido de entrada desde su principio y el de salida hasta su final. Todo suena en la escucha, se aplica al <b>exportar</b> y al <b>Finalizar</b>, y se puede <b>deshacer</b>.</p>
       <p><b>Audio nuevo y Finalizar:</b> <b>Nuevo</b>, en la barra, abre un <b>audio nuevo vacío</b> para editar otra crónica; si tienes trabajo en el editor te avisa antes —con opción de exportarlo primero— para que no pierdas nada sin guardar. Cuando la crónica esté montada, toca <b>Finalizar</b> (el botón de la banderita): con <b>«Nivelación exacta · todo al mismo nivel»</b> marcado —viene marcado— mide la sonoridad de la crónica momento a momento y la deja <b>toda al mismo nivel</b>, también dentro de una misma pista: si un corte de cartuchera viene mucho más bajo o más alto que tu voz, sube o baja lo que haga falta con la dinámica controlada y sin saltos, para que al reproducirla no tengas que preocuparte de las diferencias entre partes (la música conserva su nivel y su duck). Después mete un <b>compresor</b> a toda la crónica y un <b>limitador con techo a −1 dB</b>, dejando la sonoridad final exacta en zona de radio (−16 LUFS con la intensidad Radio) y sin saturar al guardar y exportar; la ventana te enseña la variación de nivel entre zonas antes y después. Puedes elegir la intensidad (<b>Suave</b>, <b>Radio</b> o <b>Fuerte</b>), <b>escuchar el resultado antes de aplicar</b>, deshacer si no te gusta y exportar justo después. Y al exportar puedes marcar <b>«Finalizar al exportar»</b> para que ese mismo proceso, con nivelación exacta, se aplique solo al archivo que sale, sin tocar tu edición.</p>
@@ -3820,6 +3878,7 @@ function drawPeaks(ctx,buf,t0,t1,x0,y0,w,h,colorTop,colorBot){
   }
 }
 function draw(){
+  positionPlayheadGrab();
   if(S.mode==="mix") return;
   var f=fitCanvas(wave), ctx=wave.getContext("2d"), W=f.w,H=f.h,dpr=f.dpr;
   ctx.clearRect(0,0,W,H);
@@ -4246,7 +4305,10 @@ function togglePlay(){
     if(S.mixPlaying){ S.cursor=currentPos(); stopMixSources(); syncPlayIcons(); refresh(); return; }
     stopSource();
     var mfrom,mto;
-    if(S.selection){
+    /* Si el cursor se ha colocado arrastrándolo, Play suena desde
+       ahí aunque quede fuera de la selección. */
+    var mScrubbed=S.playFromCursor; S.playFromCursor=false;
+    if(S.selection&&!(mScrubbed&&(S.cursor<S.selection.start||S.cursor>=S.selection.end-0.01))){
       mfrom=(S.cursor>=S.selection.start&&S.cursor<S.selection.end-0.01)?S.cursor:S.selection.start;
       mto=S.selection.end;
     } else { mfrom=S.cursor>=mixTotal()-0.01?0:S.cursor; mto=mixTotal(); }
@@ -4256,7 +4318,8 @@ function togglePlay(){
   if(!requireBuffer()) return;
   if(S.playing&&!S.preview){ S.cursor=currentPos(); stopSource(); refresh(); return; }
   var from,to;
-  if(S.selection){
+  var scrubbed=S.playFromCursor; S.playFromCursor=false;
+  if(S.selection&&!(scrubbed&&(S.cursor<S.selection.start||S.cursor>=S.selection.end-0.01))){
     from=(S.cursor>=S.selection.start&&S.cursor<S.selection.end-0.01)?S.cursor:S.selection.start;
     to=S.selection.end;
   } else { from=S.cursor>=dur()-0.01?0:S.cursor; to=dur(); }
@@ -4284,6 +4347,7 @@ function playSelection(){
   toast(S.loop?"Escuchando la selección en bucle":"Escuchando la selección");
 }
 function seek(t){
+  S.playFromCursor=false;
   if(S.mode==="mix"){
     if(!hasMix()) return;
     S.cursor=clamp(t,0,mixTotal());
@@ -4301,6 +4365,95 @@ function seek(t){
     if(S.cursor<to) startPlayback(S.cursor,to); else stopPlayback();
   }
   refresh();
+}
+/* ---- Cursor arrastrable con el dedo, también en pausa ----
+   Se agarra por el triángulo / la línea blanca (franja ancha) o
+   arrastrando sobre la regla de tiempos: el cursor sigue al dedo,
+   el tiempo se actualiza en directo y al soltar queda ahí, listo
+   para dar Play desde ese punto (aunque haya una selección y el
+   cursor quede fuera de ella). Si estaba sonando, se pausa
+   mientras arrastras y al soltar sigue sonando desde el punto
+   nuevo. La selección no se toca: si el dedo empieza en un asa
+   ENTRADA/SALIDA, manda el asa (va por encima del cursor). */
+var cursorDrag=null;
+function cursorLimit(){ return S.mode==="mix"?mixTotal():dur(); }
+function beginCursorDrag(e,fingerT,keepOffset){
+  if(cursorDrag||drag||pinch||tlSelDrag||clipDrag)return false;
+  if(S.mode==="mix"?!hasMix():!S.buffer)return false;
+  if(!claimGesture(e.pointerId))return false;
+  var wasPlaying=S.mode==="mix"?S.mixPlaying:(S.playing&&!S.preview);
+  var pos=currentPos();
+  if(wasPlaying){
+    S.cursor=pos;
+    if(S.mode==="mix"){ stopMixSources(); syncPlayIcons(); }
+    else stopSource();
+  }
+  cursorDrag={id:e.pointerId,mode:S.mode,wasPlaying:wasPlaying,moved:false,
+    startX:e.clientX,offset:keepOffset?pos-fingerT:0};
+  if(S.mode==="mix")S.tlDragging=true;
+  moveCursorDrag(e,true);
+  return true;
+}
+function moveCursorDrag(e,force){
+  if(!cursorDrag||e.pointerId!==cursorDrag.id)return;
+  if(Math.abs(e.clientX-cursorDrag.startX)>3)cursorDrag.moved=true;
+  var fingerT=cursorDrag.mode==="mix"?tlTime(e.clientX):xToTime(e.clientX);
+  if(cursorDrag.mode==="edit"){
+    /* Con zoom, acercar el dedo al borde desplaza la vista sola,
+       igual que con las asas, para llevar el cursor más lejos. */
+    var r=wave.getBoundingClientRect(), span=S.viewEnd-S.viewStart;
+    if(span<dur()-0.001){
+      if(e.clientX<r.left+38&&S.viewStart>0){
+        S.viewStart=Math.max(0,S.viewStart-span*0.025); S.viewEnd=S.viewStart+span;
+        fingerT=xToTime(e.clientX);
+      } else if(e.clientX>r.right-38&&S.viewEnd<dur()){
+        S.viewStart=Math.min(dur()-span,S.viewStart+span*0.025); S.viewEnd=S.viewStart+span;
+        fingerT=xToTime(e.clientX);
+      }
+    }
+  }
+  S.cursor=clamp(fingerT+cursorDrag.offset,0,cursorLimit());
+  var grab=cursorDrag.mode==="mix"?$("tlPlayhead"):$("playheadGrab");
+  if(grab){
+    grab.classList.add("dragging");
+    var bb=grab.querySelector(".bubble");
+    if(bb)bb.textContent=fmt(S.cursor);
+  }
+  if(cursorDrag.mode==="mix"){ positionPlayhead(); updateTimecode(); }
+  else refresh();
+}
+function endCursorDrag(e,cancelled){
+  if(!cursorDrag||(e&&e.pointerId!==cursorDrag.id))return;
+  var wasPlaying=cursorDrag.wasPlaying, mode=cursorDrag.mode;
+  cursorDrag=null;
+  if(mode==="mix")S.tlDragging=false;
+  releaseGesture(e?e.pointerId:null);
+  var grab=mode==="mix"?$("tlPlayhead"):$("playheadGrab");
+  if(grab)grab.classList.remove("dragging");
+  /* Listo para Play desde aquí, aunque haya selección fuera. */
+  S.playFromCursor=true;
+  if(wasPlaying&&!cancelled){
+    if(mode==="mix"){
+      var mto=(S.selection&&S.cursor>=S.selection.start&&S.cursor<S.selection.end)
+        ?S.selection.end:mixTotal();
+      if(S.cursor<mto-0.01){ playMix(S.cursor,mto); return; }
+    } else {
+      var to=(S.selection&&S.cursor>=S.selection.start&&S.cursor<S.selection.end)
+        ?S.selection.end:dur();
+      if(S.cursor<to-0.01){ startPlayback(S.cursor,to); return; }
+    }
+  }
+  refresh();
+}
+function positionPlayheadGrab(){
+  var g=$("playheadGrab"); if(!g)return;
+  if(S.mode!=="edit"||!S.buffer){ g.className="playhead-grab"; return; }
+  var span=S.viewEnd-S.viewStart||1;
+  var p=(currentPos()-S.viewStart)/span*100;
+  g.className="playhead-grab"+(p>=-1&&p<=101?" show":"")
+    +((S.playing&&!S.preview)?" playing":"")
+    +(g.classList.contains("dragging")?" dragging":"");
+  g.style.left="clamp(28px,"+clamp(p,0,100)+"%,calc(100% - 28px))";
 }
 function setMeter(db){
   var pct=isFinite(db)?clamp((db+60)/60*100,0,100):0;
@@ -7781,7 +7934,8 @@ function renderMix(){
 function positionPlayhead(){
   var ph=$("tlPlayhead"); if(!ph||!S.tlPps)return;
   ph.style.left=(currentPos()*S.tlPps)+"px";
-  ph.className="tl-playhead"+(S.mixPlaying?" playing":"");
+  ph.className="tl-playhead"+(S.mixPlaying?" playing":"")
+    +(ph.classList.contains("dragging")?" dragging":"");
 }
 function renderClipPanel(){
   var panel=$("clipPanel"), c=selectedClip();
@@ -8282,6 +8436,16 @@ $("tlInner").addEventListener("pointercancel",function(e){
 var tlSelDrag=null;
 function tlPointerDown(e){
   if(e.target.closest(".sel-handle")||e.target.closest(".clip")||e.target.closest(".lane-label"))return;
+  /* Sobre la regla de tiempos manda el cursor: tocarla lo coloca
+     ahí y arrastrar lo lleva con el dedo, también en pausa, sin
+     tocar la selección. En la pista de voz se sigue seleccionando. */
+  if(e.currentTarget&&e.currentTarget.id==="tlRuler"){
+    if(beginCursorDrag(e,tlTime(e.clientX),false)){
+      e.preventDefault(); e.stopPropagation();
+      try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(err){}
+    }
+    return;
+  }
   if(tlSelDrag||clipDrag||!claimGesture(e.pointerId))return;
   var t=tlTime(e.clientX);
   var inside=!!(S.selection&&t>S.selection.start&&t<S.selection.end);
@@ -8294,6 +8458,7 @@ function tlPointerDown(e){
   try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(err){}
 }
 function tlPointerMove(e){
+  if(cursorDrag&&e.pointerId===cursorDrag.id){ moveCursorDrag(e); return; }
   if(!tlSelDrag||e.pointerId!==activeGestureId)return;
   var t=tlTime(e.clientX);
   if(tlSelDrag.side){
@@ -8334,6 +8499,7 @@ function tlPointerMove(e){
   }
 }
 function tlPointerUp(e){
+  if(cursorDrag&&e.pointerId===cursorDrag.id){ endCursorDrag(e,false); return; }
   if(!tlSelDrag||e.pointerId!==activeGestureId)return;
   var wasSide=tlSelDrag.side, moved=tlSelDrag.moved, inside=tlSelDrag.inside,
       mode=tlSelDrag.mode, t=tlTime(e.clientX);
@@ -8360,6 +8526,7 @@ function tlPointerUp(e){
   el.addEventListener("pointermove",tlPointerMove);
   el.addEventListener("pointerup",tlPointerUp);
   el.addEventListener("pointercancel",function(e){
+    if(cursorDrag&&e.pointerId===cursorDrag.id){ endCursorDrag(e,true); return; }
     if(tlSelDrag&&e.pointerId===activeGestureId&&tlSelDrag.prevSel!==undefined)
       S.selection=tlSelDrag.prevSel; /* gesto cancelado: sin restos */
     tlSelDrag=null; S.tlDragging=false; activeGestureId=null;
@@ -8395,6 +8562,7 @@ function tlPointerUp(e){
     cancel();
     if(!S.selection)return;
     if(e.target.closest(".sel-handle")||e.target.closest(".lane-label"))return;
+    if(e.target.closest("#tlRuler")||e.target.closest("#tlPlayhead"))return; /* ahí manda el cursor */
     var t=tlTime(e.clientX);
     if(t<=S.selection.start||t>=S.selection.end)return;
     sx=e.clientX; sy=e.clientY;
@@ -9886,6 +10054,17 @@ var drag=null, pointers=new Map(), pinch=null, activeHandleId=null;
    - las asas ENTRADA/SALIDA ajustan esa única selección. */
 wave.addEventListener("pointerdown",function(e){
   if(!S.buffer)return;
+  /* Sobre la regla de tiempos de arriba manda el cursor: tocarla
+     lo coloca ahí y arrastrar lo lleva con el dedo, también en
+     pausa, sin tocar la selección. */
+  var wr=wave.getBoundingClientRect();
+  if(e.clientY-wr.top<=32&&pointers.size===0&&!drag&&!pinch){
+    if(beginCursorDrag(e,xToTime(e.clientX),false)){
+      e.preventDefault();
+      try{ wave.setPointerCapture(e.pointerId); }catch(err){}
+    }
+    return;
+  }
   /* Segundo dedo sobre la onda: pellizco de zoom. Cualquier otro
      dedo mientras un gesto manda (un asa, por ejemplo) se ignora:
      nunca dos selecciones ni dos asas a la vez. */
@@ -9930,6 +10109,7 @@ wave.addEventListener("pointerdown",function(e){
   }
 });
 wave.addEventListener("pointermove",function(e){
+  if(cursorDrag&&e.pointerId===cursorDrag.id){ moveCursorDrag(e); return; }
   if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pointers.size>=2){
     var pts=Array.from(pointers.values());
@@ -10004,8 +10184,12 @@ function endPointer(e){
       +" ("+fmt(S.selection.end-S.selection.start)+") · asas ENTRADA/SALIDA para ajustar, pestañas ↗ ↘ de arriba para fundir, o mantén el dedo dentro para cortar");
   }
 }
-wave.addEventListener("pointerup",endPointer);
+wave.addEventListener("pointerup",function(e){
+  if(cursorDrag&&e.pointerId===cursorDrag.id){ endCursorDrag(e,false); return; }
+  endPointer(e);
+});
 wave.addEventListener("pointercancel",function(e){
+  if(cursorDrag&&e.pointerId===cursorDrag.id){ endCursorDrag(e,true); return; }
   pointers.delete(e.pointerId); pinch=null;
   if(pointers.size===0)activeGestureId=null;
   if(drag&&e.pointerId===drag.id){
@@ -10036,6 +10220,23 @@ wave.addEventListener("wheel",function(e){
     zoomBy(Math.exp(e.deltaY*0.0016),xToTime(e.clientX));
   }
 },{passive:false});
+
+/* Agarrar el cursor por su triángulo o su línea (franja ancha a
+   toda la altura) y arrastrarlo con el dedo, también en pausa.
+   Las asas ENTRADA/SALIDA van por encima: si el dedo empieza en
+   un asa, el asa manda y este gesto ni se entera. */
+[["playheadGrab",function(e){ return xToTime(e.clientX); }],
+ ["tlPlayhead",function(e){ return tlTime(e.clientX); }]].forEach(function(pair){
+  var g=$(pair[0]); if(!g)return;
+  g.addEventListener("pointerdown",function(e){
+    if(!beginCursorDrag(e,pair[1](e),true))return;
+    e.preventDefault(); e.stopPropagation();
+    try{ g.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  g.addEventListener("pointermove",function(e){ moveCursorDrag(e); });
+  g.addEventListener("pointerup",function(e){ endCursorDrag(e,false); });
+  g.addEventListener("pointercancel",function(e){ endCursorDrag(e,true); });
+});
 
 /* Asas táctiles de entrada / salida sobre la forma de onda */
 [["handleStart","start"],["handleEnd","end"]].forEach(function(pair){
